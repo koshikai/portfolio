@@ -150,12 +150,14 @@ export function WorkItem({
           {work.links.caseSlug && (
             <Link to="/cases/$slug" params={{ slug: work.links.caseSlug }} className="rdx-more">
               設計と判断を読む
+              <span className="sr-only">：{work.name}</span>
               <ArrowUpRight aria-hidden="true" />
             </Link>
           )}
           {work.links.live && (
             <a href={work.links.live} target="_blank" rel="noopener noreferrer" className="rdx-more">
               {work.status === "demo" ? "デモを見る" : "サイトを開く"}
+              <span className="sr-only">：{work.name}（新しいタブで開く）</span>
               <ArrowUpRight aria-hidden="true" />
             </a>
           )}
@@ -167,12 +169,14 @@ export function WorkItem({
               className="rdx-more"
             >
               ダウンロード
+              <span className="sr-only">：{work.name}（新しいタブで開く）</span>
               <ArrowUpRight aria-hidden="true" />
             </a>
           )}
           {work.links.repo && (
             <a href={work.links.repo} target="_blank" rel="noopener noreferrer" className="rdx-more">
               ソースコード
+              <span className="sr-only">：{work.name}（新しいタブで開く）</span>
               <ArrowUpRight aria-hidden="true" />
             </a>
           )}

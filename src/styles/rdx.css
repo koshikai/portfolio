@@ -1675,7 +1675,8 @@ a.rdx-work-media:hover img {
   }
 
   .rdx-pill[data-status="live"]::before {
-    animation: rdx-live 2.8s var(--ease) infinite;
+    /* 止める手段を置かずに済むよう、5 秒未満で終える（WCAG 2.2.2） */
+    animation: rdx-live 2.4s var(--ease) 2;
   }
 
   /* 自分は動かず、中身が順に現れる入れ物 */
@@ -1769,7 +1770,61 @@ a.rdx-work-media:hover img {
   }
 }
 
+/* フォーカスで表示したときは遷移を待たない（use-reveal.ts が 2 フレームだけ付ける） */
+.js .rdx .rv-now,
+.js .rdx .rv-now * {
+  transition: none !important;
+}
+
+/* ページ遷移で見出しへ移したフォーカス（use-route-focus.ts）。操作できる要素ではないので枠は出さない */
+[data-route-focus]:focus,
+.rdx [data-route-focus]:focus {
+  outline: none;
+}
+
+/* 動きを止めるボタン。動きを減らす設定では、もともと止まっているので出さない */
+.rdx-motion-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--soft);
+  font-size: 0.75rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.rdx-motion-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.rdx-motion-btn svg {
+  width: 12px;
+  height: 12px;
+}
+.particle-stage .rdx-motion-btn {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+}
+.rdx-pipe-tools {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+.rdx-pipe[data-paused] .rdx-pipe-steps::after,
+.rdx-pipe[data-paused] .rdx-pipe-node::after {
+  animation: none !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .rdx-motion-btn {
+    display: none !important;
+  }
   .rdx [data-rv],
   .rdx-chars .rdx-char,
   .rdx-caret,
