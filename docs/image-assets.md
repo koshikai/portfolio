@@ -131,15 +131,15 @@ This is a background that text will be placed on top of; it must never compete w
 
 ### 4-1. プロジェクトのスクリーンショット
 
-`#projects` の Smoke it. / KariGallery は、現状テキストのカードのみです。
-実際の画面キャプチャがあると説得力が大きく変わります。
-
 | 項目 | 内容 |
 | --- | --- |
 | 対象 | https://smoke-it.koshikai.dev , https://gallery.koshikai.dev |
-| 配置 | `public/images/projects/smoke-it.webp` , `karigallery.webp` |
-| サイズ | 1600×1000 程度 (`ProjectCard` に横並びで入れるなら 800×500) |
-| 取得方法 | **実機/実ブラウザでのキャプチャ**。Playwright が既に依存に入っているので自動化可能 |
+| 配置 | `public/images/projects/<name>-{light,dark}-{desktop,mobile}.webp` |
+| サイズ | desktop: 1424×900 を 2 倍で撮って 2288×1446 / mobile: 390×844 を 3 倍で撮って 1170×2532 |
+| 取得方法 | `node scripts/capture-screenshot.mjs <url> <name>`（Chrome と ffmpeg が必要。Bun では実行しない） |
+
+- スクリプトはアニメーションを止めてから撮る。手で撮ると、流れる文字が切れたり半透明の要素が写ったりする
+- 撮り直したら `src/lib/works.ts` の width / height を合わせる。同じファイル名で差し替えたときは `?v=` を上げる
 
 - Smoke it. は PWA なので、モバイル幅 (390×844) のキャプチャの方が実態に合います。
 - KariGallery は現在ダミーデータ運用中なので、キャプチャもダミーデータのままで問題ありません
