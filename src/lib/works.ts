@@ -95,8 +95,13 @@ export const works: Work[] = [
     links: { live: "https://gallery.koshikai.dev", caseSlug: "karigallery" },
     image: {
       alt: "KariGallery のランディングページ",
-      desktop: { src: "/images/projects/karigallery-desktop.webp", width: 1424, height: 900 },
-      mobile: { src: "/images/projects/karigallery-mobile.webp", width: 780, height: 1688 },
+      // 1424×900 / 390×844 の画面を 2 倍・3 倍で撮り、アニメーションを止めてから撮影したもの
+      desktop: { src: "/images/projects/karigallery-light-desktop.webp", width: 2288, height: 1446 },
+      mobile: { src: "/images/projects/karigallery-light-mobile.webp", width: 1170, height: 2532 },
+      dark: {
+        desktop: { src: "/images/projects/karigallery-dark-desktop.webp", width: 2288, height: 1446 },
+        mobile: { src: "/images/projects/karigallery-dark-mobile.webp", width: 1170, height: 2532 },
+      },
     },
     featured: true,
   },
