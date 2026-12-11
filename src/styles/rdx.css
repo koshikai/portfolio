@@ -30,10 +30,12 @@
   flex: 1;
   background: var(--bg);
   color: var(--ink);
-  font-family: "Geist Variable", "Noto Sans JP", ui-sans-serif, system-ui, sans-serif;
+  font-family: "Geist Variable", "Gen Interface JP", ui-sans-serif, system-ui, sans-serif;
   font-size: 1rem;
   line-height: 1.8;
-  font-feature-settings: "palt" 1;
+  /* Gen Interface JP は palt では約物が詰まらない（」の後ろはむしろ空く）。
+     約物だけ半角にする halt で詰める。 */
+  font-feature-settings: "halt" 1;
   overflow-x: clip;
 }
 

@@ -11,9 +11,9 @@ import { RefreshCw } from "lucide-react";
 
 // フォントとグローバルCSS
 import "@fontsource-variable/geist/wght.css";
-import "@fontsource/noto-sans-jp/400.css";
-import "@fontsource/noto-sans-jp/500.css";
-import "@fontsource/noto-sans-jp/700.css";
+import "gen-interface-jp/400.css";
+import "gen-interface-jp/500.css";
+import "gen-interface-jp/700.css";
 import "@fontsource/geist-mono/400.css";
 import "@fontsource/geist-mono/500.css";
 import "../styles/globals.css";

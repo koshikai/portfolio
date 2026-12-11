@@ -90,7 +90,7 @@ SITE_URL=https://koshikai.dev  # canonical / metadata 用 URL
 - `.agents/skills/landing-page-design/` は **トップページ（`/`）と、新規に作る LP だけ** に使う。
   `/works` `/engineering` `/research` `/about` `/cases` など下層ページの修正・レビューには適用しない。
   日本語本文の行間（1.8）や、日本語見出しの構成などがスキルのルールと食い違うため
-- スキルの値は「一部だけ採用」している。フォントは Geist / Geist Mono + Noto Sans JP（和文の代替）、
+- スキルの値は「一部だけ採用」している。フォントは Geist / Geist Mono + Gen Interface JP（和文の代替。約物詰めは `palt` ではなく `halt`）、
   アイコンは lucide、ダークの背景色はスキルの 6 色に限らない。
   推薦文・顧客名など実在しないものをスキルの「content realism」に従って作ることはしない
 - `.agents/skills/yomiyasu/` は **AIが生成した日本語文章の推敲** に適用する。
