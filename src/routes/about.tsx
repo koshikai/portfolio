@@ -148,6 +148,7 @@ function AboutPage() {
                 className="rdx-more"
               >
                 {link.label} {link.handle}
+                <span className="sr-only">（新しいタブで開く）</span>
                 <ArrowUpRight aria-hidden="true" />
               </a>
             ))}

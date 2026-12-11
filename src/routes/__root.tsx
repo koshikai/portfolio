@@ -24,6 +24,7 @@ import { getSiteConfig } from "@/lib/site-config";
 import { pad2 } from "@/lib/format";
 import { primaryNav } from "@/lib/navigation";
 import { useReveal } from "@/lib/use-reveal";
+import { useRouteFocus } from "@/lib/use-route-focus";
 import { Footer } from "@/components/Footer";
 import { SectionHead } from "@/components/rdx";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -164,6 +165,7 @@ export const Route = createRootRoute({
 });
 
 function RootComponent() {
+  useRouteFocus();
   return (
     <RootDocument>
       <Outlet />

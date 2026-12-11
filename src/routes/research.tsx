@@ -95,6 +95,7 @@ function ResearchPage() {
           <span>{researchCode.description}</span>
           <a href={researchCode.href} target="_blank" rel="noopener noreferrer" className="rdx-more rdx-mono">
             {researchCode.label}
+            <span className="sr-only">（新しいタブで開く）</span>
             <ArrowUpRight aria-hidden="true" />
           </a>
         </div>

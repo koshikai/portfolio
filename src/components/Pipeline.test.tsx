@@ -22,6 +22,17 @@ describe("Pipeline", () => {
     expect(screen.queryByRole("region", { name: "git push の詳細" })).not.toBeInTheDocument();
   });
 
+  it("pauses and resumes the flow animation", () => {
+    const { container } = render(<Pipeline />);
+    const pipe = container.querySelector(".rdx-pipe");
+
+    fireEvent.click(screen.getByRole("button", { name: "配信経路の動きを停止" }));
+    expect(pipe).toHaveAttribute("data-paused");
+
+    fireEvent.click(screen.getByRole("button", { name: "配信経路の動きを再生" }));
+    expect(pipe).not.toHaveAttribute("data-paused");
+  });
+
   it("probes /healthz when the healthcheck node is selected", async () => {
     const fetchMock = vi.fn().mockResolvedValue(
       new Response(JSON.stringify({ ok: true }), {

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Pause, Play } from "lucide-react";
 import type { CaseItem } from "@/lib/cases";
 import { countFrame } from "@/lib/count-up";
 import { capabilities, homelabLayers, pipelineSteps } from "@/lib/engineering";
@@ -11,6 +11,30 @@ import type { ResearchTopic } from "@/lib/research";
  * トップと下層ページで共有する部品。見た目は `styles/rdx.css` の `.rdx` 配下。
  * どれも `<main className="rdx">` の内側で使う。
  */
+
+/** 繰り返し動く表現を止める・再開するボタン（WCAG 2.2.2） */
+export function MotionToggle({
+  paused,
+  onToggle,
+  label,
+}: {
+  paused: boolean;
+  onToggle: () => void;
+  /** 何の動きか。読み上げ名に使う */
+  label: string;
+}) {
+  return (
+    <button
+      type="button"
+      className="rdx-motion-btn rdx-mono"
+      aria-label={`${label}の動きを${paused ? "再生" : "停止"}`}
+      onClick={onToggle}
+    >
+      {paused ? <Play aria-hidden="true" /> : <Pause aria-hidden="true" />}
+      <span aria-hidden="true">{paused ? "再生" : "停止"}</span>
+    </button>
+  );
+}
 
 /** セクションの見出し。ページ冒頭では `as="h1"` で同じ形を使う */
 export function SectionHead({
@@ -74,6 +98,7 @@ type HealthProbe =
 export function Pipeline({ anchor = false }: { anchor?: boolean }) {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const [probe, setProbe] = useState<HealthProbe>({ state: "idle" });
+  const [paused, setPaused] = useState(false);
   const panelId = useId();
   const activeStep = activeIndex !== null ? pipelineSteps[activeIndex] : null;
 
@@ -106,10 +131,18 @@ export function Pipeline({ anchor = false }: { anchor?: boolean }) {
   };
 
   return (
-    <div id={anchor ? "pipeline" : undefined} className="rdx-pipe" data-rv>
+    <div
+      id={anchor ? "pipeline" : undefined}
+      className="rdx-pipe"
+      data-rv
+      data-paused={paused ? "" : undefined}
+    >
       <div className="rdx-pipe-title rdx-mono">
         <span>このサイトの配信経路</span>
-        <span className="rdx-pipe-hint">ノードを選択して詳細を確認</span>
+        <span className="rdx-pipe-tools">
+          <span className="rdx-pipe-hint">ノードを選択して詳細を確認</span>
+          <MotionToggle paused={paused} onToggle={() => setPaused((p) => !p)} label="配信経路" />
+        </span>
       </div>
       <ol className="rdx-pipe-steps">
         {pipelineSteps.map((step, i) => {
@@ -324,6 +357,7 @@ export function ResearchPapers({
               <div className="rdx-paper-links">
                 <Link to="/cases/$slug" params={{ slug: topic.caseSlug }} className="rdx-more">
                   進め方を読む
+                  <span className="sr-only">：{topic.title}</span>
                   <ArrowUpRight aria-hidden="true" />
                 </Link>
               </div>

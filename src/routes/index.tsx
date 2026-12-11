@@ -90,6 +90,7 @@ function Home() {
                   className="rdx-btn rdx-btn--ghost"
                 >
                   GitHub
+                  <span className="sr-only">（新しいタブで開く）</span>
                   <ArrowUpRight aria-hidden="true" />
                 </a>
               </div>
@@ -259,6 +260,7 @@ function Home() {
                 className="rdx-more"
               >
                 {link.label} {link.handle}
+                <span className="sr-only">（新しいタブで開く）</span>
                 <ArrowUpRight aria-hidden="true" />
               </a>
             ))}

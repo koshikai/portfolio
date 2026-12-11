@@ -1,4 +1,5 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { MotionToggle } from "./rdx";
 
 /**
  * ParticleType — モノクロームの光学点群とネットワーク線で見せる見出し粒子。
@@ -450,6 +451,16 @@ export function pairByColumns(
 export function ParticleType({ words = [], label, className = "" }: ParticleTypeProps) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [paused, setPaused] = useState(false);
+  const pausedRef = useRef(false);
+  /** 描画ループ側が用意する、止める・再開する処理 */
+  const motionRef = useRef<{ pause: () => void; resume: () => void } | null>(null);
+
+  useEffect(() => {
+    pausedRef.current = paused;
+    if (paused) motionRef.current?.pause();
+    else motionRef.current?.resume();
+  }, [paused]);
 
   useEffect(() => {
     const wrap = wrapRef.current;
@@ -1328,7 +1339,15 @@ export function ParticleType({ words = [], label, className = "" }: ParticleType
     };
 
     const start = () => {
-      if (frame !== 0 || !ready || reduceQuery.matches || !visible || document.hidden) return;
+      if (
+        frame !== 0 ||
+        !ready ||
+        reduceQuery.matches ||
+        pausedRef.current ||
+        !visible ||
+        document.hidden
+      )
+        return;
       last = 0;
       for (const p of particles) p.hasLast = false;
       frame = window.requestAnimationFrame(loop);
@@ -1389,7 +1408,15 @@ export function ParticleType({ words = [], label, className = "" }: ParticleType
 
     const rebuild = () => {
       build();
-      if (reduceQuery.matches) drawStill();
+      if (reduceQuery.matches || pausedRef.current) drawStill();
+    };
+
+    motionRef.current = {
+      pause: () => {
+        stop();
+        if (ready) drawStill();
+      },
+      resume: start,
     };
 
     let resizeTimer = 0;
@@ -1416,7 +1443,7 @@ export function ParticleType({ words = [], label, className = "" }: ParticleType
 
     const themeObserver = new MutationObserver(() => {
       readTheme();
-      if (reduceQuery.matches) {
+      if (reduceQuery.matches || pausedRef.current) {
         drawStill();
       } else if (frame !== 0) {
         render(0, false);
@@ -1436,7 +1463,7 @@ export function ParticleType({ words = [], label, className = "" }: ParticleType
       const rect = wrap.getBoundingClientRect();
       lastSize = `${Math.round(rect.width)}x${Math.round(rect.height)}`;
       build();
-      if (reduceQuery.matches) {
+      if (reduceQuery.matches || pausedRef.current) {
         drawStill();
       } else {
         if (!introDone) launchIntro();
@@ -1453,6 +1480,7 @@ export function ParticleType({ words = [], label, className = "" }: ParticleType
 
     return () => {
       disposed = true;
+      motionRef.current = null;
       stop();
       window.clearTimeout(resizeTimer);
       resizeObserver.disconnect();
@@ -1473,6 +1501,7 @@ export function ParticleType({ words = [], label, className = "" }: ParticleType
     <div ref={wrapRef} className={`particle-stage relative aspect-[16/9] w-full ${className}`.trim()}>
       <canvas ref={canvasRef} aria-hidden="true" className="absolute inset-0 h-full w-full" />
       <span className="sr-only">{label ?? words.join(" / ")}</span>
+      <MotionToggle paused={paused} onToggle={() => setPaused((p) => !p)} label="文字のアニメーション" />
     </div>
   );
 }
