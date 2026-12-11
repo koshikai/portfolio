@@ -3,9 +3,9 @@
 @variant dark (&:where(.dark, .dark *));
 
 @theme {
-  /* 欧文は Geist、和文は Noto Sans JP に落とす。Geist は日本語グリフを
+  /* 欧文は Geist、和文は Gen Interface JP に落とす。Geist は日本語グリフを
      持たないので、並べるだけで文字ごとに書体が振り分けられる。 */
-  --font-sans: "Geist Variable", "Noto Sans JP", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Geist Variable", "Gen Interface JP", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 
   --color-background: var(--background);

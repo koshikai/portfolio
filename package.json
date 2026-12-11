@@ -13,9 +13,9 @@
   "dependencies": {
     "@fontsource-variable/geist": "^5.3.0",
     "@fontsource/geist-mono": "^5.3.0",
-    "@fontsource/noto-sans-jp": "^5.3.1",
     "@tanstack/react-router": "^1.169.4",
     "@tanstack/react-start": "^1.169.4",
+    "gen-interface-jp": "^0.8.1",
     "lucide-react": "^1.65.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"

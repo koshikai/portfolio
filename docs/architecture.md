@@ -103,4 +103,4 @@ bun run start      # server.mjs による本番配信
 3. **MDX**: `@mdx-js/rollup` でビルド時にコンパイルし、`mdx-components.tsx` のカスタムコンポーネントを適用して SSR 描画
 4. **PWA / SEO**: `public/manifest.json`、`public/robots.txt`、`public/sitemap.xml` を静的配信し、各ルートの `head` で canonical / OpenGraph メタデータを設定
 5. **テーマ**: ライトが既定。ダークは手動切り替えのみ（localStorage 永続化、`@variant dark`）。デザイン判断はライト基準で行う
-6. **フォント**: Geist（可変）+ Noto Sans JP（unicode-range 分割版）+ Geist Mono。明朝体は使わない
+6. **フォント**: Geist（可変）+ Gen Interface JP（unicode-range 分割版、npm `gen-interface-jp`）+ Geist Mono。明朝体は使わない
