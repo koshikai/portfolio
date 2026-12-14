@@ -1,14 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
-import { ParticleType } from "@/components/ParticleType";
-import { Chars, CountUp, Layers, Pipeline, ResearchPapers, SectionHead, StackRows } from "@/components/rdx";
-import { WorkItem } from "@/components/WorkItem";
+import { ArrowUpRight } from "lucide-react";
+import { AtlasHero } from "@/components/AtlasHero";
+import { Chars, Layers, Pipeline, ResearchPapers, SectionHead, StackRows } from "@/components/rdx";
+import { FeaturedWorks } from "@/components/FeaturedWorks";
 import { operationFacts } from "@/lib/engineering";
 import { profile } from "@/lib/profile";
 import { featuredResearch } from "@/lib/research";
 import { getSiteConfig } from "@/lib/site-config";
 import { useReveal } from "@/lib/use-reveal";
-import { featuredWorks, works } from "@/lib/works";
 import { pad2 } from "@/lib/format";
 
 /**
@@ -18,9 +17,9 @@ import { pad2 } from "@/lib/format";
  * 「研究・データ分析」の 3 軸が伝わる構成。
  * 所属・学会名・受賞はトップに出さない（About と Research に置く）。
  *
- * レイアウトは `styles/rdx.css` の `.rdx` 配下だけで組む。ヘッダーとフッターは
+ * ヒーローの図版と章索引は AtlasHero、作品一覧は FeaturedWorks にまとめる。ヘッダーとフッターは
  * 全ページ共通のもの（`__root.tsx`）を使う。
- * 色は下層ページと同じトークンを読む。表示する事実（作品・運用・研究）は
+ * トップ専用の配色は既存の部品トークンを使う。表示する事実（作品・運用・研究）は
  * `src/lib/` のデータから出す。
  */
 export const Route = createFileRoute("/")({
@@ -33,132 +32,14 @@ export const Route = createFileRoute("/")({
   component: Home,
 });
 
-const axes = [
-  {
-    key: "build",
-    href: "#works",
-    summary: "Web・AI・ゲームの個人開発",
-    value: String(works.length),
-    proof: "つの個人プロダクトを単独で開発",
-  },
-  {
-    key: "operate",
-    href: "#operate",
-    summary: "自宅サーバーと CI/CD によるインフラ運用",
-    value: "10+",
-    proof: "のサービスを Proxmox 上で運用",
-  },
-  {
-    key: "research",
-    href: "#research",
-    summary: "強化学習によるネットワーク制御",
-    value: "128/128",
-    proof: "の初期状態すべてで到達・維持（Wnt5a）",
-  },
-];
-
 function Home() {
   const ref = useReveal();
   const { email, links } = profile.contact;
 
   return (
-    <main id="main-content" className="rdx" ref={ref}>
-      {/* --- Hero --- */}
-      <section className="rdx-wrap rdx-hero" aria-labelledby="rdx-hero-heading">
-        <div className="rdx-hero-top">
-          <div>
-            <h1 id="rdx-hero-heading" className="rdx-name rdx-mono" aria-label={profile.name}>
-              <Chars text={profile.name} />
-              <span className="rdx-caret" aria-hidden="true" />
-            </h1>
-            <div className="rdx-hero-sub">
-              {/* 文ごとに行を分け、文節の途中では折り返さない */}
-              <p className="rdx-lead">
-                {profile.lead.split(/(?<=。)/).map((sentence) => (
-                  <span key={sentence}>{sentence}</span>
-                ))}
-              </p>
-              <div className="rdx-cta">
-                <Link to="/works" className="rdx-btn">
-                  作品を見る
-                  <ArrowUpRight aria-hidden="true" />
-                </Link>
-                <a
-                  href="https://github.com/koshikai"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="rdx-btn rdx-btn--ghost"
-                >
-                  GitHub
-                  <span className="sr-only">（新しいタブで開く）</span>
-                  <ArrowUpRight aria-hidden="true" />
-                </a>
-              </div>
-            </div>
-          </div>
-
-          {/* 現行トップの粒子表現。3 軸の語を組み替える */}
-          <div className="rdx-hero-art">
-            <ParticleType
-              words={profile.keywords}
-              label="build / operate / research"
-              className="aspect-[3/2] sm:aspect-[16/9] lg:aspect-[3/2]"
-            />
-          </div>
-        </div>
-
-        <nav aria-label="3つの軸">
-          <ul className="rdx-axes">
-            {axes.map((axis, i) => (
-              <li key={axis.key} data-rv style={{ "--rv-delay": `${i * 80}ms` } as React.CSSProperties}>
-                <a href={axis.href} className="rdx-axis">
-                  <span className="rdx-axis-no rdx-mono">{pad2(i + 1)}</span>
-                  <span className="rdx-axis-key">{axis.key}</span>
-                  <span className="rdx-axis-sum">{axis.summary}</span>
-                  <span className="rdx-axis-proof">
-                    <b className="rdx-mono">
-                      <CountUp value={axis.value} />
-                    </b>
-                    {axis.proof}
-                  </span>
-                  <ArrowDown className="rdx-axis-arrow" aria-hidden="true" />
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      </section>
-
-      {/* --- build --- */}
-      <section id="works" className="rdx-wrap rdx-section" aria-labelledby="rdx-works-heading">
-        <SectionHead
-          id="rdx-works-heading"
-          label="01"
-          title="個人開発"
-          description="企画からデプロイまでひとりでやっています。"
-        />
-        <div className="rdx-works">
-          {featuredWorks.slice(0, 1).map((work) => (
-            <WorkItem key={work.slug} work={work} />
-          ))}
-          {featuredWorks.length > 1 && (
-            <div className="rdx-works-rest">
-              {featuredWorks.slice(1).map((work) => (
-                <WorkItem key={work.slug} work={work} compact />
-              ))}
-            </div>
-          )}
-        </div>
-        <div className="rdx-foot" data-rv>
-          <span>
-            全 {works.length} 作品のうち {featuredWorks.length} 作品を掲載
-          </span>
-          <Link to="/works" className="rdx-more">
-            すべての作品
-            <ArrowUpRight aria-hidden="true" />
-          </Link>
-        </div>
-      </section>
+    <main id="main-content" className="rdx rdx-atlas" ref={ref}>
+      <AtlasHero />
+      <FeaturedWorks />
 
       {/* --- operate --- */}
       <div className="rdx-band-outer rdx-deferred">

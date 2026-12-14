@@ -46,6 +46,21 @@
   white-space: nowrap;
 }
 
+/* Match the small accent in the homepage wordmark without changing its accessible name. */
+.site-nav-brand::after {
+  display: block;
+  width: 6px;
+  height: 6px;
+  margin: 0.35em 0 0 4px;
+  background: #ac331e;
+  content: "";
+}
+
+:root.dark .site-nav-brand::after,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .site-nav-brand::after {
+  background: #f3826a;
+}
+
 .site-nav-links {
   display: none;
   align-items: center;

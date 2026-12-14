@@ -1,0 +1,119 @@
+/* Portfolio plates: keep the shared WorkItem media, copy and actions intact. */
+.featured-works__plates {
+  display: grid;
+  gap: clamp(2.5rem, 5.6vw, 5rem);
+}
+
+.featured-works .rdx-work {
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1.35rem, 3vw, 2.75rem);
+}
+
+.featured-works .rdx-work + .rdx-work {
+  padding-block-start: clamp(2.5rem, 5.6vw, 5rem);
+  border-block-start: 1px solid var(--line);
+}
+
+.featured-works .rdx-work-media {
+  border-radius: 0;
+  border: 0;
+  isolation: isolate;
+}
+
+.featured-works .rdx-work-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
+}
+
+.featured-works .rdx-work-meta {
+  gap: 0.85rem;
+  letter-spacing: 0.04em;
+}
+
+.featured-works .rdx-work-meta > :first-child {
+  color: var(--accent);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.featured-works .rdx-work-meta > :first-child::before {
+  content: "FIG. ";
+}
+
+.featured-works .rdx-work-meta > :first-child::after {
+  content: "";
+  display: inline-block;
+  width: clamp(1.25rem, 3vw, 3.25rem);
+  height: 1px;
+  margin-inline-start: 0.85rem;
+  vertical-align: middle;
+  background: var(--line);
+}
+
+.featured-works .rdx-work-meta .rdx-pill {
+  border: 0;
+  padding: 0;
+  letter-spacing: 0.01em;
+}
+
+.featured-works .rdx-work-name {
+  font-size: clamp(2.65rem, 5.2vw, 4.75rem);
+  line-height: 1.05;
+  letter-spacing: -0.055em;
+  overflow-wrap: anywhere;
+}
+
+.featured-works .rdx-work--compact .rdx-work-name {
+  font-size: clamp(2.25rem, 4.45vw, 4rem);
+}
+
+.featured-works .rdx-work-tagline {
+  font-size: clamp(1rem, 1.25vw, 1.125rem);
+  font-weight: 550;
+}
+
+.featured-works :is(.rdx-work-tagline, .rdx-work-summary, .rdx-facts dd) {
+  word-break: auto-phrase;
+  text-wrap: pretty;
+}
+
+.featured-works .rdx-facts > div {
+  grid-template-columns: 2.4rem minmax(0, 1fr);
+  padding-block: 0.55rem;
+}
+
+.featured-works .rdx-work-links {
+  gap: 0.25rem 1.45rem;
+  margin-top: 0.75rem;
+}
+
+.featured-works .rdx-work-links .rdx-more {
+  min-height: 2.75rem;
+  align-items: center;
+}
+
+@media (min-width: 56.25rem) {
+  .featured-works .featured-works__plates .rdx-work {
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(2rem, 4.25vw, 4.25rem);
+  }
+
+  .featured-works .featured-works__plates .rdx-work:nth-child(even) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
+  }
+
+  .featured-works .rdx-work:nth-child(even) .rdx-work-media {
+    order: 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .featured-works a.rdx-work-media:hover img {
+    scale: 1;
+  }
+}
