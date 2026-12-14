@@ -1,4 +1,6 @@
 import { Link } from "@tanstack/react-router";
+import { useState } from "react";
+import { AtlasScene, type AtlasChapter } from "@/components/AtlasScene";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { profile } from "@/lib/profile";
 import { pad2 } from "@/lib/format";
@@ -130,6 +132,8 @@ function AtlasDrawing() {
 }
 
 export function AtlasHero() {
+  const [hover, setHover] = useState<AtlasChapter>(null);
+  const [focus, setFocus] = useState<AtlasChapter>(null);
   return (
     <section className="rdx-wrap atlas-hero" aria-labelledby="rdx-hero-heading">
       <div className="atlas-spread">
@@ -150,13 +154,20 @@ export function AtlasHero() {
             </a>
           </div>
         </div>
-        <AtlasDrawing />
+        <AtlasScene fallback={<AtlasDrawing />} chapter={hover ?? focus} />
       </div>
       <nav aria-label="3つの軸">
         <ul className="atlas-index">
           {chapters.map(({ id, title, caption }, i) => (
             <li key={id}>
-              <a className="atlas-row" href={`#${id}`}>
+              <a
+                className="atlas-row"
+                href={`#${id}`}
+                onPointerEnter={(event) => { if (event.pointerType !== "touch") setHover(id); }}
+                onPointerLeave={() => setHover(null)}
+                onFocus={() => setFocus(id)}
+                onBlur={() => setFocus(null)}
+              >
                 <span className="atlas-number rdx-mono">{pad2(i + 1)}</span>
                 <span className="atlas-chapter">{title}</span>
                 <span className="atlas-caption">{caption}</span>
