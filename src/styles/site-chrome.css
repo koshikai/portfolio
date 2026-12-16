@@ -166,7 +166,7 @@
   max-height: none;
   margin: 0;
   border: 0;
-  padding: 96px clamp(20px, 5vw, 48px) 48px;
+  padding: 96px var(--gutter) 48px;
   color: var(--foreground);
   background: color-mix(in srgb, var(--background) 92%, transparent);
   backdrop-filter: blur(24px);
@@ -273,10 +273,69 @@
   }
 }
 
-/* トップと同じ部品（.rdx）で組んだページでは、フッターの幅と余白も本文にそろえる */
-body:has(.rdx) .site-footer {
-  max-width: 1240px;
-  padding-inline: clamp(20px, 5vw, 48px);
+/* 全ページ共通のフッター。本文と同じコンテナ幅・ガターに揃える */
+.site-footer {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.site-footer--spaced {
+  margin-top: clamp(72px, 10vw, 128px);
+}
+.site-footer-availability {
+  border-top: 1px solid var(--border);
+  padding-block: 24px;
+}
+.site-footer-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  border-top: 1px solid var(--border);
+  padding-block: 24px 40px;
+  color: var(--muted);
+  font-size: 0.75rem;
+  line-height: 1.6;
+}
+.site-footer-groups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+}
+.site-footer-nav,
+.site-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.site-footer-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.3s var(--e-out);
+}
+.site-footer-link:hover {
+  color: var(--foreground);
+}
+.site-footer-inline {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--border);
+  text-underline-offset: 4px;
+  transition:
+    color 0.3s var(--e-out),
+    text-decoration-color 0.3s var(--e-out);
+}
+.site-footer-inline:hover {
+  color: var(--foreground);
+  text-decoration-color: var(--foreground);
 }
 
 /* 読み進めた量を示す線。スクロール連動に対応したブラウザで、動きを減らす設定でないときだけ出す */

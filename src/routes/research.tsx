@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { CaseRows, ResearchPapers, SectionHead } from "@/components/rdx";
 import { caseItems, getCasesByAxis } from "@/lib/cases";
+import { pad2 } from "@/lib/format";
 import { pageHead } from "@/lib/metadata";
 import { publications, researchCode, researchTopics } from "@/lib/research";
 import { useReveal } from "@/lib/use-reveal";
@@ -21,6 +22,11 @@ const figureAlt =
   "Wnt5a モデルの制御結果。上段は目標集合へのハミング距離が時刻 2 で 0 になり、10 ステップ目まで維持される様子、下段は各時刻に遮断したエッジを示すヒートマップ。";
 
 const PUBLICATION_STATUS = { presented: "発表済み", accepted: "採択" } as const;
+const TOPIC_STATUS = {
+  completed: { label: "完了", pill: "live" },
+  "in-progress": { label: "進行中", pill: "demo" },
+  paused: { label: "保留", pill: "paused" },
+} as const;
 
 /**
  * 研究とデータ分析。トップと同じ部品（`.rdx`）で組む。
@@ -39,7 +45,33 @@ function ResearchPage() {
           title="研究とデータ分析"
           description="ブーリアンネットワークの制御を中心に、強化学習と信号時相論理（STL）を組み合わせた研究をしています。データ分析のプロジェクトも含め、問題設定・手法・検証結果を分けてまとめています。進行中と保留のラインも、状態を添えて載せています。"
         />
-        <ResearchPapers topics={researchTopics} heading="h2" detailed />
+        <nav aria-label="研究テーマの目次">
+          <ol className="rdx-index" data-rv="stagger">
+            {researchTopics.map((topic, i) => {
+              const status = TOPIC_STATUS[topic.status];
+              return (
+                <li key={topic.slug}>
+                  <a href={`#${topic.slug}`} className="rdx-index-row">
+                    <span className="rdx-index-no rdx-mono">{pad2(i + 1)}</span>
+                    <span className="rdx-index-name">{topic.title}</span>
+                    <span className="rdx-index-desc">{topic.context}</span>
+                    <span className="rdx-index-meta rdx-mono">
+                      <span className="rdx-pill" data-status={status.pill}>
+                        {status.label}
+                      </span>
+                      {topic.metric && <span>{topic.metric.value}</span>}
+                    </span>
+                  </a>
+                </li>
+              );
+            })}
+          </ol>
+        </nav>
+      </div>
+
+      <section className="rdx-wrap rdx-section" aria-labelledby="topics-heading">
+        <SectionHead id="topics-heading" label="Topics" title="研究テーマ" />
+        <ResearchPapers topics={researchTopics} heading="h3" detailed />
 
         <figure className="rdx-figure" data-rv>
           <div className="rdx-figure-media">
@@ -73,7 +105,7 @@ function ResearchPage() {
             </p>
           </figcaption>
         </figure>
-      </div>
+      </section>
 
       <section className="rdx-wrap rdx-section" aria-labelledby="publications-heading">
         <SectionHead id="publications-heading" label="Publications" title="発表" />

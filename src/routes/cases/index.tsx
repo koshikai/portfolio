@@ -38,11 +38,7 @@ function CasesPage() {
                 <a href={`#cases-${axis}`} className="rdx-index-row">
                   <span className="rdx-index-no rdx-mono">{pad2(i + 1)}</span>
                   <span className="rdx-index-name">{AXES[axis].casesTitle}</span>
-                  <span className="rdx-index-desc">
-                    {getCasesByAxis(axis)
-                      .map((item) => item.title)
-                      .join(" / ")}
-                  </span>
+                  <span className="rdx-index-desc">{AXES[axis].description}</span>
                   <span className="rdx-index-meta rdx-mono">
                     <span>{getCasesByAxis(axis).length} 件</span>
                   </span>

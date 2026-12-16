@@ -331,9 +331,30 @@ export function getCasesByAxis(axis: Axis) {
   return caseItems.filter((item) => item.axis === axis);
 }
 
-/** 軸ごとの表示名と、その軸を扱うトップレベルページ、事例一覧での見出し */
-export const AXES: Record<Axis, { label: string; section: string; href: string; casesTitle: string }> = {
-  build: { label: "Build", section: "Works", href: "/works", casesTitle: "開発の事例" },
-  operate: { label: "Operate", section: "Engineering", href: "/engineering", casesTitle: "運用の事例" },
-  research: { label: "Research", section: "Research", href: "/research", casesTitle: "研究・分析の事例" },
+/** 軸ごとの表示名と、その軸を扱うトップレベルページ、事例一覧での見出し・概要 */
+export const AXES: Record<
+  Axis,
+  { label: string; section: string; href: string; casesTitle: string; description: string }
+> = {
+  build: {
+    label: "Build",
+    section: "Works",
+    href: "/works",
+    casesTitle: "開発の事例",
+    description: "個人プロダクトの企画・設計・実装と技術選定の判断",
+  },
+  operate: {
+    label: "Operate",
+    section: "Engineering",
+    href: "/engineering",
+    casesTitle: "運用の事例",
+    description: "自宅 Proxmox 基盤、CI/CD、バックアップ、常駐エージェント運用の記録",
+  },
+  research: {
+    label: "Research",
+    section: "Research",
+    href: "/research",
+    casesTitle: "研究・分析の事例",
+    description: "強化学習によるネットワーク制御とデータ分析の検証・実験環境",
+  },
 };

@@ -53,55 +53,95 @@ function AboutPage() {
   ];
   const { email, links } = profile.contact;
 
+  const sections = [
+    {
+      href: "#profile-heading",
+      title: "自己紹介と方針",
+      desc: "取り組みの軸と、設計・運用で意識していること",
+      meta: "Profile",
+    },
+    {
+      href: "#background-heading",
+      title: "経歴",
+      desc: "所属・受賞・修了した講座の年表",
+      meta: `${rows.length} 件`,
+    },
+    {
+      href: "#contact-heading",
+      title: "連絡先",
+      desc: "メール・GitHub・X へのリンク",
+      meta: "Contact",
+    },
+  ];
+
   return (
     <main id="main-content" className="rdx" ref={ref}>
       <div className="rdx-wrap rdx-page-hero">
-        <SectionHead as="h1" label="About" title={profile.name} description={profile.role} />
+        <SectionHead
+          as="h1"
+          label="About"
+          title="プロフィールと経歴"
+          description={`${profile.name}（${profile.role}）。企画・実装から自宅サーバーでの運用、大学院での数理モデル研究まで取り組んでいます。`}
+        />
         {profile.availability && (
           <div className="rdx-about-note" data-rv>
             <AvailabilityNote />
           </div>
         )}
+        <nav aria-label="プロフィールの目次">
+          <ol className="rdx-index" data-rv="stagger">
+            {sections.map((section, i) => (
+              <li key={section.href}>
+                <a href={section.href} className="rdx-index-row">
+                  <span className="rdx-index-no rdx-mono">{pad2(i + 1)}</span>
+                  <span className="rdx-index-name">{section.title}</span>
+                  <span className="rdx-index-desc">{section.desc}</span>
+                  <span className="rdx-index-meta rdx-mono">
+                    <span>{section.meta}</span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      </div>
 
+      <section className="rdx-wrap rdx-section" aria-labelledby="profile-heading">
+        <SectionHead id="profile-heading" label="Profile" title="自己紹介と方針" />
         <div className="rdx-about">
-          <section aria-labelledby="bio-heading" data-rv>
-            <h2 id="bio-heading" className="rdx-sr">
-              自己紹介
-            </h2>
-            <div className="rdx-bio">
-              <p>
-                日常の不便や手作業をソフトウェアで解決することから開発を始めました。小さな自動化スクリプトからスタートし、現在は
-                Web アプリケーションの開発、自宅サーバーでのインフラ構築・運用、大学院での数理モデル研究に取り組んでいます。
-              </p>
-              <p>
-                Web
-                開発、インフラ運用、数理モデル・統計分析と複数の領域を扱っていますが、いずれも「課題を定義し、再現可能なコードと構成で解決する」ことを軸にしています。
-              </p>
-              <p>
-                最近は、LLM
-                やエージェント技術を単発の検証にとどめず、実際のサービス運用や研究ワークフローに組み込む設計に関心を持っています。
-              </p>
-            </div>
-          </section>
+          <div className="rdx-bio" data-rv>
+            <p>
+              日常の不便や手作業をソフトウェアで解決することから開発を始めました。小さな自動化スクリプトからスタートし、現在は
+              Web アプリケーションの開発、自宅サーバーでのインフラ構築・運用、大学院での数理モデル研究に取り組んでいます。
+            </p>
+            <p>
+              Web
+              開発、インフラ運用、数理モデル・統計分析と複数の領域を扱っていますが、いずれも「課題を定義し、再現可能なコードと構成で解決する」ことを軸にしています。
+            </p>
+            <p>
+              最近は、LLM
+              やエージェント技術を単発の検証にとどめず、実際のサービス運用や研究ワークフローに組み込む設計に関心を持っています。
+            </p>
+          </div>
 
           <section aria-labelledby="principles-heading">
-            <h2 id="principles-heading" className="rdx-layers-title rdx-mono" data-rv>
+            <h3 id="principles-heading" className="rdx-layers-title rdx-mono" data-rv>
               開発・運用の方針
-            </h2>
+            </h3>
             <ol className="rdx-ops-facts" data-rv="stagger">
               {principles.map((item, i) => (
                 <li key={item.title}>
                   <span className="rdx-mono" aria-hidden="true">
                     {pad2(i + 1)}
                   </span>
-                  <h3>{item.title}</h3>
+                  <h4>{item.title}</h4>
                   <p>{item.body}</p>
                 </li>
               ))}
             </ol>
           </section>
         </div>
-      </div>
+      </section>
 
       <section className="rdx-wrap rdx-section" aria-labelledby="background-heading">
         <SectionHead id="background-heading" label="Background" title="経歴" />
@@ -125,7 +165,7 @@ function AboutPage() {
         </div>
       </section>
 
-      <section id="contact" className="rdx-wrap rdx-section" aria-labelledby="contact-heading">
+      <section id="contact" className="rdx-wrap rdx-contact" aria-labelledby="contact-heading">
         <SectionHead
           id="contact-heading"
           label="Contact"

@@ -9,11 +9,11 @@ export function AvailabilityNote({ className = "" }: { className?: string }) {
   if (!availability) return null;
 
   return (
-    <p className={`inline-flex items-start gap-2 rounded border border-border bg-background px-3 py-2 text-sm text-foreground ${className}`}>
-      <span aria-hidden="true" className="mt-[0.45rem] h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+    <p className={`rdx-availability ${className}`.trim()}>
+      <span aria-hidden="true" className="rdx-availability-dot" />
       <span>
         {availability.message}
-        <span className="ml-2 font-mono text-xs text-muted">as of {availability.asOf}</span>
+        <span className="rdx-availability-date">as of {availability.asOf}</span>
       </span>
     </p>
   );

@@ -3,61 +3,57 @@ import { AvailabilityNote } from "@/components/AvailabilityNote";
 import { primaryNav } from "@/lib/navigation";
 import { profile } from "@/lib/profile";
 
-const linkClass =
-  "focus-ring inline-flex min-h-11 items-center transition-colors hover:text-foreground";
-
 /**
  * 全ページ共通のフッター。1 行の細い帯にまとめる。
- * トップは直前に連絡先のセクションがあるので、連絡先のリンクと上の余白を省く。
+ * 末尾に Contact セクションがあるページ（/ と /about）では、連絡先の重複と上の余白を省く。
  */
 export function Footer() {
-  const isHome = useLocation({ select: (location) => location.pathname === "/" });
+  const pathname = useLocation({ select: (location) => location.pathname });
+  const hasContactSection = pathname === "/" || pathname === "/about";
   const { email, links } = profile.contact;
 
   return (
-    <footer
-      // 幅と左右の余白は本文に合わせる（.rdx のページは site-chrome.css で広げる）
-      className={`site-footer mx-auto w-full max-w-6xl px-5 sm:px-8 ${isHome ? "" : "mt-24"}`}
-    >
+    <footer className={hasContactSection ? "site-footer" : "site-footer site-footer--spaced"}>
       {profile.availability && (
-        <div className="border-t border-border py-6">
+        <div className="site-footer-availability">
           <AvailabilityNote />
         </div>
       )}
-      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-border pt-6 pb-10 text-xs text-muted">
+      <div className="site-footer-bar">
         <p>
           © {new Date().getFullYear()} koshikai ·{" "}
-          <Link
-            to="/engineering"
-            hash="pipeline"
-            className="focus-ring underline decoration-border underline-offset-4 transition-colors hover:text-foreground hover:decoration-foreground"
-          >
+          <Link to="/engineering" hash="pipeline" className="site-footer-inline focus-ring">
             自宅の Proxmox から配信
           </Link>
         </p>
-        <div className="flex flex-wrap gap-x-8">
-          <nav aria-label="フッターナビゲーション" className="flex flex-wrap gap-x-5">
+        <div className="site-footer-groups">
+          <nav aria-label="フッターナビゲーション" className="site-footer-nav">
             {primaryNav.map((item) => (
-              <Link key={item.href} to={item.href} className={linkClass}>
+              <Link key={item.href} to={item.href} className="site-footer-link focus-ring">
                 {item.label}
               </Link>
             ))}
-            <Link to="/cases" className={linkClass}>
+            <Link to="/cases" className="site-footer-link focus-ring">
               Cases
             </Link>
           </nav>
-          {!isHome && (
-            <ul role="list" aria-label="連絡先" className="flex list-none flex-wrap gap-x-5">
+          {!hasContactSection && (
+            <ul role="list" aria-label="連絡先" className="site-footer-links">
               {email && (
                 <li>
-                  <a href={`mailto:${email}`} className={linkClass}>
+                  <a href={`mailto:${email}`} className="site-footer-link focus-ring">
                     Email
                   </a>
                 </li>
               )}
               {links.map((link) => (
                 <li key={link.href}>
-                  <a href={link.href} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                  <a
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="site-footer-link focus-ring"
+                  >
                     {link.label}
                     <span className="sr-only">（{link.handle}、新しいタブで開く）</span>
                   </a>

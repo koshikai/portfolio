@@ -53,8 +53,16 @@ export function SectionHead({
   /** 題が長いとき（記事の題など）の小さい版 */
   small?: boolean;
 }) {
+  const className = [
+    "rdx-head",
+    Heading === "h1" && "rdx-head--page",
+    small && "rdx-head--small",
+  ]
+    .filter(Boolean)
+    .join(" ");
+
   return (
-    <div className={small ? "rdx-head rdx-head--small" : "rdx-head"} data-rv>
+    <div className={className} data-rv>
       <p className="rdx-label rdx-mono">{label}</p>
       <Heading id={id} className="rdx-h2">
         <span>{title}</span>

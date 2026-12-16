@@ -49,36 +49,32 @@ function CaseDetailPage() {
     { label: "学び", body: item.learning },
   ].filter((d) => d.body);
 
-  // 本文（MDX）は .rdx の外に置く。.rdx は見出しや段落の余白を消すので、
-  // 中に入れると記事の組みが崩れる。
   return (
-    <main id="main-content" className="flex-1" ref={ref}>
-      <div className="rdx">
-        <div className="rdx-wrap rdx-page-hero">
-          <div className="rdx-crumb">
-            <Link to={axis.href} className="rdx-back">
-              <ArrowLeft aria-hidden="true" />
-              {axis.section}
-            </Link>
-          </div>
-          <SectionHead
-            as="h1"
-            small
-            label={`${item.publishedAt} 公開`}
-            title={item.title}
-            description={item.summary}
-          />
-          <ul className="rdx-chips rdx-mono rdx-article-tags" data-rv>
-            {item.tags.map((tag) => (
-              <li key={tag}>{tag}</li>
-            ))}
-          </ul>
+    <main id="main-content" className="rdx" ref={ref}>
+      <div className="rdx-wrap rdx-page-hero">
+        <div className="rdx-crumb">
+          <Link to={axis.href} className="rdx-back">
+            <ArrowLeft aria-hidden="true" />
+            {axis.section}
+          </Link>
         </div>
+        <SectionHead
+          as="h1"
+          small
+          label={`${axis.label} · ${item.publishedAt}`}
+          title={item.title}
+          description={item.summary}
+        />
+        <ul className="rdx-chips rdx-mono rdx-article-tags" data-rv>
+          {item.tags.map((tag) => (
+            <li key={tag}>{tag}</li>
+          ))}
+        </ul>
       </div>
 
       <div className="case-layout">
         {brief.length > 0 && (
-          <aside className="rdx case-brief" aria-label="この事例の要約">
+          <aside className="case-brief" aria-label="この事例の要約">
             <dl className="rdx-pmr">
               {brief.map((d) => (
                 <div key={d.label}>
@@ -89,26 +85,24 @@ function CaseDetailPage() {
             </dl>
           </aside>
         )}
-        <article className="case-article-content">
+        <article className="case-article-content rdx-prose">
           {Content ? <Content components={mdxComponents} /> : null}
         </article>
       </div>
 
-      <div className="rdx">
-        <div className="rdx-wrap">
-          <div className="rdx-foot" data-rv>
-            <span>{AXES[item.axis].casesTitle}</span>
-            <span className="rdx-foot-links">
-              <Link to={axis.href} className="rdx-more">
-                {axis.section}
-                <ArrowUpRight aria-hidden="true" />
-              </Link>
-              <Link to="/cases" className="rdx-more">
-                すべての事例
-                <ArrowUpRight aria-hidden="true" />
-              </Link>
-            </span>
-          </div>
+      <div className="rdx-wrap">
+        <div className="rdx-foot" data-rv>
+          <span>{AXES[item.axis].casesTitle}</span>
+          <span className="rdx-foot-links">
+            <Link to={axis.href} className="rdx-more">
+              {axis.section}
+              <ArrowUpRight aria-hidden="true" />
+            </Link>
+            <Link to="/cases" className="rdx-more">
+              すべての事例
+              <ArrowUpRight aria-hidden="true" />
+            </Link>
+          </span>
         </div>
       </div>
     </main>

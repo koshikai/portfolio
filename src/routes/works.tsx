@@ -59,7 +59,7 @@ function WorksPage() {
         </nav>
       </div>
 
-      <div className="rdx-wrap rdx-section">
+      <section className="rdx-wrap rdx-section" aria-label="作品の詳細">
         <div className="rdx-works">
           {works.map((work, i) => (
             <WorkItem
@@ -72,7 +72,7 @@ function WorksPage() {
             />
           ))}
         </div>
-      </div>
+      </section>
 
       <section className="rdx-wrap rdx-section" aria-labelledby="build-cases">
         <SectionHead
