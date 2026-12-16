@@ -196,18 +196,19 @@ export function mountAtlasScene(canvas: HTMLCanvasElement) {
     tower.rotation.set(py * 0.19, (1 - ease) * -0.8 + px * 0.46 + idleSway, 0);
 
     const phases = [
-      [bottom, 0, "research"],
-      [server, 1.52, "operate"],
-      [web, 3.19, "works"],
+      // 畳まれた非接触状態（startY）から上層順に展開し、全時刻で層同士の重なりを防ぐ
+      [bottom, 0, -0.55, 0.16, "research"],
+      [server, 1.52, 0.65, 0.08, "operate"],
+      [web, 3.19, 2.2, 0, "works"],
     ] as const;
     let moving = false;
-    for (const [i, [group, h, name]] of phases.entries()) {
-      const local = 1 - Math.pow(1 - T.MathUtils.clamp((t - i * 0.12) / 0.57, 0, 1), 3);
-      const y = h - PIVOT_Y - (1 - local) * (0.73 + h * 0.53) + (chapter === name ? 0.16 : 0);
-      group.position.y = t < 1 ? y : motion.matches ? y : settle(group.position.y, y);
-      group.position.x = (1 - local) * (i % 2 === 0 ? -0.52 : 0.55);
-      group.rotation.y = (1 - local) * (i % 2 === 0 ? 0.44 : -0.72);
-      moving ||= group.position.y !== y;
+    for (const [i, [group, h, startY, delay, name]] of phases.entries()) {
+      const local = 1 - Math.pow(1 - T.MathUtils.clamp((t - delay) / 0.68, 0, 1), 3);
+      const targetYPos = startY + (h - startY) * local - PIVOT_Y + (chapter === name ? 0.16 : 0);
+      group.position.y = t < 1 ? targetYPos : motion.matches ? targetYPos : settle(group.position.y, targetYPos);
+      group.position.x = (1 - local) * (i % 2 === 0 ? -0.32 : 0.34);
+      group.rotation.y = (1 - local) * (i % 2 === 0 ? 0.3 : -0.45);
+      moving ||= group.position.y !== targetYPos;
     }
 
     // 組み立て終盤の信号パルスに加え、アイドリング中も一定周期で信号を走らせる
@@ -265,6 +266,8 @@ export function mountAtlasScene(canvas: HTMLCanvasElement) {
   ro.observe(canvas);
   motion.addEventListener("change", preference);
   resize();
+  // 初回フレームを同期描画し、canvas 表示直後の 1 フレーム目で各層が原点に重ならないようにする
+  render(phaseStart);
 
   // Swap colors, not model content or node topology, with the site theme.
   return {
