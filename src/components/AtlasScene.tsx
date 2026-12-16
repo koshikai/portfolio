@@ -122,6 +122,9 @@ export function AtlasScene({ fallback, chapter }: { fallback: ReactNode; chapter
             turn(x - point.x, y - point.y);
             drag.current = { id: event.pointerId, x, y };
           }}
+          onPointerUp={(event) => {
+            if (drag.current?.id === event.pointerId) drag.current = null;
+          }}
           onLostPointerCapture={(event) => {
             if (drag.current?.id === event.pointerId) drag.current = null;
           }}
@@ -147,7 +150,7 @@ export function AtlasScene({ fallback, chapter }: { fallback: ReactNode; chapter
               onClick={() => {
                 const next = !playing;
                 setPlaying(next);
-                setAnnouncement(next ? "3D 分解図の自動回転を再開しました" : "3D 分解図の自動回転を停止しました");
+                setAnnouncement(next ? "3D 分解図の動きを再開しました" : "3D 分解図の動きを停止しました");
               }}
             >
               {playing ? "停止" : "再生"}
