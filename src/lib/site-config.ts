@@ -7,6 +7,8 @@ export interface SiteConfig {
   keywords: string[];
   locale: string;
   name: string;
+  ogImage: string;
+  ogImageAlt: string;
   title: string;
   twitterHandle: string;
   twitterTitle: string;
@@ -16,6 +18,8 @@ export function getSiteConfig(): SiteConfig {
   return {
     baseUrl: BASE_URL,
     name: "koshikai.dev",
+    ogImage: `${BASE_URL}/og-image.png`,
+    ogImageAlt: "koshikai.dev — build · operate · research の 3 層分解図とプロフィールカード",
     title: "koshikai — build · operate · research",
     twitterHandle: "@siywyk",
     twitterTitle: "koshikai — build · operate · research",

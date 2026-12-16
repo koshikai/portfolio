@@ -13,4 +13,8 @@ describe("manifest", () => {
     expect(icon).toMatchObject({ src: "/icon.png", sizes: "512x512", type: "image/png" });
     expect(existsSync(join(process.cwd(), "public/icon.png"))).toBe(true);
   });
+
+  it("includes the site OGP image referenced by metadata", () => {
+    expect(existsSync(join(process.cwd(), "public/og-image.png"))).toBe(true);
+  });
 });

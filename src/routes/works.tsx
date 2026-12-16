@@ -69,6 +69,7 @@ function WorksPage() {
               index={i + 1}
               flip={i % 2 === 1}
               anchor
+              priority={i === 0}
             />
           ))}
         </div>

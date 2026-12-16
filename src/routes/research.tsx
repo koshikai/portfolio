@@ -82,7 +82,7 @@ function ResearchPage() {
               height={1535}
               loading="lazy"
               decoding="async"
-              className="dark:hidden"
+              className="rdx-theme-light"
             />
             <img
               src="/images/research/trajectory-recovery-dark.webp"
@@ -92,7 +92,7 @@ function ResearchPage() {
               height={1535}
               loading="lazy"
               decoding="async"
-              className="hidden dark:block"
+              className="rdx-theme-dark"
             />
           </div>
           <figcaption>

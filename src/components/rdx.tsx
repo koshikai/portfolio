@@ -83,10 +83,15 @@ export function CaseRows({ items }: { items: CaseItem[] }) {
               <h3>{item.title}</h3>
               <p className="rdx-case-sum">{item.summary}</p>
             </div>
-            <div className="rdx-case-tags rdx-mono">
-              {item.tags.slice(0, 3).map((tag) => (
-                <span key={tag}>{tag}</span>
-              ))}
+            <div className="rdx-case-meta rdx-mono">
+              <time className="rdx-case-date" dateTime={item.publishedAt}>
+                {item.publishedAt}
+              </time>
+              <div className="rdx-case-tags">
+                {item.tags.slice(0, 3).map((tag) => (
+                  <span key={tag}>{tag}</span>
+                ))}
+              </div>
             </div>
             <ArrowUpRight className="rdx-case-arrow" aria-hidden="true" />
           </Link>

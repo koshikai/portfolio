@@ -19,25 +19,27 @@
 
 /* デザインはライトを基準に決める。ダークは同じトークンの差し替えだけで
    成立させ、ダーク専用の UI 分岐は作らない。
-   有彩色のアクセントは置かず、白・灰・黒の濃淡だけで構成する。 */
+   紙・墨・朱（Atlas パレット）をサイト全体の共通配色として使う。 */
 :root {
   interpolate-size: allow-keywords;
   color-scheme: light;
 
-  --bg-light: #ffffff;
-  --bg-dark: #0a0a0a;
-  --surface-light: #f4f4f4;
-  --surface-dark: #141414;
-  --fg-light: #0a0a0a;
-  --fg-dark: #f2f2f2;
-  --muted-light: #595959;
-  --muted-dark: #949494;
-  --border-light: #dcdcdc;
-  --border-dark: #262626;
-  --accent-light: #0a0a0a;
-  --accent-dark: #ffffff;
-  --accent-weak-light: rgba(10, 10, 10, 0.08);
-  --accent-weak-dark: rgba(255, 255, 255, 0.12);
+  --bg-light: #f7f6f1;
+  --bg-dark: #181a17;
+  --surface-light: #efeee7;
+  --surface-dark: #22251f;
+  --fg-light: #181a18;
+  --fg-dark: #f1f0e8;
+  --muted-light: #52554f;
+  --muted-dark: #bcbfb4;
+  --border-light: #cfcfc4;
+  --border-dark: #454a40;
+  --accent-light: #ac331e;
+  --accent-dark: #f3826a;
+  --accent-ink-light: #fffaf5;
+  --accent-ink-dark: #1b1916;
+  --accent-weak-light: rgba(172, 51, 30, 0.1);
+  --accent-weak-dark: rgba(243, 130, 106, 0.16);
 
   --background: var(--bg-light);
   --surface: var(--surface-light);
@@ -45,6 +47,7 @@
   --muted: var(--muted-light);
   --border: var(--border-light);
   --accent: var(--accent-light);
+  --accent-ink: var(--accent-ink-light);
   --accent-weak: var(--accent-weak-light);
 
   /* レイアウト・角丸・イージングの共通トークン。全ページで同じ尺度を使う */
@@ -63,6 +66,7 @@
     --muted: light-dark(var(--muted-light), var(--muted-dark));
     --border: light-dark(var(--border-light), var(--border-dark));
     --accent: light-dark(var(--accent-light), var(--accent-dark));
+    --accent-ink: light-dark(var(--accent-ink-light), var(--accent-ink-dark));
     --accent-weak: light-dark(var(--accent-weak-light), var(--accent-weak-dark));
   }
 
@@ -83,6 +87,7 @@
     --muted: var(--muted-dark);
     --border: var(--border-dark);
     --accent: var(--accent-dark);
+    --accent-ink: var(--accent-ink-dark);
     --accent-weak: var(--accent-weak-dark);
   }
 }
@@ -149,23 +154,4 @@ h3 {
 
 ::view-transition-new(root) {
   z-index: 1;
-}
-
-/* 粒子の文字の背後に置く点格子。動かない基準面があると、手前を流れる粒子の
-   視差（奥行き）がはっきり読める。中央だけ見せて縁へ溶かし、枠を感じさせない。
-   色は前景トークンの薄め指定なので、ライト/ダークどちらでも同じ強さに見える。 */
-.particle-stage::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-image: radial-gradient(
-    circle,
-    color-mix(in oklab, var(--foreground) 22%, transparent) 0.8px,
-    transparent 1.2px
-  );
-  background-size: 22px 22px;
-  background-position: center;
-  mask-image: radial-gradient(ellipse 62% 58% at 50% 50%, #000 0%, transparent 78%);
-  opacity: 0.55;
 }

@@ -12,6 +12,7 @@ export function AtlasScene({ fallback, chapter }: { fallback: ReactNode; chapter
   const drag = useRef<{ id: number; x: number; y: number } | null>(null);
   const [ready, setReady] = useState(false);
   const [playing, setPlaying] = useState(true);
+  const [announcement, setAnnouncement] = useState("");
 
   useEffect(() => {
     const node = canvas.current;
@@ -41,6 +42,7 @@ export function AtlasScene({ fallback, chapter }: { fallback: ReactNode; chapter
       }
       const active = intersecting && !document.hidden;
       scene.current?.setActive(active);
+      if (import.meta.env.SSR) return;
       if (!active || scene.current || loading || !node) return;
       loading = true;
       try {
@@ -140,9 +142,38 @@ export function AtlasScene({ fallback, chapter }: { fallback: ReactNode; chapter
         {ready && (
           <>
             <span className="atlas-scene__hint">ドラッグ・矢印キーで回転</span>
-            <button type="button" onClick={() => setPlaying(!playing)}>{playing ? "停止" : "再生"}</button>
-            <button type="button" onClick={() => { scene.current?.replay(); setPlaying(true); }}>組み立てを再演</button>
-            <button type="button" onClick={() => scene.current?.reset()}>視点を戻す</button>
+            <button
+              type="button"
+              onClick={() => {
+                const next = !playing;
+                setPlaying(next);
+                setAnnouncement(next ? "3D 分解図の自動回転を再開しました" : "3D 分解図の自動回転を停止しました");
+              }}
+            >
+              {playing ? "停止" : "再生"}
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                scene.current?.replay();
+                setPlaying(true);
+                setAnnouncement("3D 分解図の組み立てを再演しました");
+              }}
+            >
+              組み立てを再演
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                scene.current?.reset();
+                setAnnouncement("3D 分解図の視点を初期位置に戻しました");
+              }}
+            >
+              視点を戻す
+            </button>
+            <span className="rdx-sr" aria-live="polite">
+              {announcement}
+            </span>
           </>
         )}
       </div>

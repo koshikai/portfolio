@@ -1,5 +1,51 @@
+import { useEffect, useRef, useState } from "react";
 import type { MDXComponents } from "mdx/types";
 import type React from "react";
+import { Check, Copy } from "lucide-react";
+
+/** コードブロックにコピーボタンを添えるラッパー */
+function CodeBlock(props: React.HTMLAttributes<HTMLPreElement>) {
+  const preRef = useRef<HTMLPreElement>(null);
+  const timerRef = useRef<number | null>(null);
+  const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+    };
+  }, []);
+
+  const handleCopy = async () => {
+    const text = preRef.current?.textContent ?? "";
+    if (!text) return;
+    try {
+      await navigator.clipboard?.writeText(text);
+      setCopied(true);
+      if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+      timerRef.current = window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Clipboard API が使えない環境では何もしない
+    }
+  };
+
+  return (
+    <div className="rdx-code-block">
+      <button
+        type="button"
+        className="rdx-code-copy rdx-mono"
+        onClick={() => void handleCopy()}
+        aria-label={copied ? "コードをコピーしました" : "コードをコピー"}
+      >
+        {copied ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}
+        <span aria-hidden="true">{copied ? "コピー済み" : "コピー"}</span>
+      </button>
+      <span className="rdx-sr" aria-live="polite">
+        {copied ? "コードをクリップボードにコピーしました" : ""}
+      </span>
+      <pre ref={preRef} {...props} />
+    </div>
+  );
+}
 
 /**
  * 事例詳細（/cases/$slug）の MDX 要素。
@@ -7,6 +53,7 @@ import type React from "react";
  */
 export function useMDXComponents(components: MDXComponents): MDXComponents {
   return {
+    pre: (props) => <CodeBlock {...props} />,
     img: ({
       alt = "",
       loading = "lazy",
@@ -19,6 +66,9 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
       <div tabIndex={0} role="region" aria-label="表" className="rdx-prose-table">
         <table {...props} />
       </div>
+    ),
+    th: ({ scope = "col", ...props }: React.ThHTMLAttributes<HTMLTableCellElement>) => (
+      <th scope={scope} {...props} />
     ),
     ...components,
   };

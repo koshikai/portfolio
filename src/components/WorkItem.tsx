@@ -10,7 +10,17 @@ type ImageSet = Pick<NonNullable<Work["image"]>, "desktop" | "mobile">;
  * ライト用・ダーク用を両方置き、表示しない方は CSS で display: none にする（lazy なので読み込まれない）。
  * サイトのダークはトグルで選ぶ方式で OS 設定に従わないため、prefers-color-scheme の source は使わない。
  */
-function WorkPicture({ set, alt, className }: { set: ImageSet; alt: string; className?: string }) {
+function WorkPicture({
+  set,
+  alt,
+  className,
+  priority = false,
+}: {
+  set: ImageSet;
+  alt: string;
+  className?: string;
+  priority?: boolean;
+}) {
   return (
     <picture className={className}>
       <source
@@ -24,7 +34,8 @@ function WorkPicture({ set, alt, className }: { set: ImageSet; alt: string; clas
         width={set.mobile.width}
         height={set.mobile.height}
         alt={alt}
-        loading="lazy"
+        loading={priority ? undefined : "lazy"}
+        fetchPriority={priority ? "high" : undefined}
         decoding="async"
       />
     </picture>
@@ -49,6 +60,7 @@ export function WorkItem({
   index,
   flip = false,
   anchor = false,
+  priority = false,
 }: {
   work: Work;
   compact?: boolean;
@@ -57,6 +69,8 @@ export function WorkItem({
   flip?: boolean;
   /** true なら slug を id にして、ページ内リンクの行き先にする */
   anchor?: boolean;
+  /** LCP 候補になる先頭作品だけ高優先度で読み込む */
+  priority?: boolean;
 }) {
   const external = work.links.live ?? work.links.download;
   const image = work.image && (
@@ -65,6 +79,7 @@ export function WorkItem({
         set={work.image}
         alt={work.image.alt}
         className={work.image.dark ? "rdx-theme-light" : undefined}
+        priority={priority}
       />
       {work.image.dark && (
         <WorkPicture set={work.image.dark} alt={work.image.alt} className="rdx-theme-dark" />

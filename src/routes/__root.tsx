@@ -39,7 +39,7 @@ try {
     var meta = document.querySelector('meta[name="color-scheme"]');
     if (meta) meta.content = "dark";
     var themeColor = document.querySelector('meta[name="theme-color"]');
-    if (themeColor) themeColor.content = "#0a0a0a";
+    if (themeColor) themeColor.content = "#181a17";
   }
 
   var modelCtx =
@@ -131,7 +131,7 @@ export const Route = createRootRoute({
         { name: "viewport", content: "width=device-width, initial-scale=1" },
         { name: "text-scale", content: "scale" },
         { name: "color-scheme", content: "light" },
-        { name: "theme-color", content: "#ffffff" },
+        { name: "theme-color", content: "#f7f6f1" },
         { title: site.title },
         { name: "description", content: site.description },
         { name: "keywords", content: site.keywords.join(", ") },
@@ -141,9 +141,14 @@ export const Route = createRootRoute({
         { property: "og:site_name", content: site.name },
         { property: "og:locale", content: site.locale },
         { property: "og:type", content: "website" },
+        { property: "og:image", content: site.ogImage },
+        { property: "og:image:width", content: "1200" },
+        { property: "og:image:height", content: "630" },
+        { property: "og:image:alt", content: site.ogImageAlt },
         { name: "twitter:card", content: "summary_large_image" },
         { name: "twitter:title", content: site.twitterTitle },
         { name: "twitter:description", content: site.description },
+        { name: "twitter:image", content: site.ogImage },
         { name: "twitter:creator", content: site.twitterHandle },
       ],
       links: [

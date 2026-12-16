@@ -52,13 +52,8 @@
   width: 6px;
   height: 6px;
   margin: 0.35em 0 0 4px;
-  background: #ac331e;
+  background: var(--accent);
   content: "";
-}
-
-:root.dark .site-nav-brand::after,
-:root:has(> head > meta[name="color-scheme"][content="dark"]) .site-nav-brand::after {
-  background: #f3826a;
 }
 
 .site-nav-links {

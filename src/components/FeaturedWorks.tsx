@@ -16,7 +16,7 @@ export function FeaturedWorks() {
       />
       <div className="featured-works__plates">
         {featuredWorks.map((work, i) => (
-          <WorkItem key={work.slug} work={work} index={i + 1} compact={i > 0} />
+          <WorkItem key={work.slug} work={work} index={i + 1} compact={i > 0} priority={i === 0} />
         ))}
       </div>
       <div className="rdx-foot" data-rv>

@@ -4,8 +4,8 @@
   "description": "ソフトウェアエンジニア koshikai のポートフォリオ。Web・AI のプロダクトを自分で作り、自宅のインフラで運用し、研究とデータ分析で検証しています。",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#ffffff",
+  "background_color": "#f7f6f1",
+  "theme_color": "#f7f6f1",
   "icons": [
     {
       "src": "/icon.png",
