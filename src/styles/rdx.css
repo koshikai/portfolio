@@ -16,13 +16,6 @@
   --line: var(--border, #cfcfc4);
   --live: var(--accent);
   --demo: var(--ink);
-  --band: #181a17;
-  --band-panel: #22251f;
-  --band-ink: #f1f0e8;
-  --band-soft: #bcbfb4;
-  --band-line: #454a40;
-  --band-accent: #f3826a;
-  --band-accent-ink: #1b1916;
   --ease: var(--e-out);
 
   flex: 1;
@@ -35,14 +28,6 @@
      約物だけ半角にする halt で詰める。 */
   font-feature-settings: "halt" 1;
   overflow-x: clip;
-}
-
-:root.dark .rdx,
-:root:has(> head > meta[name="color-scheme"][content="dark"]) .rdx {
-  --live: var(--accent);
-  --demo: var(--ink);
-  --band: #1f221d;
-  --band-panel: #282c25;
 }
 
 .rdx *,
@@ -752,44 +737,47 @@ a.rdx-work-media:hover img {
 }
 
 /* ==========================================================================
-   Operate — 反転した帯
+   Operate — 技術図版プレート（配信経路・層構成・運用概要）
    ========================================================================== */
-.rdx-band {
-  margin-top: clamp(80px, 12vw, 160px);
-  padding-block: clamp(72px, 10vw, 128px);
-  border-radius: clamp(20px, 3vw, 40px);
-  background: var(--band);
-  color: var(--band-ink);
-  scroll-margin-top: 16px;
-
-  --ink: var(--band-ink);
-  --soft: var(--band-soft);
-  --line: var(--band-line);
-  --panel: var(--band-panel);
-  --accent: var(--band-accent);
-  --accent-ink: var(--band-accent-ink);
-  --bg: var(--band);
-}
-.rdx-band-outer {
-  padding-inline: clamp(8px, 1.5vw, 24px);
-}
-
 .rdx-pipe {
   position: relative;
-  padding: 24px;
   border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
   background: var(--panel);
 }
-.rdx-pipe-title {
+.rdx-pipe-head {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
-  gap: 4px 16px;
-  margin-bottom: 24px;
+  gap: 8px 16px;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
   color: var(--soft);
   font-size: 0.75rem;
   line-height: 1.5;
+}
+.rdx-pipe-caption {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+.rdx-pipe-fig,
+.rdx-layers-fig {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--accent);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.rdx-pipe-fig::after,
+.rdx-layers-fig::after {
+  content: "";
+  width: 20px;
+  height: 1px;
+  background: var(--line);
 }
 .rdx-pipe-steps {
   position: relative;
@@ -798,22 +786,40 @@ a.rdx-work-media:hover img {
 }
 .rdx-pipe-step {
   position: relative;
-  padding-bottom: 20px;
 }
-.rdx-pipe-step:last-child {
-  padding-bottom: 0;
+.rdx-pipe-step:not(:last-child) {
+  border-bottom: 1px solid var(--line);
 }
 .rdx-pipe-btn {
   display: grid;
-  grid-template-columns: 12px minmax(0, 1fr);
-  gap: 4px 16px;
+  grid-template-columns: 3.25rem minmax(0, 1fr);
+  gap: 2px 12px;
+  align-items: baseline;
   width: 100%;
-  padding: 0;
+  padding: 14px 20px;
   border: 0;
   background: transparent;
   color: inherit;
-  text-align: left;
+  text-align: start;
   cursor: pointer;
+  transition: background-color 0.25s var(--ease);
+}
+.rdx-pipe-btn:hover {
+  background: var(--bg);
+}
+.rdx-pipe-btn[aria-expanded="true"] {
+  background: var(--bg);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+.rdx-pipe-track {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.rdx-pipe-stepno {
+  color: var(--soft);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
 }
 .rdx-pipe-btn:hover .rdx-pipe-node,
 .rdx-pipe-btn[aria-expanded="true"] .rdx-pipe-node {
@@ -823,43 +829,35 @@ a.rdx-work-media:hover img {
   background: var(--accent);
   box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 22%, transparent);
 }
+.rdx-pipe-btn[aria-expanded="true"] .rdx-pipe-stepno,
 .rdx-pipe-btn[aria-expanded="true"] .rdx-pipe-name {
   color: var(--accent);
+}
+.rdx-pipe-btn[aria-expanded="true"] .rdx-pipe-name {
   font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: 4px;
 }
-/* 縦の接続線（モバイル） */
-.rdx-pipe-step:not(:last-child)::before {
-  content: "";
-  position: absolute;
-  top: 12px;
-  bottom: -6px;
-  left: 5.5px;
-  width: 1px;
-  background: var(--line);
-}
-/* 経路を進む線。ノードは 1 秒ごとに順に点灯するので、線も等速で進める */
+/* 経路を進む信号線（モバイルは左端の縦ライン） */
 .rdx-pipe-steps::after {
   content: "";
   position: absolute;
-  top: 11px;
-  bottom: 34px;
-  left: 5px;
+  top: 20px;
+  bottom: 20px;
+  left: 24px;
   width: 2px;
-  border-radius: 2px;
   background: var(--accent);
+  opacity: 0.85;
   transform-origin: top left;
+  pointer-events: none;
   animation: rdx-flow-y 8s linear infinite;
 }
 @keyframes rdx-flow-y {
   0% {
-    opacity: 1;
+    opacity: 0.9;
     transform: scaleY(0);
   }
   75%,
   90% {
-    opacity: 1;
+    opacity: 0.9;
     transform: scaleY(1);
   }
   100% {
@@ -869,12 +867,12 @@ a.rdx-work-media:hover img {
 }
 @keyframes rdx-flow-x {
   0% {
-    opacity: 1;
+    opacity: 0.9;
     transform: scaleX(0);
   }
   75%,
   90% {
-    opacity: 1;
+    opacity: 0.9;
     transform: scaleX(1);
   }
   100% {
@@ -885,17 +883,17 @@ a.rdx-work-media:hover img {
 .rdx-pipe-node {
   z-index: 1;
   position: relative;
-  width: 12px;
-  height: 12px;
-  margin-top: 5px;
-  border: 1px solid var(--soft);
+  width: 10px;
+  height: 10px;
+  flex-shrink: 0;
+  border: 1.5px solid var(--soft);
   border-radius: 999px;
-  background: var(--panel);
+  background: var(--bg);
 }
 .rdx-pipe-node::after {
   content: "";
   position: absolute;
-  inset: -1px;
+  inset: -1.5px;
   border-radius: inherit;
   background: var(--accent);
   opacity: 0;
@@ -909,7 +907,7 @@ a.rdx-work-media:hover img {
   }
   4% {
     opacity: 1;
-    transform: scale(1.5);
+    transform: scale(1.45);
   }
   16% {
     opacity: 1;
@@ -922,63 +920,81 @@ a.rdx-work-media:hover img {
   }
 }
 .rdx-pipe-name {
+  color: var(--ink);
   font-size: 0.875rem;
-  font-weight: 500;
-  line-height: 1.6;
+  font-weight: 600;
+  line-height: 1.45;
+  overflow-wrap: break-word;
 }
 .rdx-pipe-detail {
   grid-column: 2;
   color: var(--soft);
   font-size: 0.75rem;
-  line-height: 1.6;
+  line-height: 1.5;
+}
+
+@media (min-width: 640px) and (max-width: 959px) {
+  .rdx-pipe-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .rdx-pipe-steps::after {
+    display: none;
+  }
+  .rdx-pipe-step:nth-child(odd) {
+    border-inline-end: 1px solid var(--line);
+  }
+  .rdx-pipe-step:nth-last-child(2):nth-child(odd) {
+    border-bottom: 1px solid var(--line);
+  }
 }
 
 @media (min-width: 960px) {
-  .rdx-pipe {
-    padding: 32px;
-  }
   .rdx-pipe-steps {
     grid-template-columns: repeat(7, minmax(0, 1fr));
   }
-  .rdx-pipe-step {
-    padding: 0 12px 0 0;
+  .rdx-pipe-step:not(:last-child) {
+    border-bottom: 0;
+    border-inline-end: 1px solid var(--line);
   }
   .rdx-pipe-btn {
     display: flex;
     flex-direction: column;
-    gap: 0;
+    align-items: flex-start;
+    gap: 8px;
+    height: 100%;
+    padding: 20px 14px 18px;
   }
-  .rdx-pipe-step:not(:last-child)::before {
-    top: 5.5px;
-    bottom: auto;
-    left: 12px;
-    right: 0;
-    width: auto;
-    height: 1px;
+  .rdx-pipe-btn[aria-expanded="true"] {
+    box-shadow: inset 0 2px 0 var(--accent);
   }
-  .rdx-pipe-node {
-    margin: 0 0 16px;
+  .rdx-pipe-track {
+    width: 100%;
+    justify-content: space-between;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line);
   }
   .rdx-pipe-steps::after {
-    top: 5px;
+    top: 24px;
     bottom: auto;
-    left: 6px;
-    right: calc(100% / 7 - 6px);
+    left: 19px;
+    right: calc(100% / 7 - 19px);
     width: auto;
     height: 2px;
     animation-name: rdx-flow-x;
+  }
+  .rdx-pipe-detail {
+    grid-column: auto;
   }
 }
 
 .rdx-pipe-hint {
   color: var(--soft);
-  opacity: 0.85;
 }
 
 .rdx-pipe-drawer {
-  margin-top: 24px;
-  padding-top: 20px;
+  padding: 20px 24px;
   border-top: 1px solid var(--line);
+  background: var(--bg);
   block-size: auto;
   overflow: hidden;
   transition:
@@ -994,7 +1010,7 @@ a.rdx-work-media:hover img {
 .rdx-pipe-drawer-head {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 8px 16px;
   margin-bottom: 10px;
@@ -1002,19 +1018,25 @@ a.rdx-work-media:hover img {
 
 .rdx-pipe-drawer-label {
   font-size: 0.875rem;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--ink);
 }
 
 .rdx-pipe-drawer-spec {
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--panel);
   font-size: 0.75rem;
   color: var(--soft);
 }
 
 .rdx-pipe-drawer-summary {
+  max-width: 56em;
   font-size: 0.9375rem;
   color: var(--soft);
   line-height: 1.75;
+  text-wrap: pretty;
 }
 
 .rdx-pipe-probe {
@@ -1031,12 +1053,13 @@ a.rdx-work-media:hover img {
   min-height: 36px;
   padding: 0 14px;
   border: 1px solid var(--line);
-  border-radius: 999px;
-  background: transparent;
+  border-radius: var(--radius-sm);
+  background: var(--panel);
   color: var(--ink);
   font-size: 0.75rem;
   cursor: pointer;
   transition:
+    background-color 0.25s var(--ease),
     border-color 0.25s var(--ease),
     color 0.25s var(--ease);
 }
@@ -1065,24 +1088,27 @@ a.rdx-work-media:hover img {
 
 .rdx-ops {
   display: grid;
-  gap: 32px;
-  margin-top: clamp(40px, 6vw, 72px);
+  gap: 40px;
+  margin-top: clamp(40px, 5vw, 64px);
 }
 .rdx-ops-facts {
   display: grid;
+  align-content: start;
   border-top: 1px solid var(--line);
 }
 .rdx-ops-facts li {
   display: grid;
   grid-template-columns: 2.5rem minmax(0, 1fr);
   gap: 4px 12px;
-  padding-block: 20px;
+  padding-block: 18px;
   border-bottom: 1px solid var(--line);
 }
 .rdx-ops-facts .rdx-mono {
-  color: var(--soft);
+  color: var(--accent);
   font-size: 0.75rem;
-  line-height: 2.2;
+  font-weight: 500;
+  line-height: 2.1;
+  font-variant-numeric: tabular-nums;
 }
 .rdx-ops-facts :is(h2, h3, h4) {
   font-size: 1.0625rem;
@@ -1096,48 +1122,85 @@ a.rdx-work-media:hover img {
   text-wrap: pretty;
 }
 
-.rdx-layers {
-  display: grid;
-  align-content: start;
-  gap: 4px;
+.rdx-layers-panel,
+.rdx-layers-block {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  align-self: start;
 }
 .rdx-layers-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
   margin-bottom: 12px !important;
   color: var(--soft);
   font-size: 0.75rem;
   line-height: 1.5;
 }
+:where(.rdx-layers-panel, .rdx-layers-block) > .rdx-layers-title {
+  margin-bottom: 0 !important;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+.rdx-layers {
+  display: grid;
+  align-content: start;
+  gap: 0;
+}
 .rdx-layer {
   display: grid;
-  grid-template-columns: 6.5rem minmax(0, 1fr);
-  gap: 12px;
-  padding: 12px 16px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-md);
-  background: var(--panel);
-  font-size: 0.8125rem;
-  line-height: 1.7;
-  transition: translate 0.5s var(--ease);
+  gap: 8px 16px;
+  padding: 14px 20px;
+  transition: background-color 0.25s var(--ease);
+}
+.rdx-layer:not(:first-child) {
+  border-top: 1px solid var(--line);
 }
 .rdx-layer:hover {
-  translate: 4px 0;
+  background: var(--bg);
 }
 .rdx-layer dt {
-  color: var(--soft);
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  color: var(--ink);
   font-size: 0.75rem;
-  line-height: 1.9;
+  font-weight: 600;
+  line-height: 1.6;
+}
+.rdx-layer-code {
+  color: var(--accent);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.rdx-layer dd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.rdx-layer-item {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 0.8125rem;
+  line-height: 1.5;
 }
 
 @media (min-width: 960px) {
   .rdx-ops {
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    gap: 72px;
+    gap: clamp(32px, 5vw, 64px);
   }
 }
 
-/* /engineering: 概要を広い行で並べ、層の構成は 2 列に分ける */
+/* /engineering: 概要を広い行で並べ、層の構成は 2 列の設計図グリッドにする */
 .rdx-layers-block {
-  margin-top: clamp(40px, 6vw, 72px);
+  margin-top: clamp(32px, 5vw, 56px);
 }
 .rdx-foot-links {
   display: flex;
@@ -1156,10 +1219,13 @@ a.rdx-work-media:hover img {
     grid-column: auto;
   }
   .rdx-layers--wide {
-    grid-template-rows: repeat(3, auto);
-    grid-auto-flow: column;
-    grid-auto-columns: minmax(0, 1fr);
-    gap: 8px 16px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .rdx-layers--wide .rdx-layer:nth-child(2) {
+    border-top: 0;
+  }
+  .rdx-layers--wide .rdx-layer:nth-child(odd) {
+    border-inline-end: 1px solid var(--line);
   }
 }
 
@@ -1958,7 +2024,7 @@ a.rdx-work-media:hover img {
   min-height: 28px;
   padding: 4px 10px;
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
   background: var(--panel);
   color: var(--soft);
   font-size: 0.75rem;

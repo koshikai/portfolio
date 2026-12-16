@@ -42,49 +42,46 @@ function Home() {
       <FeaturedWorks />
 
       {/* --- operate --- */}
-      <div className="rdx-band-outer rdx-deferred">
-        <section id="operate" className="rdx-band" aria-labelledby="rdx-operate-heading">
-          <div className="rdx-wrap">
-            <SectionHead
-              id="rdx-operate-heading"
-              label="02"
-              title="デプロイと自宅サーバーの運用"
-              description="main に push したものが、自宅の Proxmox 上でそのまま本番に上がります。バックアップも同じ場所で取っています。"
-            />
+      <section id="operate" className="rdx-wrap rdx-section rdx-deferred" aria-labelledby="rdx-operate-heading">
+        <SectionHead
+          id="rdx-operate-heading"
+          label="02"
+          title="デプロイと自宅サーバーの運用"
+          description="main に push したものが、自宅の Proxmox 上でそのまま本番に上がります。バックアップも同じ場所で取っています。"
+        />
 
-            <Pipeline />
+        <Pipeline />
 
-            <div className="rdx-ops">
-              <ol className="rdx-ops-facts" data-rv="stagger">
-                {operationFacts.map((fact, i) => (
-                  <li key={fact.title}>
-                    <span className="rdx-mono" aria-hidden="true">
-                      {pad2(i + 1)}
-                    </span>
-                    <h3>{fact.title}</h3>
-                    <p>{fact.body}</p>
-                  </li>
-                ))}
-              </ol>
+        <div className="rdx-ops">
+          <ol className="rdx-ops-facts" data-rv="stagger">
+            {operationFacts.map((fact, i) => (
+              <li key={fact.title}>
+                <span className="rdx-mono" aria-hidden="true">
+                  {pad2(i + 1)}
+                </span>
+                <h3>{fact.title}</h3>
+                <p>{fact.body}</p>
+              </li>
+            ))}
+          </ol>
 
-              <div>
-                <p className="rdx-layers-title rdx-mono" data-rv>
-                  層ごとの構成
-                </p>
-                <Layers />
-              </div>
-            </div>
-
-            <div className="rdx-foot" data-rv>
-              <span>構成図・バックアップ方針・技術の詳細</span>
-              <Link to="/engineering" className="rdx-more">
-                Engineering
-                <ArrowUpRight aria-hidden="true" />
-              </Link>
-            </div>
+          <div className="rdx-layers-panel">
+            <p className="rdx-layers-title rdx-mono" data-rv>
+              <span className="rdx-layers-fig">FIG. LAYERS</span>
+              <span>層ごとの構成</span>
+            </p>
+            <Layers />
           </div>
-        </section>
-      </div>
+        </div>
+
+        <div className="rdx-foot" data-rv>
+          <span>構成図・バックアップ方針・技術の詳細</span>
+          <Link to="/engineering" className="rdx-more">
+            Engineering
+            <ArrowUpRight aria-hidden="true" />
+          </Link>
+        </div>
+      </section>
 
       {/* --- research --- */}
       <section id="research" className="rdx-wrap rdx-section rdx-deferred" aria-labelledby="rdx-research-heading">

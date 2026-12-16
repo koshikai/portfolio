@@ -110,7 +110,8 @@ function EngineeringPage() {
         <Pipeline anchor />
         <div className="rdx-layers-block">
           <p className="rdx-layers-title rdx-mono" data-rv>
-            層ごとの構成
+            <span className="rdx-layers-fig">FIG. LAYERS</span>
+            <span>層ごとの構成</span>
           </p>
           <Layers wide />
         </div>
