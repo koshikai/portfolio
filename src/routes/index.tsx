@@ -53,22 +53,26 @@ function Home() {
         <Pipeline />
 
         <div className="rdx-ops">
-          <ol className="rdx-ops-facts" data-rv="stagger">
-            {operationFacts.map((fact, i) => (
-              <li key={fact.title}>
-                <span className="rdx-mono" aria-hidden="true">
-                  {pad2(i + 1)}
-                </span>
-                <h3>{fact.title}</h3>
-                <p>{fact.body}</p>
-              </li>
-            ))}
-          </ol>
-
-          <div className="rdx-layers-panel">
+          <div>
             <p className="rdx-layers-title rdx-mono" data-rv>
-              <span className="rdx-layers-fig">FIG. LAYERS</span>
-              <span>層ごとの構成</span>
+              運用の要点
+            </p>
+            <ol className="rdx-ops-facts" data-rv="stagger">
+              {operationFacts.map((fact, i) => (
+                <li key={fact.title}>
+                  <span className="rdx-mono" aria-hidden="true">
+                    {pad2(i + 1)}
+                  </span>
+                  <h3>{fact.title}</h3>
+                  <p>{fact.body}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          <div>
+            <p className="rdx-layers-title rdx-mono" data-rv>
+              層ごとの構成
             </p>
             <Layers />
           </div>

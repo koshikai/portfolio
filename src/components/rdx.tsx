@@ -151,10 +151,7 @@ export function Pipeline({ anchor = false }: { anchor?: boolean }) {
       data-paused={paused ? "" : undefined}
     >
       <div className="rdx-pipe-head rdx-mono">
-        <span className="rdx-pipe-caption">
-          <span className="rdx-pipe-fig">FIG. PIPELINE</span>
-          <span>このサイトの配信経路</span>
-        </span>
+        <span>このサイトの配信経路</span>
         <span className="rdx-pipe-tools">
           <span className="rdx-pipe-hint">ノードを選択して詳細を確認</span>
           <MotionToggle paused={paused} onToggle={() => setPaused((p) => !p)} label="配信経路" />
@@ -163,8 +160,14 @@ export function Pipeline({ anchor = false }: { anchor?: boolean }) {
       <ol className="rdx-pipe-steps">
         {pipelineSteps.map((step, i) => {
           const isSelected = activeIndex === i;
+          const isPassed = activeIndex !== null && i < activeIndex;
           return (
-            <li key={step.label} className="rdx-pipe-step" style={{ "--i": i } as React.CSSProperties}>
+            <li
+              key={step.label}
+              className="rdx-pipe-step"
+              data-passed={isPassed ? "" : undefined}
+              style={{ "--i": i } as React.CSSProperties}
+            >
               <button
                 type="button"
                 className="rdx-pipe-btn"
@@ -172,9 +175,8 @@ export function Pipeline({ anchor = false }: { anchor?: boolean }) {
                 aria-controls={isSelected ? panelId : undefined}
                 onClick={() => selectStep(i)}
               >
-                <span className="rdx-pipe-track" aria-hidden="true">
+                <span className="rdx-pipe-rail" aria-hidden="true">
                   <span className="rdx-pipe-node" />
-                  <span className="rdx-pipe-stepno rdx-mono">{pad2(i + 1)}</span>
                 </span>
                 <span className="rdx-pipe-name rdx-mono">{step.label}</span>
                 <span className="rdx-pipe-detail rdx-mono"> {step.detail}</span>
@@ -214,23 +216,16 @@ export function Pipeline({ anchor = false }: { anchor?: boolean }) {
   );
 }
 
-/** 自宅基盤の層ごとの構成（上から下へのスタック断面図） */
+/** 自宅基盤の層ごとの構成（1px 罫線とテキストのみの静かな定義リスト） */
 export function Layers({ wide = false }: { wide?: boolean }) {
   return (
     <dl className={wide ? "rdx-layers rdx-layers--wide" : "rdx-layers"} data-rv="stagger">
-      {homelabLayers.map((layer, i) => (
+      {homelabLayers.map((layer) => (
         <div key={layer.layer} className="rdx-layer">
-          <dt className="rdx-mono">
-            <span className="rdx-layer-code" aria-hidden="true">
-              L{pad2(i + 1)}
-            </span>
-            <span>{layer.layer}</span>
-          </dt>
+          <dt className="rdx-mono">{layer.layer}</dt>
           <dd>
             {layer.items.map((item) => (
-              <span key={item} className="rdx-layer-item">
-                {item}
-              </span>
+              <span key={item}>{item}</span>
             ))}
           </dd>
         </div>
