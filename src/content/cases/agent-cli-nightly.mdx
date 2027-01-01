@@ -18,37 +18,6 @@
 
 更新と確認の流れは、毎晩 1 回の定期実行として 2 つの時間帯に分けました。まず 03:00 に本体を更新し、自前パッチ 1 本の整合性を確かめます。1 時間空けた 04:00 に Claude Code・Codex・もう 1 つの CLI の 3 本を更新し、直後にスモークテスト（最低限の起動と基本動作を確かめる簡易検査）を流して結果を記録します。
 
-<Diagram>
-<svg viewBox="0 0 360 226" role="img" aria-label="毎晩 03:00 の本体更新、自前パッチ 1 本の逆適用チェック、04:00 の CLI 群更新、スモークテストと記録の流れ" className="block w-full text-foreground">
-  <defs>
-    <marker id="nf" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M0 0 L8 4 L0 8 z" fill="currentColor" fillOpacity="0.6" />
-    </marker>
-  </defs>
-  <g fill="none" stroke="currentColor" strokeOpacity="0.5">
-    <rect x="0.5" y="0.5" width="359" height="44" />
-    <rect x="0.5" y="60.5" width="359" height="44" />
-    <rect x="0.5" y="120.5" width="359" height="44" />
-    <rect x="0.5" y="180.5" width="359" height="44" />
-    <path d="M180 44 V60" markerEnd="url(#nf)" />
-    <path d="M180 104 V120" markerEnd="url(#nf)" />
-    <path d="M180 164 V180" markerEnd="url(#nf)" />
-  </g>
-  <g fill="currentColor" fontSize="11" fontFamily="ui-monospace, monospace" textAnchor="middle">
-    <text x="180" y="21">03:00　本体の更新</text>
-    <text x="180" y="81">自前パッチの逆適用チェック</text>
-    <text x="180" y="141">04:00　CLI 群の更新</text>
-    <text x="180" y="201">スモークテストと記録</text>
-    <g fontSize="10" fillOpacity="0.75">
-      <text x="180" y="35">毎晩 1 回の定期更新</text>
-      <text x="180" y="95">上流未反映の 1 本を毎回検証</text>
-      <text x="180" y="155">Claude Code / Codex / もう 1 つの CLI</text>
-      <text x="180" y="215">更新後の健全性確認と成否の保存</text>
-    </g>
-  </g>
-</svg>
-</Diagram>
-
 毎晩 1 回の実行で通る手順は次の 4 段です。
 
 - 03:00 に本体を更新し、上流の最新状態を取り込む

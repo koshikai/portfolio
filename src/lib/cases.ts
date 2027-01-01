@@ -35,7 +35,7 @@ export const caseItems: CaseItem[] = [
   {
     slug: "smoke-it",
     axis: "build",
-    title: "Smoke it.: 3D の箱から 1 本ずつ記録する、AI コーチ付き喫煙記録 PWA",
+    title: "Smoke it.: 3D の箱から 1 本ずつ付ける喫煙記録 PWA",
     summary:
       "開けた箱を 3D で表示し、1 本取り出して着火から灰皿まで演出付きで記録する喫煙記録 PWA。箱棚・写真からのドット絵生成・傾向分析・記録を踏まえた AI コーチで、自分の習慣を客観的に振り返れる。",
     tags: ["TanStack Start", "Three.js", "PWA", "PostgreSQL", "MCP"],

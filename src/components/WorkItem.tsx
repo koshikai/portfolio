@@ -42,6 +42,24 @@ function WorkPicture({
   );
 }
 
+/** 作品の画面。サイトのテーマに合う方だけが出る。`.rdx-work-media` の中に置く */
+export function WorkImage({ work, priority = false }: { work: Work; priority?: boolean }) {
+  if (!work.image) return null;
+  return (
+    <>
+      <WorkPicture
+        set={work.image}
+        alt={work.image.alt}
+        className={work.image.dark ? "rdx-theme-light" : undefined}
+        priority={priority}
+      />
+      {work.image.dark && (
+        <WorkPicture set={work.image.dark} alt={work.image.alt} className="rdx-theme-dark" />
+      )}
+    </>
+  );
+}
+
 /**
  * 作品 1 件。トップと /works の両方で使う（見た目は `styles/rdx.css` の `.rdx-work`）。
  *
@@ -73,19 +91,7 @@ export function WorkItem({
   priority?: boolean;
 }) {
   const external = work.links.live ?? work.links.download;
-  const image = work.image && (
-    <>
-      <WorkPicture
-        set={work.image}
-        alt={work.image.alt}
-        className={work.image.dark ? "rdx-theme-light" : undefined}
-        priority={priority}
-      />
-      {work.image.dark && (
-        <WorkPicture set={work.image.dark} alt={work.image.alt} className="rdx-theme-dark" />
-      )}
-    </>
-  );
+  const image = work.image && <WorkImage work={work} priority={priority} />;
   const className = [
     "rdx-work",
     brief && "rdx-work--brief",

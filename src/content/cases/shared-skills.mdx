@@ -22,37 +22,6 @@ Hermes Agent を複数のプロファイル（用途ごとに状態や設定を�
 
 こうした制約を踏まえ、スキルの本体は 1 か所の共有ディレクトリに集約し、どのスキルを有効にするかだけを各プロファイル側で選ぶ構成にしました。手順の記述と利用の選択を分けることで、複数のプロファイルが同じ手順書を参照しつつ、用途に合わないスキルを読み込まずに済みます。
 
-<Diagram>
-<svg viewBox="0 0 360 226" role="img" aria-label="project、local、external の優先順位でスキルを探し、重複0件で各プロファイルへ読み込む流れ" className="block w-full text-foreground">
-  <defs>
-    <marker id="sk" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="currentColor" fillOpacity="0.6" /></marker>
-  </defs>
-  <g fill="none" stroke="currentColor" strokeOpacity="0.5">
-    <rect x="0.5" y="0.5" width="359" height="44" />
-    <rect x="0.5" y="60.5" width="359" height="44" />
-    <rect x="0.5" y="120.5" width="359" height="44" />
-    <rect x="0.5" y="180.5" width="359" height="44" />
-    <path d="M180 44 V60" markerEnd="url(#sk)" />
-    <path d="M180 104 V120" markerEnd="url(#sk)" />
-    <path d="M180 164 V180" markerEnd="url(#sk)" />
-  </g>
-  <g fill="currentColor" fontFamily="ui-monospace, monospace" textAnchor="middle">
-    <g fontSize="11">
-      <text x="180" y="21">1. project（最優先）</text>
-      <text x="180" y="81">2. local（プロファイル固有）</text>
-      <text x="180" y="141">3. external（共有 git）</text>
-      <text x="180" y="201">各プロファイルで選択・点検</text>
-    </g>
-    <g fontSize="10" fillOpacity="0.75">
-      <text x="180" y="35">作業対象リポジトリ側</text>
-      <text x="180" y="95">同名コピーで共有側が無視される</text>
-      <text x="180" y="155">38 本・毎晩 02:15 自動コミット</text>
-      <text x="180" y="215" fontSize="9.5">重複 0 件・更新待ち 0 件・孤立 lock 0 件</text>
-    </g>
-  </g>
-</svg>
-</Diagram>
-
 導入にあたって最初に行ったのは、本数の削減です。2026-11-16 に 66 本で共有ディレクトリを立ち上げた当日、一度も使われていない上流由来の 27 本（開始時 66 本の約 4 割）を稼働領域から外し、39 本まで絞りました。2026-11-26 時点では 38 本です。外したファイルは即座に削除せず `.archive` へ退避し、参照や復元が必要になっても元の記述を確認できる状態を残しました。
 
 共有ディレクトリ自体は git で管理し、エージェントが書き換えた分を毎晩 02:15（1 日 1 回）に自動でコミットする仕組みを入れました。作業の中でエージェントが手順書を修正しても、その日のうちに差分が履歴へ入ります。変更がない日は何もしない設定のため、意味のない空コミットは積み上がりません。人の手で整理した変更とエージェントによる追記の両方が同じ履歴に並ぶので、意図とずれた修正が入った場合でも差分を見て戻せます。

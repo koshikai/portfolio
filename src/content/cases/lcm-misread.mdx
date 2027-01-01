@@ -22,41 +22,6 @@
 
 未圧縮と見えた 12 会話の原因を確かめるにあたり、設定値の変更やコードの修正には進まず、ログと計測記録から「何を数えているか」を順に突き合わせました。
 
-<Diagram>
-<svg viewBox="0 0 360 200" role="img" aria-label="本会話は閾値超過の未圧縮が 0 件かつ 11-20〜26 で圧縮の開始 27 回に対して完了も 27 回だが、ホスト側で圧縮を切ったレビュー用 fork が fork の会話 ID で telemetry に記録されて集計に混ざるため、監視上で閾値超過かつ未圧縮が 12 会話に見える構造" className="block w-full text-foreground">
-  <defs>
-    <marker id="lcm-flow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M0 0 L8 4 L0 8 z" fill="currentColor" fillOpacity="0.6" />
-    </marker>
-  </defs>
-  <g fill="none" stroke="currentColor" strokeOpacity="0.5">
-    <rect x="0.5" y="0.5" width="175" height="70" />
-    <rect x="184.5" y="0.5" width="175" height="70" strokeDasharray="4 3" />
-    <rect x="0.5" y="94.5" width="359" height="42" />
-    <rect x="0.5" y="157.5" width="359" height="42" />
-    <path d="M88 71 V94" markerEnd="url(#lcm-flow)" />
-    <path d="M272 71 V94" strokeDasharray="4 3" markerEnd="url(#lcm-flow)" />
-    <path d="M180 137 V157" markerEnd="url(#lcm-flow)" />
-  </g>
-  <g fill="currentColor" fontFamily="ui-monospace, monospace" textAnchor="middle">
-    <g fontSize="11">
-      <text x="88" y="22">本会話（保存対象）</text>
-      <text x="272" y="22">レビュー用 fork</text>
-      <text x="180" y="112">telemetry 集計（prompt_tokens / キャッシュ込み）</text>
-      <text x="180" y="175">監視上の見え方：閾値超過・未圧縮が 12 会話</text>
-    </g>
-    <g fontSize="10" fillOpacity="0.75">
-      <text x="88" y="40">閾値超過・未圧縮は 0 件</text>
-      <text x="88" y="57">11-20〜26 開始 27 / 完了 27</text>
-      <text x="272" y="40">ホスト側で圧縮を無効化</text>
-      <text x="272" y="57">fork の会話 ID で記録</text>
-      <text x="180" y="129">本会話と fork の会話 ID が同じ集計に混ざる</text>
-      <text x="180" y="191">12 会話はすべて fork / 本会話の未圧縮は 0 件</text>
-    </g>
-  </g>
-</svg>
-</Diagram>
-
 最初に、閾値判定とモニタが同じ量を参照しているかを照合しました。片方がキャッシュを除いたトークン数を見ていて、もう片方がキャッシュ込みの値を数えていれば、圧縮処理に異常がなくても監視上は閾値超過に見えます。双方の基準を確認したところ、どちらもキャッシュ込みの `prompt_tokens` を見ていました。
 
 次に、閾値を超えたのに未圧縮と見えていた 12 会話について、個別の会話 ID をログと突き合わせました。12 会話それぞれが保存されている本会話なのか、バックグラウンドのレビュー用 fork なのかを個別に確認しました。ホスト側のログに出力される `keeping compression DISABLED on this review fork` の行と telemetry の会話 ID を対応付け、集計へ混入していた対象を特定しました。

@@ -2,43 +2,7 @@
 
 Proxmox の LXC に Immich 3.4.1 を直接インストールして動かしています（Docker は使いません）。PostgreSQL と Redis も同じ LXC に置き、顔検出・画像検索（CLIP）・文字認識の 3 つだけを LAN 上の Windows PC の GPU に送ります。画像は約 1.8 万枚で、1 枚あたりの顔検出と CLIP の埋め込みは約 60 ミリ秒です。更新は本体と推論コンテナを同じバージョンに揃えて上げます。
 
-<Diagram>
-<svg viewBox="0 0 360 252" role="img" aria-label="スマホアプリとブラウザからリバースプロキシ越しに Immich 本体へ入る。本体は LXC 上の PostgreSQL と Redis を使い、機械学習の推論だけを LAN 越しに Windows PC の GPU コンテナへ送る。LXC 内のローカル ML は待機用" className="block w-full text-foreground">
-  <defs>
-    <marker id="im-flow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M0 0 L8 4 L0 8 z" fill="currentColor" fillOpacity="0.6" />
-    </marker>
-  </defs>
-  <g fill="none" stroke="currentColor" strokeOpacity="0.5">
-    <rect x="0.5" y="0.5" width="359" height="34" />
-    <rect x="0.5" y="46.5" width="359" height="30" />
-    <rect x="0.5" y="88.5" width="212" height="62" />
-    <rect x="224.5" y="88.5" width="135" height="62" strokeDasharray="4 3" />
-    <rect x="0.5" y="176.5" width="359" height="74" />
-    <path d="M180 34 V46" markerEnd="url(#im-flow)" />
-    <path d="M106 76 V88" markerEnd="url(#im-flow)" />
-    <path d="M212 119 H224" strokeDasharray="4 3" markerEnd="url(#im-flow)" />
-    <path d="M106 150 V176" markerEnd="url(#im-flow)" />
-  </g>
-  <g fill="currentColor" fontSize="11" fontFamily="ui-monospace, monospace" textAnchor="middle">
-    <text x="180" y="22">スマホアプリ / ブラウザ</text>
-    <text x="180" y="65">リバースプロキシ（HTTPS・WebSocket）</text>
-    <text x="106" y="107">Immich 3.4.1　LXC</text>
-    <text x="106" y="123" fontSize="10" fillOpacity="0.75">API / ジョブ処理 / systemd</text>
-    <text x="106" y="138" fontSize="10" fillOpacity="0.75">PostgreSQL + Redis 同居</text>
-    <text x="292" y="107">ローカル ML</text>
-    <text x="292" y="123" fontSize="10" fillOpacity="0.75">待機用</text>
-    <text x="292" y="138" fontSize="10" fillOpacity="0.75">常用しない</text>
-    <text x="180" y="196">Windows PC　WSL コンテナ（CUDA）</text>
-    <text x="180" y="214" fontSize="10" fillOpacity="0.75">顔検出・認識　antelopev2</text>
-    <text x="180" y="228" fontSize="10" fillOpacity="0.75">画像検索　XLM-Roberta-Large-ViT-H-14</text>
-    <text x="180" y="242" fontSize="10" fillOpacity="0.75">文字認識　PP-OCRv5</text>
-  </g>
-  <text x="116" y="167" fill="currentColor" fillOpacity="0.75" fontSize="10" fontFamily="ui-monospace, monospace">推論リクエスト（3003）</text>
-</svg>
-</Diagram>
-
-## 省電力サーバーの限界と、眠っている GPU
+## 省電力サーバーの限界と眠っている GPU
 
 自宅の Proxmox サーバーで、Google フォトの代替として写真管理ツール「Immich」を動かしています。常時稼働させるサーバーは電気代を抑えるため省電力な小型ノードを選びましたが、Immich の導入で壁に当たりました。
 

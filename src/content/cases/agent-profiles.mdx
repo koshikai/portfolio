@@ -22,37 +22,6 @@
 
 5 つのプロファイルは、用途が増えるたびに段階的に足しました。全体の記録は 2026-05-03 から始まり、追加プロファイルは早いもので 2026-06-28（2026-11-26 までの稼働 151 日間）、遅いもので 2026-08-12（同 106 日間）から動かしています。
 
-<Diagram>
-<svg viewBox="0 0 360 202" role="img" aria-label="1つの常駐ゲートウェイが5つのプロファイルを多重化し、履歴DBや記憶DBなどを分離、スキル実体・ネットワーク・パスワード保管庫のセッションを共有する構成" className="block w-full text-foreground">
-  <defs>
-    <marker id="prof-flow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M0 0 L8 4 L0 8 z" fill="currentColor" fillOpacity="0.6" />
-    </marker>
-  </defs>
-  <g fill="none" stroke="currentColor" strokeOpacity="0.5">
-    <rect x="0.5" y="0.5" width="359" height="40" />
-    <rect x="0.5" y="60.5" width="359" height="42" />
-    <rect x="0.5" y="126.5" width="174" height="75" />
-    <rect x="185.5" y="126.5" width="174" height="75" strokeDasharray="4 3" />
-    <path d="M180 41 V60" markerEnd="url(#prof-flow)" />
-    <path d="M120 103 V114 H88 V126" markerEnd="url(#prof-flow)" />
-    <path d="M240 103 V114 H272 V126" strokeDasharray="4 3" markerEnd="url(#prof-flow)" />
-  </g>
-  <g fill="currentColor" fontSize="11" fontFamily="ui-monospace, monospace" textAnchor="middle">
-    <text x="180" y="18">常駐ゲートウェイ（1 プロセス多重化）</text>
-    <text x="180" y="33" fontSize="9.5" fillOpacity="0.75">操作時に -p でプロファイルを明示</text>
-    <text x="180" y="79">5 つの用途別プロファイル</text>
-    <text x="180" y="94" fontSize="9.5" fillOpacity="0.75">統括・開発・個人・研究・残る 1 つ</text>
-    <text x="87.5" y="146" fontSize="10.5">プロファイル別に分離</text>
-    <text x="87.5" y="165" fontSize="9.5" fillOpacity="0.75">履歴 DB・記憶 DB</text>
-    <text x="87.5" y="182" fontSize="9.5" fillOpacity="0.75">スキル選択・cron・MCP</text>
-    <text x="272.5" y="146" fontSize="10.5">全プロファイルで共有</text>
-    <text x="272.5" y="165" fontSize="9.5" fillOpacity="0.75">スキル実体・ネットワーク</text>
-    <text x="272.5" y="182" fontSize="9.5" fillOpacity="0.75">パスワード保管庫セッション</text>
-  </g>
-</svg>
-</Diagram>
-
 プロファイルごとに分けた要素は次の 4 つです。
 
 - 履歴 DB と記憶 DB：プロファイルごとに別ファイルで持ち、会話ログと fact が他の作業場へ混ざらないようにする

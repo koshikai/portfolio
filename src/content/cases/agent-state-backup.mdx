@@ -26,40 +26,6 @@
 4. 全 10 本が検証を通過した場合だけ、暗号化リモート経由でクラウドへ転送する
 5. 転送の完了後、コード上の設定に従い、リモートは直近 14 日分、ローカルは直近 3 世代分を残して古い世代を削除する
 
-<Diagram>
-<svg viewBox="0 0 360 240" role="img" aria-label="毎日01:45に10本のアーカイブを作成し、送る前に全本をgzip -tとtar -tzfで検証する。1本でも失敗すれば中断して旧世代を保持し、全本合格のときだけ暗号化リモート経由でクラウドへ転送して世代を整理する流れ" className="block w-full text-foreground">
-  <defs>
-    <marker id="asb-flow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M0 0 L8 4 L0 8 z" fill="currentColor" fillOpacity="0.6" />
-    </marker>
-  </defs>
-  <g fill="none" stroke="currentColor" strokeOpacity="0.5">
-    <rect x="0.5" y="0.5" width="359" height="44" />
-    <rect x="0.5" y="61.5" width="206" height="48" />
-    <rect x="225.5" y="61.5" width="134" height="48" strokeDasharray="4 3" />
-    <rect x="0.5" y="132.5" width="359" height="44" />
-    <rect x="0.5" y="195.5" width="359" height="44" />
-    <path d="M180 45 V61" markerEnd="url(#asb-flow)" />
-    <path d="M207 85 H225" strokeDasharray="4 3" markerEnd="url(#asb-flow)" />
-    <path d="M103 110 V132" markerEnd="url(#asb-flow)" />
-    <path d="M180 177 V195" markerEnd="url(#asb-flow)" />
-  </g>
-  <g fill="currentColor" fontSize="11" fontFamily="ui-monospace, monospace" textAnchor="middle">
-    <text x="180" y="19">毎日 01:45　取得・圧縮（10 本・約 1.8 GiB）</text>
-    <text x="180" y="35" fontSize="9.5" fillOpacity="0.75">5 プロファイル・会話 DB・作業ディレクトリ・bundle 等</text>
-    <text x="103" y="81">送る前の全本検証</text>
-    <text x="103" y="97" fontSize="9.5" fillOpacity="0.75">gzip -t / tar -tzf</text>
-    <text x="292" y="81" fontSize="10.5">1 本でも失敗</text>
-    <text x="292" y="97" fontSize="9.5" fillOpacity="0.75">中断・旧世代を保持</text>
-    <text x="180" y="151">暗号化リモート経由でクラウドへ転送</text>
-    <text x="180" y="167" fontSize="9.5" fillOpacity="0.75">所要 約 13 分（オフサイト 1 か所）</text>
-    <text x="180" y="214">世代整理と保持</text>
-    <text x="180" y="230" fontSize="9.5" fillOpacity="0.75">リモート 14 日・ローカル 3 世代（復元未試験）</text>
-  </g>
-  <text x="111" y="124" fill="currentColor" fillOpacity="0.75" fontSize="9" fontFamily="ui-monospace, monospace">全 10 本合格</text>
-</svg>
-</Diagram>
-
 検証を `gzip -t` と `tar -tzf` の 2 段階に分けたのは、確認できる層が違うためです。`gzip -t` は圧縮データが終端まで破損していないことを確かめますが、中身の tar 構造やファイル一覧が正常に読めるかまでは見ません。続けて `tar -tzf` で一覧を末尾まで読み切ることで、少なくとも展開して中身を取り出せる形式であることを送信前に確かめています。
 
 削除との前後関係も固定しました。1 晩の 10 本のうち 1 本でも検証に失敗した時点で処理を中断し、転送も旧世代の削除も行いません。最新世代が欠けた状態でローカル 3 世代やリモート 14 日の古い退避物を消すと、正常に戻せる地点そのものを失います。検証の合格を転送と削除の前提に置くことで、異常な夜間処理が過去の健全な世代を押し流す経路を断っています。

@@ -1,4 +1,4 @@
-## 禁煙を押し付けず、習慣を記録して振り返る PWA
+## 禁煙を押し付けず習慣を記録して振り返る PWA
 
 喫煙本数や支出を記録して自分の習慣を振り返ろうとしたとき、既存の禁煙・節煙アプリにはいくつかの不満がありました。初期登録の手数が多く、画面デザインも警告的・医療的すぎて開くのが億劫になる点です。また、公開当初は禁煙を目指すアプリとして作っていたものの、運用を続けるなかで「吸わないように促すのではなく、吸った本数をそのまま記録してあとから振り返る」方針へ舵を切りました。
 
@@ -38,38 +38,11 @@ AI コーチ機能は OpenRouter API を介し、ユーザーの直近の記録�
 
 パッケージの絵柄はテンプレートやドット絵エディタで描けるほか、実際の箱の写真を撮ってドット絵を生成し、そのまま手直しして箱に貼り付けられるようにしています。
 
-### オフライン記録と冪等な同期、カスタム Service Worker
+### オフライン記録・冪等な同期・カスタム Service Worker
 
 圏外や機内モードでも記録が途切れないよう、オフライン時は 3D の引き抜き演出に入る前にまず IndexedDB のキューへ保存し、通信復帰時に自動で同期する構成にしました。各操作にはクライアント側で `operation_id` を振り、サーバー側の `ProcessedLogOperation` テーブルで処理済みを管理することで、再送による二重登録を防いでいます。
 
-<Diagram>
-<svg viewBox="0 0 360 226" role="img" aria-label="3D の箱で記録するとオフライン時は IndexedDB キューに保存され、operation_id 付きで PostgreSQL に冪等同期し、直近集計を AI コーチへ渡す流れ" className="block w-full text-foreground">
-  <defs>
-    <marker id="smoke-flow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M0 0 L8 4 L0 8 z" fill="currentColor" fillOpacity="0.6" />
-    </marker>
-  </defs>
-  <g fill="none" stroke="currentColor" strokeOpacity="0.5">
-    <rect x="0.5" y="0.5" width="359" height="44" />
-    <rect x="0.5" y="60.5" width="359" height="44" />
-    <rect x="0.5" y="120.5" width="359" height="44" />
-    <rect x="0.5" y="180.5" width="359" height="44" />
-    <path d="M180 44 V60" markerEnd="url(#smoke-flow)" />
-    <path d="M180 104 V120" markerEnd="url(#smoke-flow)" />
-    <path d="M180 164 V180" markerEnd="url(#smoke-flow)" />
-  </g>
-  <g fill="currentColor" fontSize="11" fontFamily="ui-monospace, monospace" textAnchor="middle">
-    <text x="180" y="21">3D の箱から 1 本を記録</text>
-    <text x="180" y="35" fontSize="9.5" fillOpacity="0.72">演出の前にローカルへ保存（着火・灰皿アニメーション）</text>
-    <text x="180" y="81">IndexedDB キュー（operation_id 付き）</text>
-    <text x="180" y="95" fontSize="9.5" fillOpacity="0.72">圏外でも保存し、復帰時に自動リトライ</text>
-    <text x="180" y="141">PostgreSQL + ProcessedLogOperation</text>
-    <text x="180" y="155" fontSize="9.5" fillOpacity="0.72">重複登録を防止し、箱スロット・支出・写真を永続化</text>
-    <text x="180" y="201">AI コーチ（OpenRouter SSE）</text>
-    <text x="180" y="215" fontSize="9.5" fillOpacity="0.72">直近 4 週間・開封中の箱・支出を要約注入 / 候補フォールバック</text>
-  </g>
-</svg>
-</Diagram>
+<CaseFlow name="smoke-offline" />
 
 圏外でアプリを起動したときは、Service Worker がインストール時に保存しておいたオフライン記録ページ（`/offline.html`）を返します。このページはアプリ本体と同じ IndexedDB のキューに書き込むため、圏外で付けた記録も復帰後に同じ経路で同期されます。
 

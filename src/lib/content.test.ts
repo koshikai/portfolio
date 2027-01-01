@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
+import { caseFlows } from "./case-figures";
 import { caseItems, getCaseBySlug } from "./cases";
 import { capabilities, homelab } from "./engineering";
 import { profile } from "./profile";
@@ -70,6 +71,16 @@ describe("content data", () => {
       const slug = item.href?.match(/^\/cases\/(.+)$/)?.[1];
       if (slug) expect(getCaseBySlug(slug), item.href).toBeDefined();
     }
+  });
+
+  it("gives every case study a lead figure", () => {
+    const workCases = works.filter((work) => work.image).map((work) => work.links.caseSlug);
+    for (const { slug } of caseItems) {
+      // jr-hokkaido-pbl は割合の棒（LiftBars）を使う
+      const hasFigure = slug in caseFlows || workCases.includes(slug) || slug === "jr-hokkaido-pbl";
+      expect(hasFigure, slug).toBe(true);
+    }
+    for (const slug of Object.keys(caseFlows)) expect(getCaseBySlug(slug), slug).toBeDefined();
   });
 
   it("keeps the control run consistent: reaches the target before the deadline and stays there", () => {

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import type { MDXComponents } from "mdx/types";
 import type React from "react";
 import { Check, Copy } from "lucide-react";
+import { CaseFlow, RecallBars } from "@/components/CaseFigure";
 
 /** コードブロックにコピーボタンを添えるラッパー */
 function CodeBlock(props: React.HTMLAttributes<HTMLPreElement>) {
@@ -47,22 +48,14 @@ function CodeBlock(props: React.HTMLAttributes<HTMLPreElement>) {
   );
 }
 
-/** 記事に直接書いた SVG の図。狭い画面では文字が潰れないよう、縮めずに横へ送る */
-function Diagram({ children }: { children: React.ReactNode }) {
-  return (
-    <div tabIndex={0} role="region" aria-label="図" className="rdx-diagram">
-      {children}
-    </div>
-  );
-}
-
 /**
  * 事例詳細（/cases/$slug）の MDX 要素。
  * 見た目は `styles/rdx.css` の `.rdx-prose` で全ページ共通のトークンに揃える。
  */
 export function useMDXComponents(components: MDXComponents): MDXComponents {
   return {
-    Diagram,
+    CaseFlow,
+    RecallBars,
     pre: (props) => <CodeBlock {...props} />,
     img: ({
       alt = "",

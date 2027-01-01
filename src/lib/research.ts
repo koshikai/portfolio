@@ -105,8 +105,8 @@ export const controlRun = {
 
 /** 鉄道の冬期リスクで、不転換が起きた割合の比較 */
 export const liftComparison = [
-  { label: "全体", percent: 1.59, display: "1.59%" },
-  { label: "6 時間降水 5mm 以上かつ -8℃ 以下", percent: 32, display: "32.0%" },
+  { label: "ポイント不転換の割合（全体）", value: 1.59, display: "1.59%" },
+  { label: "6 時間降水 5mm 以上かつ -8℃ 以下のとき", value: 32, display: "32.0%" },
 ];
 
 export type PublicationStatus = "presented" | "accepted";

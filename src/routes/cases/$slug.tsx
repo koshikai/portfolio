@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ComponentType } from "react";
 import type { MDXComponents } from "mdx/types";
 import { createFileRoute, notFound, Link } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
+import { CaseFigure } from "@/components/CaseFigure";
 import { CaseRows, SectionHead } from "@/components/rdx";
 import { AXES, getCaseBySlug, getCasesByAxis } from "@/lib/cases";
 import { pageHead } from "@/lib/metadata";
@@ -59,7 +60,6 @@ function CaseDetailPage() {
   // 同じ軸の関連事例（現在の記事を除き、新しい順に最大 3 件）
   const related = getCasesByAxis(item.axis)
     .filter((entry) => entry.slug !== item.slug)
-    .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
     .slice(0, 3);
 
   // 本文内の h2 / h3 から記事内目次（TOC）を自動生成し、現在位置を追従する
@@ -109,84 +109,61 @@ function CaseDetailPage() {
             <ArrowLeft aria-hidden="true" />
             {axis.section}
           </Link>
+          <time dateTime={item.publishedAt}>{item.publishedAt}</time>
         </div>
         <SectionHead as="h1" small title={item.title} />
-        <p className="rdx-article-meta">
-          <time dateTime={item.publishedAt}>{item.publishedAt}</time>
-        </p>
+        <CaseFigure slug={item.slug} />
+        {brief.length > 0 && (
+          <dl className="case-brief">
+            {brief.map((d) => (
+              <div key={d.label}>
+                <dt>{d.label}</dt>
+                <dd>{d.body}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
       </div>
 
       <div className="case-layout">
-        {(brief.length > 0 || toc.length >= 2) && (
-          <aside className="case-brief" aria-label="この事例の要約と目次">
-            {brief.length > 0 && (
-              <dl className="rdx-pmr">
-                {brief.map((d) => (
-                  <div key={d.label}>
-                    <dt>{d.label}</dt>
-                    <dd>{d.body}</dd>
-                  </div>
-                ))}
-              </dl>
-            )}
-            {toc.length >= 2 && (
-              <nav className="case-toc" aria-label="記事の目次">
-                <p className="case-toc-title">目次</p>
-                <ol>
-                  {toc.map((entry) => (
-                    <li key={entry.id} data-level={entry.level}>
-                      <a
-                        href={`#${entry.id}`}
-                        aria-current={activeId === entry.id ? "location" : undefined}
-                      >
-                        {entry.text}
-                      </a>
-                    </li>
-                  ))}
-                </ol>
-              </nav>
-            )}
-          </aside>
+        {toc.length >= 2 && (
+          <nav className="case-toc" aria-labelledby="case-toc-title">
+            <p id="case-toc-title" className="case-toc-title">
+              目次
+            </p>
+            <ol>
+              {toc.map((entry) => (
+                <li key={entry.id} data-level={entry.level}>
+                  <a
+                    href={`#${entry.id}`}
+                    aria-current={activeId === entry.id ? "location" : undefined}
+                  >
+                    {entry.text}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
         )}
         <article ref={articleRef} className="case-article-content rdx-prose">
           {Content ? <Content components={mdxComponents} /> : null}
         </article>
       </div>
 
-      {related.length > 0 && (
-        <section className="rdx-wrap rdx-section" aria-labelledby="related-cases">
-          <SectionHead
-            id="related-cases"
-            title={`ほかの${axis.casesTitle}`}
-          />
-          <CaseRows items={related} />
-          <div className="rdx-foot">
-            <span className="rdx-foot-links">
-              <Link to={axis.href} className="rdx-more">
-                {axis.section}
-              </Link>
-              <Link to="/cases" className="rdx-more">
-                すべての事例
-              </Link>
-            </span>
-          </div>
-        </section>
-      )}
-
-      {related.length === 0 && (
-        <div className="rdx-wrap">
-          <div className="rdx-foot">
-            <span className="rdx-foot-links">
-              <Link to={axis.href} className="rdx-more">
-                {axis.section}
-              </Link>
-              <Link to="/cases" className="rdx-more">
-                すべての事例
-              </Link>
-            </span>
+      <section className="rdx-wrap rdx-section rdx-case-group" aria-labelledby="related-cases">
+        <SectionHead id="related-cases" title={`ほかの${axis.casesTitle}`} />
+        <div>
+          <CaseRows items={related} brief />
+          <div className="rdx-foot rdx-foot-links">
+            <Link to={axis.href} className="rdx-more">
+              {axis.section}
+            </Link>
+            <Link to="/cases" className="rdx-more">
+              すべての事例
+            </Link>
           </div>
         </div>
-      )}
+      </section>
     </main>
   );
 }

@@ -73,10 +73,10 @@
 
 - `SiteHeader` / `Footer`（`__root.tsx`）: 全ページ共通。ヘッダーは上端に浮かせたバーで、現在地に `aria-current` を付ける。見た目は `styles/site-chrome.css`
 - `components/rdx.tsx`: 全ページで使う部品（見出し `SectionHead`、事例の行 `CaseRows`、配信経路 `Pipeline`、技術一覧 `StackRows` など）。見た目は `styles/rdx.css` の `.rdx` 配下で、各ページは `<main className="rdx">` の内側に組む
-- 下層ページの図: `HomelabRack.tsx`（自宅サーバーの構成）、`ResearchFigures.tsx`（制御の実行例・割合の比較）、`SunPathDiagram.tsx`（ひだまりマップの模式図）。見た目は `styles/page-figures.css`
+- 下層ページの図: `HomelabRack.tsx`（自宅サーバーの構成）、`ResearchFigures.tsx`（制御の実行例・割合の比較）、`SunPathDiagram.tsx`（ひだまりマップの模式図）、`CaseFigure.tsx`（記事の流れ図。データは `lib/case-figures.ts`）。見た目は `styles/page-figures.css`
 - `WorkItem`: 作品 1 件。トップと `/works` で共有する
 - `ThemeToggle`: ライト既定。ダークを選んだときだけ localStorage に保存する
-- 事例の本文（MDX）は `.rdx` の外に置く。`.rdx` は見出しや段落の余白を消すので、中に入れると記事の組みが崩れる
+- 事例の本文（MDX）は `.rdx-prose` で組む。`.rdx` が消した見出しや段落の余白を、ここで付け直している
 
 ## ビルド・出力
 

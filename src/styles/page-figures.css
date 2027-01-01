@@ -259,6 +259,193 @@
   background: var(--accent);
 }
 
+/* --- /cases: 流れ図 ---
+   段の高さを揃え、箱の中央に線を刺す。幅が足りない所では縦に並べる */
+.flow {
+  container-type: inline-size;
+  margin: 0;
+}
+
+.flow-stages {
+  display: grid;
+}
+
+.flow-boxes {
+  display: grid;
+  gap: 8px;
+}
+
+.flow-box {
+  display: grid;
+  align-content: center;
+  gap: 4px 24px;
+  padding: 18px 24px;
+  border-radius: var(--radius-lg);
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.flow-box[data-aside] {
+  background: var(--panel);
+  color: var(--ink);
+}
+
+/* 本文（.rdx-prose）の段落の余白と箇条書きの字下げを受けない */
+.rdx .flow :is(ol, li, p) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.flow-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.45;
+  word-break: auto-phrase;
+}
+
+.flow-note {
+  font-size: 1rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.flow-wires {
+  display: block;
+}
+
+.flow-wires i {
+  display: block;
+  width: 12px;
+  height: 28px;
+  margin-inline-start: 24px;
+  background: var(--accent);
+}
+
+.flow-wires i + i {
+  display: none;
+}
+
+.flow figcaption {
+  max-width: 60em;
+  margin-top: 20px;
+  text-wrap: pretty;
+}
+
+@container (min-width: 560px) {
+  .flow-box:has(.flow-note) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+  }
+}
+
+/* 横並び。段の数だけ幅が要る */
+@container (min-width: 560px) {
+  .flow-stages[data-stages="2"] {
+    display: flex;
+  }
+
+  .flow-stages[data-stages="2"] > li {
+    display: flex;
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .flow-stages[data-stages="2"] > li + li {
+    flex-basis: 40px;
+  }
+
+  .flow-stages[data-stages="2"] .flow-boxes {
+    flex: 1;
+    grid-auto-rows: 1fr;
+    min-width: 0;
+  }
+
+  .flow-stages[data-stages="2"] .flow-box {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    min-height: 88px;
+  }
+
+  .flow-stages[data-stages="2"] .flow-wires {
+    display: grid;
+    flex: 0 0 40px;
+    grid-auto-rows: 1fr;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .flow-stages[data-stages="2"] .flow-wires i {
+    display: block;
+    width: 100%;
+    height: 12px;
+    margin: 0;
+  }
+
+  .flow-stages[data-stages="2"] .flow-wires i[data-aside] {
+    background: var(--line);
+  }
+}
+
+@container (min-width: 900px) {
+  .flow-stages {
+    display: flex;
+  }
+
+  .flow-stages > li {
+    display: flex;
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .flow-stages > li + li {
+    flex-basis: 40px;
+  }
+
+  .flow-stages .flow-boxes {
+    flex: 1;
+    grid-auto-rows: 1fr;
+    min-width: 0;
+  }
+
+  .flow-stages .flow-box {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    min-height: 88px;
+  }
+
+  .flow-stages .flow-wires {
+    display: grid;
+    flex: 0 0 40px;
+    grid-auto-rows: 1fr;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .flow-stages .flow-wires i {
+    display: block;
+    width: 100%;
+    height: 12px;
+    margin: 0;
+  }
+
+  .flow-stages .flow-wires i[data-aside] {
+    background: var(--line);
+  }
+
+  .flow-stages:not([data-stages="2"]) .flow-box {
+    min-height: 176px;
+  }
+
+  .flow-stages[data-stages="3"] .flow-title {
+    font-size: 1.5rem;
+  }
+
+  .flow-stages .flow-boxes:has(.flow-box + .flow-box) .flow-box {
+    min-height: 88px;
+  }
+}
+
 /* --- /works: ひだまりマップの模式図 --- */
 .rdx .sunpath {
   aspect-ratio: 860 / 560;
@@ -306,13 +493,15 @@
 
 @media (forced-colors: active) {
   .rack-unit,
-  .run-grid td {
+  .run-grid td,
+  .flow-box {
     border: 1px solid CanvasText;
   }
 
   .rack-wire,
   .rack-leds i,
   .lift-bar,
+  .flow-wires i,
   .run-grid td[data-cut] {
     background: Highlight;
     forced-color-adjust: none;

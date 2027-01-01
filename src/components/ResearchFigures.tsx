@@ -54,19 +54,19 @@ export function ControlRun() {
   );
 }
 
-/** 条件を絞ったときに不転換の割合がどれだけ上がるかを、同じ尺度の 2 本の棒で見せる */
-export function LiftBars() {
-  const max = Math.max(...liftComparison.map((row) => row.percent));
+/** 同じ尺度の横棒。一番大きい値を全幅にする */
+export function Bars({ rows }: { rows: { label: string; value: number; display: string }[] }) {
+  const max = Math.max(...rows.map((row) => row.value));
 
   return (
     <dl className="lift">
-      {liftComparison.map((row) => (
+      {rows.map((row) => (
         <div key={row.label}>
           <dt>{row.label}</dt>
           <dd>
             <span
               className="lift-bar"
-              style={{ "--share": row.percent / max } as React.CSSProperties}
+              style={{ "--share": row.value / max } as React.CSSProperties}
               aria-hidden="true"
             />
             {row.display}
@@ -75,4 +75,9 @@ export function LiftBars() {
       ))}
     </dl>
   );
+}
+
+/** 条件を絞ったときに不転換の割合がどれだけ上がるかの比較 */
+export function LiftBars() {
+  return <Bars rows={liftComparison} />;
 }

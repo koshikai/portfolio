@@ -300,27 +300,23 @@ a.rdx-work-media:hover img {
   }
 }
 
-/* 項目名と本文の対。作品の概要、研究の課題・手法・結果、事例の要約で使う */
-.rdx-facts,
-.rdx-pmr {
+/* 項目名と本文の対。作品の概要、研究の課題・手法・結果で使う */
+.rdx-facts {
   display: grid;
   gap: 16px;
 }
 .rdx .rdx-facts {
   margin-top: 24px;
 }
-.rdx-facts > div,
-.rdx-pmr > div {
+.rdx-facts > div {
   display: grid;
   grid-template-columns: 3.5rem minmax(0, 1fr);
   gap: 12px;
 }
-.rdx-facts dt,
-.rdx-pmr dt {
+.rdx-facts dt {
   font-weight: 700;
 }
-.rdx-facts dd,
-.rdx-pmr dd {
+.rdx-facts dd {
   max-width: 44em;
   color: var(--soft);
   text-wrap: pretty;
@@ -807,7 +803,15 @@ a.rdx-work-media:hover img {
    Cases（記事）
    ========================================================================== */
 .rdx-crumb {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
   margin-bottom: 12px;
+}
+.rdx-crumb time {
+  color: var(--soft);
+  font-variant-numeric: tabular-nums;
 }
 .rdx-back {
   display: inline-flex;
@@ -827,16 +831,27 @@ a.rdx-work-media:hover img {
   width: 18px;
   height: 18px;
 }
-.rdx-page-hero:has(.rdx-article-meta) .rdx-head {
-  margin-bottom: 16px;
+
+/* 課題・対応・結果・学び。下の目次と本文に列を揃える */
+.case-brief {
+  margin-top: clamp(40px, 5vw, 72px);
+  border-bottom: 1px solid var(--line);
 }
-.rdx-article-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 20px;
-  color: var(--soft);
-  font-size: 0.9375rem;
-  font-variant-numeric: tabular-nums;
+.case-brief > div {
+  display: grid;
+  gap: 4px;
+  padding-block: clamp(20px, 2.4vw, 28px);
+  border-top: 1px solid var(--line);
+}
+.case-brief dt {
+  font-size: clamp(1.25rem, 1.05rem + 0.9vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.5;
+}
+.case-brief dd {
+  max-width: 44rem;
+  font-size: 1.0625rem;
+  text-wrap: pretty;
 }
 
 .case-layout {
@@ -845,34 +860,42 @@ a.rdx-work-media:hover img {
   width: 100%;
   max-width: var(--container-max);
   margin-inline: auto;
-  margin-top: clamp(40px, 5vw, 64px);
+  margin-top: clamp(56px, 7vw, 104px);
   padding-inline: var(--gutter);
 }
 .case-layout > .case-article-content {
   min-width: 0;
   max-width: 44rem;
 }
-.case-brief {
-  min-width: 0;
-}
 @media (min-width: 960px) {
-  .case-layout {
+  .case-layout,
+  .case-brief > div {
     grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-    gap: clamp(48px, 6vw, 96px);
+    column-gap: clamp(32px, 5vw, 72px);
   }
-  /* 要約は流し、目次だけを本文に添わせる */
+  .case-brief > div {
+    align-items: baseline;
+  }
+  /* 目次が組み上がる前でも、本文は右の列に置く */
+  .case-layout > .case-article-content {
+    grid-column: 2;
+    grid-row: 1;
+  }
   .case-toc {
     position: sticky;
     top: 96px;
+    align-self: start;
+    max-height: calc(100dvh - 120px);
+    overflow-y: auto;
   }
 }
 
 /* 記事内目次 */
-.case-toc {
-  margin-top: 36px;
-}
 .case-toc-title {
+  margin-bottom: 8px;
+  font-size: 1.25rem;
   font-weight: 700;
+  line-height: 1.5;
 }
 .case-toc li[data-level="3"] {
   padding-inline-start: 1.25em;
@@ -881,7 +904,6 @@ a.rdx-work-media:hover img {
   display: block;
   padding-block: 6px;
   color: var(--soft);
-  font-size: 0.9375rem;
   line-height: 1.55;
 }
 .case-toc a:hover,
@@ -894,7 +916,7 @@ a.rdx-work-media:hover img {
 
 /* 記事の本文（MDX） */
 .rdx-prose {
-  font-size: 1.0625rem;
+  font-size: clamp(1.0625rem, 1.03rem + 0.15vw, 1.125rem);
   line-height: 1.9;
   overflow-wrap: break-word;
 }
@@ -906,13 +928,14 @@ a.rdx-work-media:hover img {
   scroll-margin-top: 96px;
 }
 .rdx-prose :is(h1, h2) {
-  margin-block: 2.25em 0.75em;
-  font-size: clamp(1.375rem, 1.1rem + 1vw, 1.75rem);
-  line-height: 1.45;
+  margin-block: 2.5em 0.8em;
+  font-size: clamp(1.5rem, 1.15rem + 1.5vw, 2.125rem);
+  letter-spacing: -0.02em;
+  line-height: 1.4;
 }
 .rdx-prose h3 {
   margin-block: 2em 0.6em;
-  font-size: 1.25rem;
+  font-size: clamp(1.25rem, 1.15rem + 0.45vw, 1.4375rem);
   line-height: 1.5;
 }
 .rdx-prose > :first-child {
@@ -932,6 +955,9 @@ a.rdx-work-media:hover img {
 }
 .rdx-prose ol {
   list-style: decimal;
+}
+.rdx-prose li {
+  text-wrap: pretty;
 }
 .rdx-prose li + li {
   margin-top: 0.4em;
@@ -1026,17 +1052,8 @@ a.rdx-work-media:hover img {
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
 }
-/* 記事に直接書いた SVG の図。属性の等幅指定は和文が別の書体に落ちるので、本文の書体で組む */
-.rdx-prose svg text {
-  font-family: var(--font-sans);
-}
-/* 図の最小の文字は 9 単位。幅 600px（360 単位）あれば 15px を割らない */
-.rdx-diagram {
-  margin-block: 2em;
-  overflow-x: auto;
-}
-.rdx-diagram svg {
-  min-width: 600px;
+.rdx-prose :is(.flow, .lift) {
+  margin-block: 2.25em;
 }
 .rdx-prose-table {
   margin-block: 1.75em;
