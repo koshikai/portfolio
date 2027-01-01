@@ -51,7 +51,9 @@ const SECURITY_HEADERS = {
         "Strict-Transport-Security": "max-age=63072000; includeSubDomains; preload",
         "Content-Security-Policy":
           "default-src 'self'; " +
-          "script-src 'self' 'unsafe-inline'; " +
+          // static.cloudflareinsights.com は Cloudflare Web Analytics が自動で差し込むスクリプトの配信元。
+          // 計測結果は自サイトの /cdn-cgi/rum に送られるので、connect-src は self のままでよい
+          "script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; " +
           "style-src 'self' 'unsafe-inline'; " +
           "img-src 'self' data:; " +
           "font-src 'self'; " +
