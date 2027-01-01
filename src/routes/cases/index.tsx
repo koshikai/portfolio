@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { CaseRows, SectionHead } from "@/components/rdx";
 import { AXES, caseItems, getCasesByAxis, type Axis } from "@/lib/cases";
 import { pageHead } from "@/lib/metadata";
@@ -30,7 +30,7 @@ const popularTags = (() => {
     .map(([tag, count]) => ({ tag, count }));
 })();
 
-/** 事例の一覧。3 つの軸ごとの目次と、軸・タグによる絞り込みを提供する */
+/** 事例の一覧。3 つの軸ごとに並べ、軸とタグで絞り込める */
 function CasesPage() {
   const [selectedAxis, setSelectedAxis] = useState<Axis | "all">("all");
   const [selectedTag, setSelectedTag] = useState<string | null>(null);
@@ -53,25 +53,6 @@ function CasesPage() {
     <main id="main-content" className="rdx">
       <div className="rdx-wrap rdx-page-hero">
         <SectionHead as="h1" title="事例一覧" />
-        <nav aria-label="軸ごとの目次">
-          <ol className="rdx-index">
-            {ORDER.map((axis) => (
-              <li key={axis}>
-                <a
-                  href={`#cases-${axis}`}
-                  className="rdx-index-row"
-                  onClick={() => {
-                    if (isFiltered) resetFilters();
-                  }}
-                >
-                  <span className="rdx-index-name">{AXES[axis].casesTitle}</span>
-                  <span className="rdx-index-meta">{getCasesByAxis(axis).length} 件</span>
-                </a>
-              </li>
-            ))}
-          </ol>
-        </nav>
-
         <div className="rdx-filters" role="region" aria-label="事例の絞り込み">
           <div className="rdx-filter-group" role="group" aria-label="軸で絞り込む">
             <button
@@ -80,7 +61,7 @@ function CasesPage() {
               aria-pressed={selectedAxis === "all"}
               onClick={() => setSelectedAxis("all")}
             >
-              すべて ({caseItems.length})
+              すべて {caseItems.length}
             </button>
             {ORDER.map((axis) => (
               <button
@@ -90,68 +71,60 @@ function CasesPage() {
                 aria-pressed={selectedAxis === axis}
                 onClick={() => setSelectedAxis((prev) => (prev === axis ? "all" : axis))}
               >
-                {AXES[axis].label} ({getCasesByAxis(axis).length})
+                {AXES[axis].filterLabel} {getCasesByAxis(axis).length}
               </button>
             ))}
           </div>
-          <div className="rdx-filter-group" role="group" aria-label="タグで絞り込む">
-            {popularTags.map(({ tag, count }) => (
-              <button
-                key={tag}
-                type="button"
-                className="rdx-filter-btn rdx-filter-btn--tag"
-                aria-pressed={selectedTag === tag}
-                onClick={() => setSelectedTag((prev) => (prev === tag ? null : tag))}
-              >
-                {tag} ({count})
-              </button>
-            ))}
-          </div>
-          <div className="rdx-filter-bar">
-            <p className="rdx-filter-status" aria-live="polite">
-              {isFiltered
-                ? `${filteredItems.length} 件を表示（全 ${caseItems.length} 件中）`
-                : `全 ${caseItems.length} 件を 3 つの軸ごとに掲載`}
-            </p>
-            {isFiltered && (
-              <button type="button" className="rdx-filter-reset" onClick={resetFilters}>
-                絞り込みを解除
-              </button>
-            )}
-          </div>
+          <label className="rdx-filter-tag">
+            タグ
+            <select
+              value={selectedTag ?? ""}
+              onChange={(event) => setSelectedTag(event.target.value || null)}
+            >
+              <option value="">指定しない</option>
+              {popularTags.map(({ tag, count }) => (
+                <option key={tag} value={tag}>
+                  {tag}（{count}）
+                </option>
+              ))}
+            </select>
+          </label>
+          <p className="sr-only" aria-live="polite">
+            {isFiltered && `${filteredItems.length} 件を表示`}
+          </p>
         </div>
       </div>
 
       {isFiltered ? (
-        <section className="rdx-wrap rdx-section" aria-labelledby="filtered-cases">
+        <section className="rdx-wrap rdx-section rdx-case-group" aria-labelledby="filtered-cases">
           <SectionHead
             id="filtered-cases"
             title={
               selectedAxis === "all"
-                ? `タグ: ${selectedTag}`
+                ? `${selectedTag} の事例`
                 : selectedTag
-                  ? `${AXES[selectedAxis].casesTitle} / ${selectedTag}`
+                  ? `${AXES[selectedAxis].casesTitle}（${selectedTag}）`
                   : AXES[selectedAxis].casesTitle
             }
           />
           {filteredItems.length > 0 ? (
             <CaseRows items={filteredItems} />
           ) : (
-            <p className="rdx-filter-empty">該当する事例がありません。条件を変えてお試しください。</p>
+            <div>
+              <p>この組み合わせの事例はまだありません。</p>
+              <button type="button" className="rdx-more rdx-filter-reset" onClick={resetFilters}>
+                絞り込みを解除
+              </button>
+            </div>
           )}
         </section>
       ) : (
         ORDER.map((axis) => {
           const items = getCasesByAxis(axis);
           return (
-            <section key={axis} className="rdx-wrap rdx-section" aria-labelledby={`cases-${axis}`}>
+            <section key={axis} className="rdx-wrap rdx-section rdx-case-group" aria-labelledby={`cases-${axis}`}>
               <SectionHead id={`cases-${axis}`} title={AXES[axis].casesTitle} />
               <CaseRows items={items} />
-              <div className="rdx-foot">
-                <Link to={AXES[axis].href} className="rdx-more">
-                  {AXES[axis].section} のページへ
-                </Link>
-              </div>
             </section>
           );
         })

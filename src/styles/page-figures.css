@@ -1,0 +1,320 @@
+/* 下層ページの図。色は .rdx の変数だけを使う */
+
+/* --- /engineering: 自宅サーバーの構成 ---
+   広い画面では、左の線がプロキシの段に、右の線がデータの段に刺さる */
+.rack {
+  display: grid;
+  gap: 8px;
+}
+
+.rack-unit {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px 24px;
+  align-items: center;
+  padding: 22px 24px;
+  border-radius: var(--radius-lg);
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.rack-layer {
+  font-weight: 500;
+}
+
+.rack-items {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 1 / -1;
+  gap: 2px 28px;
+  font-size: clamp(1.375rem, 1rem + 1.4vw, 1.875rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.5;
+}
+
+.rack-items a {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.22em;
+}
+
+.rack-items a:hover {
+  text-decoration-thickness: 4px;
+}
+
+.rack-unit :focus-visible {
+  outline-color: var(--bg);
+}
+
+.rack-leds {
+  display: flex;
+  gap: 8px;
+  grid-area: 1 / 2;
+}
+
+.rack-leds i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #2fbf7c;
+}
+
+.rack-side {
+  display: grid;
+  justify-items: start;
+}
+
+.rack-name {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.rack-role {
+  color: var(--soft);
+}
+
+.rack-box {
+  padding: 20px 24px;
+  border-radius: var(--radius-lg);
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.rack .rack-box .rack-role {
+  color: inherit;
+}
+
+.rack-wire {
+  width: 12px;
+  height: 56px;
+  margin-inline-start: 24px;
+  background: var(--accent);
+}
+
+.rack-side--in .rack-wire {
+  margin-top: 12px;
+  margin-bottom: -8px;
+}
+
+.rack-side--out .rack-wire {
+  margin-top: -8px;
+}
+
+@media (min-width: 960px) {
+  .rack {
+    grid-template-columns: 200px minmax(0, 1fr) 272px;
+    column-gap: 0;
+  }
+
+  .rack-unit {
+    grid-column: 2;
+    grid-template-columns: 7.5rem minmax(0, 1fr) auto;
+    min-height: 116px;
+    padding: 24px 32px;
+  }
+
+  .rack-unit[data-unit="apps"] {
+    min-height: 172px;
+  }
+
+  .rack-items {
+    grid-column: 2;
+  }
+
+  .rack-leds {
+    grid-column: 3;
+  }
+
+  /* 線は段の中央の高さに置き、名前は線の上、説明は線の下に出す */
+  .rack-side--in {
+    grid-area: 1 / 1;
+    grid-template-rows: 1fr 12px 1fr;
+    row-gap: 10px;
+  }
+
+  .rack-side--in .rack-name {
+    grid-row: 1;
+    align-self: end;
+  }
+
+  .rack-side--in .rack-role {
+    grid-row: 3;
+  }
+
+  .rack-side .rack-wire {
+    grid-row: 2;
+    width: 100%;
+    height: 12px;
+    margin: 0;
+  }
+
+  .rack-side--out {
+    grid-area: 3 / 3;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+
+  .rack-side--out .rack-wire {
+    grid-row: 1;
+  }
+}
+
+/* --- /research: 制御の実行例 --- */
+.run {
+  margin: 0;
+}
+
+.run-grid {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 3px;
+  font-variant-numeric: tabular-nums;
+}
+
+.run-grid :is(th, td) {
+  height: clamp(28px, 3.4vw, 44px);
+  padding: 0;
+  text-align: center;
+}
+
+.run-grid th {
+  color: var(--soft);
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.run-grid th:first-child {
+  width: clamp(44px, 7vw, 88px);
+  text-align: start;
+}
+
+.run-grid td {
+  background: var(--panel);
+}
+
+.run-grid td[data-cut] {
+  background: var(--accent);
+}
+
+.run-distance td {
+  height: clamp(52px, 7vw, 92px);
+  font-size: clamp(1.25rem, 0.6rem + 2.4vw, 2.5rem);
+  font-weight: 650;
+  line-height: 1;
+}
+
+.run-distance th {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.run-distance td[data-reached] {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.run-grid tbody tr:nth-child(2) > * {
+  border-top: 14px solid var(--bg);
+  height: calc(clamp(28px, 3.4vw, 44px) + 14px);
+  background-clip: padding-box;
+}
+
+.run figcaption {
+  max-width: 46em;
+  margin-top: 20px;
+  text-wrap: pretty;
+}
+
+/* --- /research: 割合の比較 --- */
+.lift {
+  display: grid;
+  gap: 24px;
+  align-content: center;
+}
+
+.lift dt {
+  font-weight: 500;
+}
+
+.lift dd {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 6px;
+  font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.25rem);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.lift-bar {
+  flex: 0 1 calc((100% - 7rem) * var(--share));
+  min-width: 2px;
+  height: 56px;
+  background: var(--accent);
+}
+
+/* --- /works: ひだまりマップの模式図 --- */
+.rdx .sunpath {
+  aspect-ratio: 860 / 560;
+}
+
+.sunpath svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.sunpath-orbit {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 4;
+}
+
+.sunpath-beam {
+  fill: var(--accent);
+  opacity: 0.16;
+}
+
+.sunpath-building {
+  fill: color-mix(in srgb, var(--ink) 34%, var(--panel));
+}
+
+.sunpath-home,
+.sunpath-ground {
+  fill: var(--ink);
+}
+
+.sunpath-window,
+.sunpath-sun {
+  fill: var(--accent);
+}
+
+.sunpath-window {
+  stroke: var(--bg);
+  stroke-width: 3;
+}
+
+.sunpath-shade {
+  fill: color-mix(in srgb, var(--ink) 34%, var(--panel));
+}
+
+@media (forced-colors: active) {
+  .rack-unit,
+  .run-grid td {
+    border: 1px solid CanvasText;
+  }
+
+  .rack-wire,
+  .rack-leds i,
+  .lift-bar,
+  .run-grid td[data-cut] {
+    background: Highlight;
+    forced-color-adjust: none;
+  }
+}

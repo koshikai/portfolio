@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
+import { SunPathDiagram } from "@/components/SunPathDiagram";
 import { STATUS_LABELS, type Work } from "@/lib/works";
 
 type ImageSet = Pick<NonNullable<Work["image"]>, "desktop" | "mobile">;
@@ -46,15 +47,17 @@ function WorkPicture({
  *
  * - brief: トップ用。担当や運用の表を省き、何を何で作ったかだけを見せる
  * - heading: 置く場所の見出し階層に合わせる
+ * - lead: /works の先頭用。広い画面で画像を全幅にする
  * - flip: 広い画面で画像と説明の左右を入れ替える
  *
  * 画像は、狭い画面では縦長の実機画面に差し替える。
- * 画像の無い非公開の作品は、構成の要約を同じ枠に出す。
+ * 画像の無い非公開の作品（ひだまりマップ）は、仕組みの模式図を同じ枠に出す。
  */
 export function WorkItem({
   work,
   brief = false,
   heading: Heading = "h3",
+  lead = false,
   flip = false,
   anchor = false,
   priority = false,
@@ -62,6 +65,7 @@ export function WorkItem({
   work: Work;
   brief?: boolean;
   heading?: "h2" | "h3";
+  lead?: boolean;
   flip?: boolean;
   /** true なら slug を id にして、ページ内リンクの行き先にする */
   anchor?: boolean;
@@ -82,7 +86,12 @@ export function WorkItem({
       )}
     </>
   );
-  const className = ["rdx-work", brief && "rdx-work--brief", flip && "rdx-work--flip"]
+  const className = [
+    "rdx-work",
+    brief && "rdx-work--brief",
+    lead && "rdx-work--lead",
+    flip && "rdx-work--flip",
+  ]
     .filter(Boolean)
     .join(" ");
   const note =
@@ -105,15 +114,7 @@ export function WorkItem({
         ) : (
           <div className="rdx-work-media">{image}</div>
         ))}
-      {!image && work.architecture && (
-        <div className="rdx-work-media rdx-work-arch">
-          <ol aria-label="構成">
-            {work.architecture.map((step) => (
-              <li key={step}>{step}</li>
-            ))}
-          </ol>
-        </div>
-      )}
+      {!image && work.architecture && <SunPathDiagram steps={work.architecture} />}
 
       <div className="rdx-work-body">
         <Heading className="rdx-work-name">{work.name}</Heading>

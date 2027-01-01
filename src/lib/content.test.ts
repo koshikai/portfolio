@@ -2,9 +2,9 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { caseItems, getCaseBySlug } from "./cases";
-import { capabilities } from "./engineering";
+import { capabilities, homelab } from "./engineering";
 import { profile } from "./profile";
-import { featuredResearch, researchTopics } from "./research";
+import { controlRun, featuredResearch, researchTopics } from "./research";
 import { featuredWorks, works } from "./works";
 
 /**
@@ -63,6 +63,22 @@ describe("content data", () => {
     const [reached, total] = featuredResearch[0].metric?.value.split("/").map(Number) ?? [];
     expect(total).toBeGreaterThan(0);
     expect(reached).toBe(total);
+  });
+
+  it("links the homelab diagram only to case studies that exist", () => {
+    for (const item of homelab.units.flatMap((unit) => unit.items)) {
+      const slug = item.href?.match(/^\/cases\/(.+)$/)?.[1];
+      if (slug) expect(getCaseBySlug(slug), item.href).toBeDefined();
+    }
+  });
+
+  it("keeps the control run consistent: reaches the target before the deadline and stays there", () => {
+    const { distances, removals, deadline } = controlRun;
+    const reachedAt = distances.indexOf(0);
+    expect(reachedAt).toBeGreaterThan(0);
+    expect(reachedAt).toBeLessThanOrEqual(deadline);
+    expect(distances.slice(reachedAt).every((distance) => distance === 0)).toBe(true);
+    for (const time of removals.flat()) expect(time).toBeLessThan(distances.length);
   });
 
   it("lists all main routes and case studies in public/sitemap.xml", () => {

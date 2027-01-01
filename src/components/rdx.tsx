@@ -2,8 +2,7 @@ import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Pause, Play } from "lucide-react";
 import type { CaseItem } from "@/lib/cases";
-import { capabilities, homelabLayers, pipelineSteps } from "@/lib/engineering";
-import type { ResearchTopic } from "@/lib/research";
+import { capabilities, pipelineSteps } from "@/lib/engineering";
 
 /**
  * トップと下層ページで共有する部品。見た目は `styles/rdx.css` の `.rdx` 配下。
@@ -88,8 +87,8 @@ type HealthProbe =
   | { state: "ok"; status: number; body: string; ms: number }
   | { state: "error"; message: string };
 
-/** このサイトの配信経路。`anchor` を付けると `#pipeline` の行き先になる */
-export function Pipeline({ anchor = false }: { anchor?: boolean }) {
+/** このサイトの配信経路（見出しつき）。技術一覧や構成図から `#pipeline` で飛んでくる */
+export function Pipeline() {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const [probe, setProbe] = useState<HealthProbe>({ state: "idle" });
   const [paused, setPaused] = useState(false);
@@ -137,14 +136,16 @@ export function Pipeline({ anchor = false }: { anchor?: boolean }) {
 
   return (
     <div
-      id={anchor ? "pipeline" : undefined}
+      id="pipeline"
       ref={rootRef}
       className="rdx-pipe"
       data-paused={paused ? "" : undefined}
       data-offscreen={offscreen ? "" : undefined}
     >
       <div className="rdx-pipe-head">
-        <h3 className="rdx-sub">このサイトの配信経路</h3>
+        <h2 id="pipeline-heading" className="rdx-h2">
+          push から公開まで
+        </h2>
         <MotionToggle paused={paused} onToggle={() => setPaused((p) => !p)} label="配信経路" />
       </div>
       <ol className="rdx-pipe-steps">
@@ -165,9 +166,7 @@ export function Pipeline({ anchor = false }: { anchor?: boolean }) {
                 aria-controls={isSelected ? panelId : undefined}
                 onClick={() => selectStep(i)}
               >
-                <span className="rdx-pipe-rail" aria-hidden="true">
-                  <span className="rdx-pipe-node" />
-                </span>
+                <span className="rdx-pipe-rail" aria-hidden="true" />
                 <span className="rdx-pipe-name">{step.label}</span>
               </button>
             </li>
@@ -205,24 +204,6 @@ export function Pipeline({ anchor = false }: { anchor?: boolean }) {
   );
 }
 
-/** 自宅基盤の層ごとの構成（1px 罫線とテキストのみの静かな定義リスト） */
-export function Layers({ wide = false }: { wide?: boolean }) {
-  return (
-    <dl className={wide ? "rdx-layers rdx-layers--wide" : "rdx-layers"}>
-      {homelabLayers.map((layer) => (
-        <div key={layer.layer} className="rdx-layer">
-          <dt>{layer.layer}</dt>
-          <dd>
-            {layer.items.map((item) => (
-              <span key={item}>{item}</span>
-            ))}
-          </dd>
-        </div>
-      ))}
-    </dl>
-  );
-}
-
 /** 技術と、それを使った作品・事例の対応 */
 export function StackRows() {
   return (
@@ -245,78 +226,6 @@ export function StackRows() {
               );
             })}
           </span>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-/**
- * 研究を「課題・手法・結果」で見せる並び（/research 用）。
- * 所属や学会名はここには出さない。
- */
-export function ResearchPapers({
-  topics,
-  heading: Heading = "h3",
-}: {
-  topics: ResearchTopic[];
-  heading?: "h2" | "h3";
-}) {
-  return (
-    <ul className="rdx-research">
-      {topics.map((topic) => (
-        <li
-          key={topic.slug}
-          id={topic.slug}
-          className="rdx-paper"
-        >
-          <div className="rdx-paper-head">
-            {topic.metric && (
-              <>
-                <p className="rdx-metric">
-                  {topic.metric.value}
-                </p>
-                <p className="rdx-metric-label">{topic.metric.label}</p>
-              </>
-            )}
-            {topic.status !== "completed" && (
-              <p className="rdx-paper-status">
-                <span className="rdx-pill" data-status={topic.status === "paused" ? "paused" : "demo"}>
-                  {topic.status === "paused" ? "保留" : "進行中"}
-                </span>
-              </p>
-            )}
-            <Heading>{topic.title}</Heading>
-            <p className="rdx-paper-context">{topic.context}</p>
-          </div>
-          <div className="rdx-paper-body">
-            <dl className="rdx-pmr">
-              <div>
-                <dt>課題</dt>
-                <dd>{topic.problem}</dd>
-              </div>
-              <div>
-                <dt>手法</dt>
-                <dd>{topic.method}</dd>
-              </div>
-              <div>
-                <dt>結果</dt>
-                <dd>{topic.result}</dd>
-              </div>
-              <div>
-                <dt>技術</dt>
-                <dd>{topic.tags.join("、")}</dd>
-              </div>
-            </dl>
-            {topic.caseSlug && (
-              <div className="rdx-paper-links">
-                <Link to="/cases/$slug" params={{ slug: topic.caseSlug }} className="rdx-more">
-                  進め方を読む
-                  <span className="sr-only">：{topic.title}</span>
-                </Link>
-              </div>
-            )}
-          </div>
         </li>
       ))}
     </ul>

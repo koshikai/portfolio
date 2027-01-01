@@ -12,8 +12,8 @@ export interface ResearchTopic {
   problem: string;
   method: string;
   result: string;
-  /** Result の中で強調する数値。無ければ出さない */
-  metric?: { value: string; label: string };
+  /** Result の中で強調する数値と、それが何を言っているか。無ければ出さない */
+  metric?: { value: string; claim: string };
   status: "completed" | "in-progress" | "paused";
   tags: string[];
   caseSlug?: string;
@@ -37,7 +37,7 @@ export const researchTopics: ResearchTopic[] = [
       "信号時相論理（STL）で制約を書き、その進行状況をフラグとして状態に持たせてマルコフ決定過程（MDP）にする。表形式の Q 学習で、各時刻にどのエッジを遮断するかを学ぶ。",
     result:
       "Wnt5a 経路モデルでは、休薬 2 ステップの制約下で全 128 初期状態（128/128）が目標集合に到達し、到達後も維持した。これは未発表の最新結果で、学会発表（制御可能な 96 状態、96/96）とは評価対象の設定が異なる。皮質形成モデルでも 32 状態すべて（32/32）で到達と維持を確認した。いずれも発表時の設定で、Wnt5a は seed 11 の 1 run。",
-    metric: { value: "128/128", label: "Wnt5a・休薬 2 ステップ制約下の全 128 状態（未発表）" },
+    metric: { value: "128/128", claim: "Wnt5a モデルで、休薬 2 ステップの制約を守ったまま、全 128 通りの初期状態が目標に着きました（未発表の最新結果）。" },
     status: "completed",
     tags: ["Reinforcement Learning", "Boolean Network", "STL"],
     caseSlug: "research-workflow",
@@ -53,7 +53,7 @@ export const researchTopics: ResearchTopic[] = [
       "気温が全件 0.0℃ になっていた原因（アメダスの観測地点の紐付け誤り）を特定してデータを直し、変数変換で多重共線性を抑えたロジスティック回帰で要因を推定した。",
     result:
       "6 時間累積降水 5mm 以上かつ気温 -8℃ 以下の条件で、Precision 32.0%、Lift 19.9 倍（全体の発生率 1.59% に対する比）だった。該当は 261 時間で、再現率は 2.6% にとどまる。協力企業の担当者から、除雪班の事前配置基準として活用を検討したいとのフィードバックを得た。",
-    metric: { value: "19.9×", label: "Lift（6 時間降水 5mm 以上・-8℃ 以下）" },
+    metric: { value: "19.9×", claim: "雪と寒さが重なる時間帯では、分岐器の不転換が起きた割合が全体の 19.9 倍でした。" },
     status: "completed",
     tags: ["Python", "Logistic Regression", "Data Quality"],
     caseSlug: "jr-hokkaido-pbl",
@@ -91,6 +91,23 @@ export const researchTopics: ResearchTopic[] = [
 ];
 
 export const featuredResearch = researchTopics.filter((topic) => topic.featured);
+
+/**
+ * 制御の実行例（Wnt5a モデル、初期状態 83）。distances は時刻ごとの目標集合までのハミング距離、
+ * removals はエッジ e1〜e8 を遮断した時刻。
+ */
+export const controlRun = {
+  distances: [2, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+  removals: [[0], [0, 3, 6, 9], [2, 9], [5], [], [0, 3, 8], [2, 5, 9], [1, 9]] as number[][],
+  /** 到達期限 */
+  deadline: 7,
+};
+
+/** 鉄道の冬期リスクで、不転換が起きた割合の比較 */
+export const liftComparison = [
+  { label: "全体", percent: 1.59, display: "1.59%" },
+  { label: "6 時間降水 5mm 以上かつ -8℃ 以下", percent: 32, display: "32.0%" },
+];
 
 export type PublicationStatus = "presented" | "accepted";
 

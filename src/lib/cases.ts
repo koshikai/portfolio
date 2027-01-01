@@ -334,29 +334,35 @@ export function getRecentCases(limit: number) {
     .slice(0, limit);
 }
 
+/** 軸ごとの事例。新しい順 */
 export function getCasesByAxis(axis: Axis) {
-  return caseItems.filter((item) => item.axis === axis);
+  return caseItems
+    .filter((item) => item.axis === axis)
+    .toSorted((a, b) => b.publishedAt.localeCompare(a.publishedAt));
 }
 
 /** 軸ごとの表示名と、その軸を扱うトップレベルページ、事例一覧での見出し */
 export const AXES: Record<
   Axis,
-  { label: string; section: string; href: string; casesTitle: string }
+  { label: string; filterLabel: string; section: string; href: string; casesTitle: string }
 > = {
   build: {
     label: "Build",
+    filterLabel: "開発",
     section: "Works",
     href: "/works",
     casesTitle: "開発の事例",
   },
   operate: {
     label: "Operate",
+    filterLabel: "運用",
     section: "Engineering",
     href: "/engineering",
     casesTitle: "運用の事例",
   },
   research: {
     label: "Research",
+    filterLabel: "研究・分析",
     section: "Research",
     href: "/research",
     casesTitle: "研究・分析の事例",

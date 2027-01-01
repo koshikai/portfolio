@@ -1,9 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
-import { CaseRows, ResearchPapers, SectionHead } from "@/components/rdx";
+import { CaseRows, SectionHead } from "@/components/rdx";
+import { ControlRun, LiftBars } from "@/components/ResearchFigures";
 import { getCasesByAxis } from "@/lib/cases";
 import { pageHead } from "@/lib/metadata";
-import { publications, researchCode, researchTopics } from "@/lib/research";
+import { publications, researchCode, researchTopics, type ResearchTopic } from "@/lib/research";
 
 export const Route = createFileRoute("/research")({
   head: () =>
@@ -16,9 +17,6 @@ export const Route = createFileRoute("/research")({
   component: ResearchPage,
 });
 
-const figureAlt =
-  "Wnt5a モデルの制御結果。上段は目標集合へのハミング距離が時刻 2 で 0 になり、10 ステップ目まで維持される様子、下段は各時刻に遮断したエッジを示すヒートマップ。";
-
 const PUBLICATION_STATUS = { presented: "発表済み", accepted: "採択" } as const;
 const TOPIC_STATUS = {
   completed: "完了",
@@ -26,9 +24,60 @@ const TOPIC_STATUS = {
   paused: "保留",
 } as const;
 
+/** 研究 1 件。数値があるものは大きく出し、図を添える。続けて課題・手法・結果を横に並べる */
+function Topic({ topic }: { topic: ResearchTopic }) {
+  const { metric } = topic;
+  const isRail = topic.slug === "winter-rail-risk";
+
+  return (
+    <article id={topic.slug} className="rdx-topic" aria-labelledby={`${topic.slug}-heading`}>
+      <h2 id={`${topic.slug}-heading`} className="rdx-h2">
+        {topic.title}
+      </h2>
+
+      {metric && (
+        <div className="rdx-topic-result">
+          <p className="rdx-topic-number">{metric.value}</p>
+          {isRail ? <LiftBars /> : <p className="rdx-topic-claim">{metric.claim}</p>}
+        </div>
+      )}
+      {metric && isRail && <p className="rdx-topic-claim">{metric.claim}</p>}
+      {topic.slug === "bn-edge-removal" && <ControlRun />}
+
+      <dl className="rdx-topic-text">
+        <div>
+          <dt>課題</dt>
+          <dd>{topic.problem}</dd>
+        </div>
+        <div>
+          <dt>手法</dt>
+          <dd>{topic.method}</dd>
+        </div>
+        <div>
+          <dt>結果</dt>
+          <dd>{topic.result}</dd>
+        </div>
+      </dl>
+
+      <div className="rdx-topic-meta">
+        <p>
+          {topic.context}・{TOPIC_STATUS[topic.status]}
+        </p>
+        <p>{topic.tags.join("、")}</p>
+        {topic.caseSlug && (
+          <Link to="/cases/$slug" params={{ slug: topic.caseSlug }} className="rdx-more">
+            進め方を読む
+            <span className="sr-only">：{topic.title}</span>
+          </Link>
+        )}
+      </div>
+    </article>
+  );
+}
+
 /**
- * 研究とデータ分析。トップと同じ部品（`.rdx`）で組む。
- * 発表の見出しは `#publications-heading` で、About の経歴欄から飛んでくる。
+ * 研究とデータ分析。題のすぐ下から研究を 1 件ずつ見せる。
+ * 各研究の id は slug、発表の見出しは `#publications-heading`（About の経歴欄から飛んでくる）。
  */
 function ResearchPage() {
   const researchCases = getCasesByAxis("research");
@@ -37,59 +86,12 @@ function ResearchPage() {
     <main id="main-content" className="rdx">
       <div className="rdx-wrap rdx-page-hero">
         <SectionHead as="h1" title="研究とデータ分析" />
-        <nav aria-label="研究テーマの目次">
-          <ol className="rdx-index">
-            {researchTopics.map((topic) => {
-              return (
-                <li key={topic.slug}>
-                  <a href={`#${topic.slug}`} className="rdx-index-row">
-                    <span className="rdx-index-name">{topic.title}</span>
-                    <span className="rdx-index-desc">{topic.context}</span>
-                    <span className="rdx-index-meta">{TOPIC_STATUS[topic.status]}</span>
-                  </a>
-                </li>
-              );
-            })}
-          </ol>
-        </nav>
+        <div className="rdx-research">
+          {researchTopics.map((topic) => (
+            <Topic key={topic.slug} topic={topic} />
+          ))}
+        </div>
       </div>
-
-      <section className="rdx-wrap rdx-section" aria-labelledby="topics-heading">
-        <SectionHead id="topics-heading" title="研究テーマ" />
-        <ResearchPapers topics={researchTopics} />
-
-        <figure className="rdx-figure">
-          <div className="rdx-figure-media">
-            <img
-              src="/images/research/trajectory-recovery-light.webp?v=2"
-              alt={figureAlt}
-              width={2081}
-              height={1535}
-              loading="lazy"
-              decoding="async"
-              className="rdx-theme-light"
-            />
-            <img
-              src="/images/research/trajectory-recovery-dark.webp?v=2"
-              alt=""
-              aria-hidden="true"
-              width={2081}
-              height={1535}
-              loading="lazy"
-              decoding="async"
-              className="rdx-theme-dark"
-            />
-          </div>
-          <figcaption>
-            <p>
-              学習した方策による制御の実行例。上段は目標集合（2 つのアトラクタ状態）へのハミング距離で、
-              時刻 2 に 0 へ到達し、到達期限の 7 ステップを超えて 10 ステップ目まで維持されている。
-              下段は各時刻に遮断したエッジで、<span className="rdx-figure-mark">緑のマス</span>が介入を表す。
-              休薬 2 ステップの制約下で、全 128 初期状態（128/128、未発表の最新結果）を目標集合へ導いた。学会発表では制御可能な 96 状態（96/96）を報告している。
-            </p>
-          </figcaption>
-        </figure>
-      </section>
 
       <section className="rdx-wrap rdx-section" aria-labelledby="publications-heading">
         <SectionHead id="publications-heading" title="発表" />
@@ -118,7 +120,7 @@ function ResearchPage() {
 
       <section className="rdx-wrap rdx-section" aria-labelledby="research-cases">
         <SectionHead id="research-cases" title="研究・分析の事例" />
-        <CaseRows items={researchCases} />
+        <CaseRows items={researchCases} brief />
         <div className="rdx-foot">
           <Link to="/cases" className="rdx-more">
             すべての事例

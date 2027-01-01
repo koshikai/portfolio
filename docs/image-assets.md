@@ -170,7 +170,7 @@ uv run python scripts/generate_sice_poster_figures.py \
   JetBrains Mono の ttf をシステムにインストールしてください。
 
 **採用した図**: `trajectory_recovery` (Wnt5a / recovery / init=83)
-→ `public/images/research/trajectory-recovery-{light,dark}.webp`
+→ 2027-01 からは画像を置かず、同じ値を `src/lib/research.ts` の `controlRun` に写して `ControlRun` で描いています
 1 枚で「目標への距離」「除去したエッジ」「距離→0 の到達」が同時に伝わるため。
 
 **未採用 (必要なら追加可)**:

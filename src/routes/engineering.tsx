@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { CaseRows, Layers, Pipeline, SectionHead, StackRows } from "@/components/rdx";
+import { HomelabRack } from "@/components/HomelabRack";
+import { CaseRows, Pipeline, SectionHead, StackRows } from "@/components/rdx";
 import { getCasesByAxis } from "@/lib/cases";
-import { operationFacts } from "@/lib/engineering";
 import { pageHead } from "@/lib/metadata";
 
 export const Route = createFileRoute("/engineering")({
@@ -16,87 +16,48 @@ export const Route = createFileRoute("/engineering")({
 });
 
 /**
- * インフラと運用。トップと同じ部品（`.rdx`）で組む。
- * 配信経路の図は `#pipeline` で、技術一覧の「このサイト」から飛んでくる。
+ * インフラと運用。題のすぐ下に自宅サーバーの構成図を大きく出す。
+ * 配信経路の図は `#pipeline` で、構成図や技術一覧から飛んでくる。
  */
 function EngineeringPage() {
   const operateCases = getCasesByAxis("operate");
-
-  const sections = [
-    {
-      href: "#overview-heading",
-      title: "運用の概要",
-    },
-    {
-      href: "#architecture-heading",
-      title: "デプロイ構成と自宅サーバー",
-    },
-    {
-      href: "#capabilities-heading",
-      title: "使用技術と適用先",
-    },
-    {
-      href: "#operate-cases",
-      title: "運用の事例",
-    },
-  ];
 
   return (
     <main id="main-content" className="rdx">
       <div className="rdx-wrap rdx-page-hero">
         <SectionHead as="h1" title="インフラと運用" />
-        <nav aria-label="インフラと運用の目次">
-          <ol className="rdx-index">
-            {sections.map((section) => (
-              <li key={section.href}>
-                <a href={section.href} className="rdx-index-row">
-                  <span className="rdx-index-name">{section.title}</span>
-                </a>
-              </li>
-            ))}
-          </ol>
-        </nav>
+        <HomelabRack />
+        <div className="rdx-note">
+          <p>
+            自宅の Proxmox で 10 以上のサービスを動かしています。写真の顔検出や画像検索だけは、GPU
+            のある別のマシンへ送って処理します。
+          </p>
+          <Link to="/cases/$slug" params={{ slug: "immich-distributed" }} className="rdx-more">
+            GPU へ分けた理由と構成を読む
+          </Link>
+        </div>
       </div>
 
-      <section className="rdx-wrap rdx-section" aria-labelledby="overview-heading">
-        <SectionHead id="overview-heading" title="運用の概要" />
-        <ul className="rdx-ops-facts rdx-ops-facts--wide">
-          {operationFacts.map((fact) => (
-            <li key={fact.title}>
-              <h3>{fact.title}</h3>
-              <p>{fact.body}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="rdx-wrap rdx-section" aria-labelledby="architecture-heading">
-        <SectionHead id="architecture-heading" title="デプロイ構成と自宅サーバー" />
-        <Pipeline anchor />
-        <div className="rdx-layers-block">
-          <h3 className="rdx-sub">層ごとの構成</h3>
-          <Layers wide />
-        </div>
-        <div className="rdx-foot">
-          <span className="rdx-foot-links">
-            <Link to="/cases/$slug" params={{ slug: "immich-distributed" }} className="rdx-more">
-              分散インフラ基盤の構成
-            </Link>
-            <Link to="/cases/$slug" params={{ slug: "deploy-automation" }} className="rdx-more">
-              自動デプロイの組み方
-            </Link>
-          </span>
+      <section className="rdx-wrap rdx-section" aria-labelledby="pipeline-heading">
+        <Pipeline />
+        <div className="rdx-note">
+          <p>
+            このサイト、Smoke it.、KariGallery は、push するとビルドが走り、自宅のサーバーまで自動で届きます。
+          </p>
+          <Link to="/cases/$slug" params={{ slug: "deploy-automation" }} className="rdx-more">
+            自動デプロイの組み方を読む
+          </Link>
         </div>
       </section>
 
       <section className="rdx-wrap rdx-section" aria-labelledby="capabilities-heading">
-        <SectionHead id="capabilities-heading" title="使用技術と適用先" />
+        <SectionHead id="capabilities-heading" title="使っている技術" />
         <StackRows />
       </section>
 
       <section className="rdx-wrap rdx-section" aria-labelledby="operate-cases">
         <SectionHead id="operate-cases" title="運用の事例" />
-        <CaseRows items={operateCases} />
+        <CaseRows items={operateCases} brief />
         <div className="rdx-foot">
           <Link to="/cases" className="rdx-more">
             すべての事例

@@ -37,7 +37,8 @@ function WorksPage() {
               key={work.slug}
               work={work}
               heading="h2"
-              flip={i % 2 === 1}
+              lead={i === 0}
+              flip={i > 0 && i % 2 === 0}
               anchor
               priority={i === 0}
             />
@@ -47,7 +48,7 @@ function WorksPage() {
 
       <section className="rdx-wrap rdx-section" aria-labelledby="build-cases">
         <SectionHead id="build-cases" title="開発の事例" />
-        <CaseRows items={buildCases} />
+        <CaseRows items={buildCases} brief />
         <div className="rdx-foot">
           <Link to="/cases" className="rdx-more">
             すべての事例
