@@ -18,8 +18,8 @@ export function getSiteConfig(): SiteConfig {
   return {
     baseUrl: BASE_URL,
     name: "koshikai.dev",
-    ogImage: `${BASE_URL}/og-image.png`,
-    ogImageAlt: "koshikai.dev — build · operate · research の 3 層分解図とプロフィールカード",
+    ogImage: `${BASE_URL}/og-image.png?v=2`,
+    ogImageAlt: "koshikai.dev — Web アプリ・サーバー・研究の 3 層分解図",
     title: "koshikai — build · operate · research",
     twitterHandle: "@siywyk",
     twitterTitle: "koshikai — build · operate · research",

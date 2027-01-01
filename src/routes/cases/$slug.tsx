@@ -1,11 +1,10 @@
 import { useEffect, useRef, useState, type ComponentType } from "react";
 import type { MDXComponents } from "mdx/types";
 import { createFileRoute, notFound, Link } from "@tanstack/react-router";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { CaseRows, SectionHead } from "@/components/rdx";
 import { AXES, getCaseBySlug, getCasesByAxis } from "@/lib/cases";
 import { pageHead } from "@/lib/metadata";
-import { useReveal } from "@/lib/use-reveal";
 import { useMDXComponents } from "../../../mdx-components";
 
 const mdxModules = import.meta.glob<{
@@ -44,7 +43,6 @@ export const Route = createFileRoute("/cases/$slug")({
 function CaseDetailPage() {
   const { slug } = Route.useParams();
   const { item } = Route.useLoaderData();
-  const ref = useReveal<HTMLElement>();
   const articleRef = useRef<HTMLElement>(null);
   const [toc, setToc] = useState<TocItem[]>([]);
   const [activeId, setActiveId] = useState<string>("");
@@ -104,7 +102,7 @@ function CaseDetailPage() {
   }, [slug]);
 
   return (
-    <main id="main-content" className="rdx" ref={ref}>
+    <main id="main-content" className="rdx">
       <div className="rdx-wrap rdx-page-hero">
         <div className="rdx-crumb">
           <Link to={axis.href} className="rdx-back">
@@ -112,18 +110,10 @@ function CaseDetailPage() {
             {axis.section}
           </Link>
         </div>
-        <SectionHead
-          as="h1"
-          small
-          label={`${axis.label} · ${item.publishedAt}`}
-          title={item.title}
-          description={item.summary}
-        />
-        <ul className="rdx-chips rdx-mono rdx-article-tags" data-rv>
-          {item.tags.map((tag) => (
-            <li key={tag}>{tag}</li>
-          ))}
-        </ul>
+        <SectionHead as="h1" small title={item.title} />
+        <p className="rdx-article-meta">
+          <time dateTime={item.publishedAt}>{item.publishedAt}</time>
+        </p>
       </div>
 
       <div className="case-layout">
@@ -133,7 +123,7 @@ function CaseDetailPage() {
               <dl className="rdx-pmr">
                 {brief.map((d) => (
                   <div key={d.label}>
-                    <dt className="rdx-mono">{d.label}</dt>
+                    <dt>{d.label}</dt>
                     <dd>{d.body}</dd>
                   </div>
                 ))}
@@ -141,7 +131,7 @@ function CaseDetailPage() {
             )}
             {toc.length >= 2 && (
               <nav className="case-toc" aria-label="記事の目次">
-                <p className="case-toc-title rdx-mono">目次</p>
+                <p className="case-toc-title">目次</p>
                 <ol>
                   {toc.map((entry) => (
                     <li key={entry.id} data-level={entry.level}>
@@ -167,20 +157,16 @@ function CaseDetailPage() {
         <section className="rdx-wrap rdx-section" aria-labelledby="related-cases">
           <SectionHead
             id="related-cases"
-            label="Related"
             title={`ほかの${axis.casesTitle}`}
           />
           <CaseRows items={related} />
-          <div className="rdx-foot" data-rv>
-            <span>{axis.casesTitle}</span>
+          <div className="rdx-foot">
             <span className="rdx-foot-links">
               <Link to={axis.href} className="rdx-more">
                 {axis.section}
-                <ArrowUpRight aria-hidden="true" />
               </Link>
               <Link to="/cases" className="rdx-more">
                 すべての事例
-                <ArrowUpRight aria-hidden="true" />
               </Link>
             </span>
           </div>
@@ -189,16 +175,13 @@ function CaseDetailPage() {
 
       {related.length === 0 && (
         <div className="rdx-wrap">
-          <div className="rdx-foot" data-rv>
-            <span>{axis.casesTitle}</span>
+          <div className="rdx-foot">
             <span className="rdx-foot-links">
               <Link to={axis.href} className="rdx-more">
                 {axis.section}
-                <ArrowUpRight aria-hidden="true" />
               </Link>
               <Link to="/cases" className="rdx-more">
                 すべての事例
-                <ArrowUpRight aria-hidden="true" />
               </Link>
             </span>
           </div>

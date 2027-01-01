@@ -31,7 +31,7 @@ export interface EducationItem {
 export const profile = {
   name: "koshikai",
   role: "Software Engineer / Graduate Student",
-  lead: "Web アプリを企画から作り、自宅のサーバーで動かしています。研究は強化学習によるネットワーク制御です。",
+  lead: "喫煙記録アプリ Smoke it.、イラストギャラリー KariGallery、カートレース Turbo Circuit を作りました。Web アプリは自宅のサーバーで動かしています。研究は強化学習によるネットワーク制御です。",
   keywords: ["build", "operate", "research"] as const,
 
   /**

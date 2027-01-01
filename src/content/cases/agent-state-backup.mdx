@@ -26,7 +26,8 @@
 4. 全 10 本が検証を通過した場合だけ、暗号化リモート経由でクラウドへ転送する
 5. 転送の完了後、コード上の設定に従い、リモートは直近 14 日分、ローカルは直近 3 世代分を残して古い世代を削除する
 
-<svg viewBox="0 0 360 240" role="img" aria-label="毎日01:45に10本のアーカイブを作成し、送る前に全本をgzip -tとtar -tzfで検証する。1本でも失敗すれば中断して旧世代を保持し、全本合格のときだけ暗号化リモート経由でクラウドへ転送して世代を整理する流れ" className="my-8 block w-full text-foreground">
+<Diagram>
+<svg viewBox="0 0 360 240" role="img" aria-label="毎日01:45に10本のアーカイブを作成し、送る前に全本をgzip -tとtar -tzfで検証する。1本でも失敗すれば中断して旧世代を保持し、全本合格のときだけ暗号化リモート経由でクラウドへ転送して世代を整理する流れ" className="block w-full text-foreground">
   <defs>
     <marker id="asb-flow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
       <path d="M0 0 L8 4 L0 8 z" fill="currentColor" fillOpacity="0.6" />
@@ -57,6 +58,7 @@
   </g>
   <text x="111" y="124" fill="currentColor" fillOpacity="0.75" fontSize="9" fontFamily="ui-monospace, monospace">全 10 本合格</text>
 </svg>
+</Diagram>
 
 検証を `gzip -t` と `tar -tzf` の 2 段階に分けたのは、確認できる層が違うためです。`gzip -t` は圧縮データが終端まで破損していないことを確かめますが、中身の tar 構造やファイル一覧が正常に読めるかまでは見ません。続けて `tar -tzf` で一覧を末尾まで読み切ることで、少なくとも展開して中身を取り出せる形式であることを送信前に確かめています。
 

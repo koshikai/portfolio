@@ -1,0 +1,225 @@
+/* トップの自宅サーバー欄と研究欄。どちらも左から右へ流れ、大きな数字に着く */
+.stage-title {
+  font-size: clamp(2rem, 1.2rem + 3.6vw, 4rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.stage-title span {
+  display: inline-block;
+}
+
+.stage-number {
+  font-size: clamp(5rem, 11.5vw, 9rem);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.stage-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px 48px;
+}
+
+.stage-foot > p {
+  max-width: 34em;
+  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  font-weight: 500;
+  text-wrap: pretty;
+}
+
+.stage-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+}
+
+.stage-links button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.stage-links button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+/* --- 自宅サーバー --- */
+.stage-flow {
+  display: grid;
+  grid-template-columns: auto minmax(40px, 1fr) auto minmax(40px, 1fr) auto;
+  align-items: center;
+  gap: clamp(12px, 2vw, 28px);
+  margin-block: clamp(48px, 6vw, 88px) clamp(96px, 10vw, 136px);
+}
+
+.stage-stop {
+  position: relative;
+  font-weight: 700;
+}
+
+.stage-command {
+  font-family: var(--font-mono);
+  font-size: clamp(1.5rem, 1rem + 1.8vw, 2.375rem);
+  font-feature-settings: normal;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* 線の高さを図の中心にそろえるため、説明は図の下へ外に出す */
+.stage-stop > p:last-child {
+  position: absolute;
+  inset-block-start: calc(100% + 16px);
+  inset-inline: 0;
+  font-size: 1.0625rem;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.stage-stop--end > p:last-child {
+  text-align: start;
+}
+
+.stage-rack {
+  display: block;
+  width: clamp(140px, 18vw, 248px);
+  height: auto;
+}
+
+.stage-led {
+  fill: #2fbf7c;
+}
+
+.stage-flow .stage-number {
+  min-width: 2.9ch;
+  color: var(--accent);
+}
+
+.stage-flow .stage-number[data-empty] {
+  color: var(--line);
+}
+
+.stage-flow .stage-number span {
+  margin-inline-start: 0.12em;
+  font-size: 0.34em;
+  letter-spacing: -0.02em;
+}
+
+.stage-wire {
+  height: 12px;
+  background: var(--line);
+}
+
+/* 信号。走り終わった線は緑のまま残る */
+.stage-pulse {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transform-origin: 0 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stage-pulse {
+    animation: stage-pulse 0.7s cubic-bezier(0.5, 0, 0.2, 1) both;
+  }
+
+  .stage-flow:is([data-phase="push"], [data-phase="ping"]) .stage-led {
+    animation: stage-led 0.5s steps(2, jump-none) calc(var(--i) * -0.13s) infinite alternate;
+  }
+}
+
+@keyframes stage-pulse {
+  from {
+    transform: scale(var(--from, 0, 1));
+  }
+}
+
+@keyframes stage-led {
+  from {
+    opacity: 0.25;
+  }
+}
+
+/* --- 研究。全幅の緑の面 --- */
+.stage-field {
+  margin-top: clamp(80px, 11vw, 152px);
+  padding-block: clamp(72px, 9vw, 128px) clamp(56px, 7vw, 96px);
+}
+
+.stage-converge {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(12px, 1.6vw, 24px);
+  margin-block: clamp(36px, 5vw, 64px);
+}
+
+.stage-converge canvas {
+  display: block;
+  width: 100%;
+  height: clamp(260px, 30vw, 380px);
+}
+
+.stage-converge .stage-number b {
+  display: inline-block;
+  min-width: 1.76em;
+  font-weight: inherit;
+  text-align: end;
+}
+
+@media (max-width: 720px) {
+  .stage-flow {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+    gap: 16px;
+  }
+
+  .stage-stop > p:last-child {
+    position: static;
+    margin-top: 10px;
+    text-align: start;
+  }
+
+  .stage-rack {
+    width: 220px;
+  }
+
+  .stage-wire {
+    --from: 1, 0;
+
+    width: 12px;
+    height: 72px;
+    margin-inline-start: 104px;
+  }
+
+  .stage-number {
+    font-size: clamp(4rem, 20.5vw, 8rem);
+  }
+
+  .stage-flow .stage-number {
+    font-size: clamp(6rem, 32vw, 9rem);
+  }
+
+  .stage-flow {
+    margin-bottom: 40px;
+  }
+
+  .stage-converge {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+  }
+
+  .stage-converge canvas {
+    height: 380px;
+  }
+}

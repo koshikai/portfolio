@@ -46,7 +46,7 @@ function applyTheme(theme: Theme) {
   }
   const themeColorMeta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
   if (themeColorMeta) {
-    themeColorMeta.content = isDark ? "#181a17" : "#f7f6f1";
+    themeColorMeta.content = isDark ? "#0f1412" : "#ffffff";
   }
 }
 

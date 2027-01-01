@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "@tanstack/react-router";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { isNavActive, primaryNav } from "@/lib/navigation";
-import { pad2 } from "@/lib/format";
 
 let supportsDisplayTransition: boolean | undefined;
 
@@ -45,7 +44,7 @@ async function closeTopLayerDialog(dialog: HTMLDialogElement) {
 }
 
 /**
- * 全ページ共通のヘッダー。上端から浮かせた小さなバーで、
+ * 全ページ共通のヘッダー。画面幅いっぱいの帯で、トップだけ冒頭の緑の面とつなげる。
  * 狭い画面では行き先を全画面のモーダルメニュー（<dialog>）にまとめる。
  * 見た目は `styles/site-chrome.css`。
  */
@@ -103,7 +102,7 @@ export function SiteHeader() {
 
   return (
     <>
-      <header className="site-nav" data-hidden={hidden && !open}>
+      <header className="site-nav" data-hidden={hidden && !open} data-field={pathname === "/" ? "" : undefined}>
         <Link to="/" className="site-nav-brand" onClick={() => setOpen(false)}>
           koshikai
         </Link>
@@ -165,7 +164,6 @@ export function SiteHeader() {
               onClick={() => setOpen(false)}
               style={{ "--i": i } as React.CSSProperties}
             >
-              <span>{pad2(i + 1)}</span>
               {item.label}
             </Link>
           ))}

@@ -1,31 +1,22 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight } from "lucide-react";
 import { SectionHead } from "@/components/rdx";
 import { WorkItem } from "@/components/WorkItem";
-import { featuredWorks, works } from "@/lib/works";
+import { featuredWorks } from "@/lib/works";
 import "@/styles/featured-works.css";
 
+/** トップの作品欄。先頭を大きく、残りを 2 列で並べる。詳細は /works に任せる */
 export function FeaturedWorks() {
   return (
-    <section id="works" className="rdx-wrap rdx-section featured-works" aria-labelledby="rdx-works-heading">
-      <SectionHead
-        id="rdx-works-heading"
-        label="01"
-        title="個人開発"
-        description="企画からデプロイまでひとりでやっています。"
-      />
-      <div className="featured-works__plates">
+    <section id="works" className="rdx-wrap rdx-section" aria-labelledby="rdx-works-heading">
+      <SectionHead id="rdx-works-heading" title="個人開発" />
+      <div className="featured-works">
         {featuredWorks.map((work, i) => (
-          <WorkItem key={work.slug} work={work} index={i + 1} compact={i > 0} priority={i === 0} />
+          <WorkItem key={work.slug} work={work} brief priority={i === 0} />
         ))}
       </div>
-      <div className="rdx-foot" data-rv>
-        <span>
-          全 {works.length} 作品のうち {featuredWorks.length} 作品を掲載
-        </span>
+      <div className="rdx-foot">
         <Link to="/works" className="rdx-more">
-          すべての作品
-          <ArrowUpRight aria-hidden="true" />
+          すべての作品を見る
         </Link>
       </div>
     </section>

@@ -7,7 +7,8 @@
 - ファイルを触る前に `git status` と `git log` で差分と未 push を確認する
 - 会話が長くなったら自動で要約し、原文は検索で取り戻せる状態に保つ
 
-<svg viewBox="0 0 360 226" role="img" aria-label="入口の3つの画面からエージェントに入り、状態をプロファイル別に保存し、毎日暗号化して退避する流れ" className="my-8 block w-full text-foreground">
+<Diagram>
+<svg viewBox="0 0 360 226" role="img" aria-label="入口の3つの画面からエージェントに入り、状態をプロファイル別に保存し、毎日暗号化して退避する流れ" className="block w-full text-foreground">
   <defs>
     <marker id="ops-flow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
       <path d="M0 0 L8 4 L0 8 z" fill="currentColor" fillOpacity="0.6" />
@@ -32,6 +33,7 @@
     <text x="180" y="215" fontSize="10" fillOpacity="0.75">rclone → Google Drive</text>
   </g>
 </svg>
+</Diagram>
 
 ## 常駐の理由
 
@@ -51,7 +53,8 @@
 
 操作はすべて SSH 越しです。接続先は Proxmox のホスト、作業用の Windows 機、その WSL の 3 台。認証はメッシュ VPN 越しの鍵認証だけで、パスワード認証は使っていません。
 
-<svg viewBox="0 0 360 136" role="img" aria-label="常駐エージェントから SSH 越しに Proxmox・Windows・WSL の3台を操作する" className="my-8 block w-full text-foreground">
+<Diagram>
+<svg viewBox="0 0 360 136" role="img" aria-label="常駐エージェントから SSH 越しに Proxmox・Windows・WSL の3台を操作する" className="block w-full text-foreground">
   <defs>
     <marker id="ops-ssh" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
       <path d="M0 0 L8 4 L0 8 z" fill="currentColor" fillOpacity="0.6" />
@@ -73,10 +76,11 @@
     <text x="294" y="72" fontSize="9.5">作業用の Windows</text>
     <text x="294" y="125" fontSize="9.5">WSL（Ubuntu）</text>
   </g>
-  <g fill="currentColor" fontSize="9" fillOpacity="0.75" fontFamily="ui-monospace, monospace" textAnchor="middle">
-    <text x="185" y="30">SSH 越しに操作</text>
+  <g fill="currentColor" fontSize="9" fillOpacity="0.75" fontFamily="ui-monospace, monospace" textAnchor="end">
+    <text x="178" y="30">SSH 越しに操作</text>
   </g>
 </svg>
+</Diagram>
 
 `~/.ssh/config` の末尾に全ホスト共通の設定を置き、ControlMaster（同じホストへの接続を使い回す仕組み）と ControlPersist 10m で接続を多重化しました。1 セッションで何十回もコマンドを実行するため、接続のたびにハンドシェイクを繰り返すと待ち時間がかさみます。確認待ちで処理が止まらないよう `BatchMode=yes` も指定済みです。
 

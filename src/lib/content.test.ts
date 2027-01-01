@@ -59,6 +59,10 @@ describe("content data", () => {
     for (const topic of featuredResearch) {
       expect(topic.problem && topic.method && topic.result, topic.slug).toBeTruthy();
     }
+    // トップの図は「全状態が到達した」前提で描くので、到達数と全状態数が同じでなければならない
+    const [reached, total] = featuredResearch[0].metric?.value.split("/").map(Number) ?? [];
+    expect(total).toBeGreaterThan(0);
+    expect(reached).toBe(total);
   });
 
   it("lists all main routes and case studies in public/sitemap.xml", () => {

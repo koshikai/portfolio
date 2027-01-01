@@ -32,7 +32,7 @@ function CodeBlock(props: React.HTMLAttributes<HTMLPreElement>) {
     <div className="rdx-code-block">
       <button
         type="button"
-        className="rdx-code-copy rdx-mono"
+        className="rdx-code-copy"
         onClick={() => void handleCopy()}
         aria-label={copied ? "コードをコピーしました" : "コードをコピー"}
       >
@@ -47,12 +47,22 @@ function CodeBlock(props: React.HTMLAttributes<HTMLPreElement>) {
   );
 }
 
+/** 記事に直接書いた SVG の図。狭い画面では文字が潰れないよう、縮めずに横へ送る */
+function Diagram({ children }: { children: React.ReactNode }) {
+  return (
+    <div tabIndex={0} role="region" aria-label="図" className="rdx-diagram">
+      {children}
+    </div>
+  );
+}
+
 /**
  * 事例詳細（/cases/$slug）の MDX 要素。
  * 見た目は `styles/rdx.css` の `.rdx-prose` で全ページ共通のトークンに揃える。
  */
 export function useMDXComponents(components: MDXComponents): MDXComponents {
   return {
+    Diagram,
     pre: (props) => <CodeBlock {...props} />,
     img: ({
       alt = "",

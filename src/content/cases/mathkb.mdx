@@ -8,7 +8,8 @@
 
 クライアントは Claude Code、Codex、Hermes の 3 つ。いずれも AI エージェントです。どれも同じ HTTPS のエンドポイントに繋ぎ、リバースプロキシ越しに MCP サーバーへ届きます。サーバーは自宅の Proxmox 上のコンテナで動いていて、`main` に push すると CI がイメージをビルドし、自宅側の self-hosted runner が入れ替えます。
 
-<svg viewBox="0 0 360 210" role="img" aria-label="3つのクライアントからリバースプロキシ越しにMCPサーバーへ入り、PostgreSQLの2スキーマを引く。埋め込み推論はMCPサーバーから別サービスとして呼ぶ" className="my-8 block w-full text-foreground">
+<Diagram>
+<svg viewBox="0 0 360 210" role="img" aria-label="3つのクライアントからリバースプロキシ越しにMCPサーバーへ入り、PostgreSQLの2スキーマを引く。埋め込み推論はMCPサーバーから別サービスとして呼ぶ" className="block w-full text-foreground">
   <defs>
     <marker id="kb-flow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
       <path d="M0 0 L8 4 L0 8 z" fill="currentColor" fillOpacity="0.6" />
@@ -36,6 +37,7 @@
     <text x="180" y="200" fontSize="10" fillOpacity="0.75">翻訳は MCP サーバーの隣で動く（図では省略）</text>
   </g>
 </svg>
+</Diagram>
 
 ## ノート検索と研究文書索引
 
@@ -59,7 +61,8 @@
 
 評価用に 25 問（日本語 12、英語 13）の固定セットを置き、Recall@8（上位 8 件に正解文書が入った割合）と MRR@8（正解が何位に出たかの逆数和）で測りました。
 
-<svg viewBox="0 0 360 176" role="img" aria-label="Recall@8 の推移。ベクトル単独0.60、キーワードを足して0.64、文書要約を足して0.72、英語訳を添えて0.96" className="my-8 block w-full text-foreground">
+<Diagram>
+<svg viewBox="0 0 360 176" role="img" aria-label="Recall@8 の推移。ベクトル単独0.60、キーワードを足して0.64、文書要約を足して0.72、英語訳を添えて0.96" className="block w-full text-foreground">
   <g fill="none" stroke="currentColor" strokeOpacity="0.25">
     <path d="M50 20 H340" /><path d="M50 60 H340" /><path d="M50 100 H340" /><path d="M50 140 H340" />
   </g>
@@ -81,6 +84,7 @@
     </g>
   </g>
 </svg>
+</Diagram>
 
 埋め込みは e5-small（384 次元）から始め、multilingual-e5-large を経て bge-m3（1024 次元、CLS、正規化）に落ち着きました。同じ 25 問で Recall@8 は 0.56、0.76、0.96 と動いています。平均プーリングに変えると 0.92 まで下がるので、プーリングは CLS に固定しました。
 

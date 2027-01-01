@@ -12,11 +12,11 @@ export function mountAtlasScene(canvas: HTMLCanvasElement) {
   const renderer = new T.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "low-power" });
   renderer.setClearColor(0x000000, 0);
   const scene = new T.Scene();
-  scene.add(new T.HemisphereLight(0xfff0da, 0x849597, 2.4));
-  const sun = new T.DirectionalLight(0xfff5e0, 2.55);
+  scene.add(new T.HemisphereLight(0xffffff, 0x8fa39a, 2.5));
+  const sun = new T.DirectionalLight(0xffffff, 2.3);
   sun.position.set(-4, 9, 4);
   scene.add(sun);
-  const edge = new T.DirectionalLight(0xc2def5, 1.1);
+  const edge = new T.DirectionalLight(0xd8f2e6, 1.1);
   edge.position.set(4, 3, -5);
   scene.add(edge);
 
@@ -30,13 +30,13 @@ export function mountAtlasScene(canvas: HTMLCanvasElement) {
 
   const material = (color: number, metalness = 0.08, roughness = 0.55) =>
     new T.MeshStandardMaterial({ color, metalness, roughness });
-  const porcelain = material(0xe0d7c7);
-  const metal = material(0x363c3d, 0.44, 0.39);
-  const ink = material(0x272b2a);
-  const dim = material(0x7a8180, 0.25);
-  const hot = material(0xee583a, 0.12, 0.31);
-  const active = material(0xee583a, 0.12, 0.32);
-  const wire = new T.LineBasicMaterial({ color: 0x725b50, transparent: true, opacity: 0.36 });
+  const porcelain = material(0xe9eeeb);
+  const metal = material(0x1d2a24, 0.3, 0.45);
+  const ink = material(0x17211c);
+  const dim = material(0x7d8d85, 0.2);
+  const hot = material(0x009b55, 0.05, 0.4);
+  const active = material(0x009b55, 0.05, 0.4);
+  const wire = new T.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.4 });
 
   const boxCache = new Map<string, T.BoxGeometry>();
   const sphereCache = new Map<number, T.SphereGeometry>();
@@ -144,7 +144,7 @@ export function mountAtlasScene(canvas: HTMLCanvasElement) {
     tower.add(guide);
   }
 
-  const signalMat = new T.MeshBasicMaterial({ color: 0xff5d34, transparent: true, depthWrite: false });
+  const signalMat = new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, depthWrite: false });
   const signal = new T.Mesh(new T.SphereGeometry(0.105, 12, 8), signalMat);
   signal.visible = false;
   tower.add(signal);
@@ -154,8 +154,8 @@ export function mountAtlasScene(canvas: HTMLCanvasElement) {
   const ctx = ground.getContext("2d");
   if (ctx) {
     const grad = ctx.createRadialGradient(64, 64, 2, 64, 64, 64);
-    grad.addColorStop(0, "rgba(22,18,13,.36)");
-    grad.addColorStop(1, "rgba(22,18,13,0)");
+    grad.addColorStop(0, "rgba(0,22,12,.5)");
+    grad.addColorStop(1, "rgba(0,22,12,0)");
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, 128, 128);
   }
@@ -225,7 +225,7 @@ export function mountAtlasScene(canvas: HTMLCanvasElement) {
     );
     signalMat.opacity = Math.sin(Math.PI * pulse);
     signal.scale.setScalar(0.65 + Math.sin(Math.PI * pulse) * 0.65);
-    active.emissive.setHex(0xf54c28);
+    active.emissive.setHex(0x00a85c);
     active.emissiveIntensity = (chapter ? 0.28 : 0.09) + 0.48 * Math.sin(Math.PI * pulse);
 
     renderer.render(scene, camera);
@@ -272,13 +272,12 @@ export function mountAtlasScene(canvas: HTMLCanvasElement) {
   // Swap colors, not model content or node topology, with the site theme.
   return {
     setTheme(dark: boolean) {
-      porcelain.color.setHex(dark ? 0xb8b5a7 : 0xe0d7c7);
-      ink.color.setHex(dark ? 0x3c403e : 0x272b2a);
-      metal.color.setHex(dark ? 0x505a5b : 0x363c3d);
-      hot.color.setHex(dark ? 0xff8267 : 0xe34a2d);
+      porcelain.color.setHex(dark ? 0xc3cec8 : 0xe9eeeb);
+      ink.color.setHex(dark ? 0x1c2822 : 0x17211c);
+      metal.color.setHex(dark ? 0x24332b : 0x1d2a24);
+      hot.color.setHex(dark ? 0x00a85c : 0x009b55);
       active.color.copy(hot.color);
-      wire.color.setHex(dark ? 0xc4ad93 : 0x725b50);
-      shadowMat.opacity = dark ? 0.55 : 1;
+      shadowMat.opacity = dark ? 0.8 : 1;
       schedule();
     },
     setChapter(value: AtlasChapter) {
@@ -296,13 +295,6 @@ export function mountAtlasScene(canvas: HTMLCanvasElement) {
       else frozenAt = now;
       playing = value;
       schedule();
-    },
-    replay() {
-      if (!motion.matches) {
-        playing = true;
-        phaseStart = performance.now();
-        schedule();
-      }
     },
     rotate(deltaX: number, deltaY: number) {
       if (motion.matches) return;

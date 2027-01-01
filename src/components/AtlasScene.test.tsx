@@ -7,7 +7,7 @@ vi.mock("@/lib/atlas-scene", () => ({ mountAtlasScene: vi.fn() }));
 
 const methods = {
   dispose: vi.fn(), setTheme: vi.fn(), setChapter: vi.fn(), setActive: vi.fn(),
-  setPlaying: vi.fn(), rotate: vi.fn(), reset: vi.fn(), replay: vi.fn(),
+  setPlaying: vi.fn(), rotate: vi.fn(), reset: vi.fn(),
 };
 
 describe("AtlasScene", () => {
@@ -38,16 +38,17 @@ describe("AtlasScene", () => {
     expect(mountAtlasScene).not.toHaveBeenCalled();
   });
 
-  it("supports pause, keyboard rotation, replay and WebGL-loss fallback", async () => {
+  it("supports pause, keyboard rotation, reset and WebGL-loss fallback", async () => {
     const { container } = render(<AtlasScene fallback={<p>Static atlas</p>} chapter="operate" />);
-    fireEvent.click(await screen.findByRole("button", { name: "停止" }));
+    fireEvent.click(await screen.findByRole("button", { name: "3D 分解図の動きを停止" }));
     expect(methods.setPlaying).toHaveBeenLastCalledWith(false);
     expect(methods.setChapter).toHaveBeenLastCalledWith("operate");
     const canvas = container.querySelector("canvas")!;
     fireEvent.keyDown(canvas, { key: "ArrowRight" });
     expect(methods.rotate).toHaveBeenCalledWith(30, 0);
-    fireEvent.click(screen.getByRole("button", { name: "組み立てを再演" }));
-    expect(methods.replay).toHaveBeenCalledOnce();
+    fireEvent.doubleClick(canvas);
+    expect(methods.reset).toHaveBeenCalledOnce();
+    fireEvent.click(screen.getByRole("button", { name: "3D 分解図の動きを再生" }));
     expect(methods.setPlaying).toHaveBeenLastCalledWith(true);
     fireEvent(canvas, new Event("webglcontextlost", { cancelable: true }));
     await waitFor(() => expect(screen.queryByRole("button")).toBeNull());

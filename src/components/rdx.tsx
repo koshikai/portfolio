@@ -1,10 +1,8 @@
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, Pause, Play } from "lucide-react";
+import { Pause, Play } from "lucide-react";
 import type { CaseItem } from "@/lib/cases";
-import { countFrame } from "@/lib/count-up";
 import { capabilities, homelabLayers, pipelineSteps } from "@/lib/engineering";
-import { pad2 } from "@/lib/format";
 import type { ResearchTopic } from "@/lib/research";
 
 /**
@@ -26,12 +24,11 @@ export function MotionToggle({
   return (
     <button
       type="button"
-      className="rdx-motion-btn rdx-mono"
+      className="rdx-motion-btn"
       aria-label={`${label}の動きを${paused ? "再生" : "停止"}`}
       onClick={onToggle}
     >
       {paused ? <Play aria-hidden="true" /> : <Pause aria-hidden="true" />}
-      <span aria-hidden="true">{paused ? "再生" : "停止"}</span>
     </button>
   );
 }
@@ -39,16 +36,12 @@ export function MotionToggle({
 /** セクションの見出し。ページ冒頭では `as="h1"` で同じ形を使う */
 export function SectionHead({
   id,
-  label,
   title,
-  description,
   as: Heading = "h2",
   small = false,
 }: {
   id?: string;
-  label: string;
   title: string;
-  description?: string;
   as?: "h1" | "h2";
   /** 題が長いとき（記事の題など）の小さい版 */
   small?: boolean;
@@ -62,38 +55,26 @@ export function SectionHead({
     .join(" ");
 
   return (
-    <div className={className} data-rv>
-      <p className="rdx-label rdx-mono">{label}</p>
+    <div className={className}>
       <Heading id={id} className="rdx-h2">
-        <span>{title}</span>
+        {title}
       </Heading>
-      {description && <p className="rdx-head-desc">{description}</p>}
     </div>
   );
 }
 
-/** 事例を行で並べる一覧 */
-export function CaseRows({ items }: { items: CaseItem[] }) {
+/** 事例を行で並べる一覧。brief なら題と日付だけにする */
+export function CaseRows({ items, brief = false }: { items: CaseItem[]; brief?: boolean }) {
   return (
-    <ul className="rdx-cases" data-rv="stagger">
+    <ul className="rdx-cases">
       {items.map((item) => (
         <li key={item.slug}>
           <Link to="/cases/$slug" params={{ slug: item.slug }} className="rdx-case">
-            <div className="rdx-case-main">
-              <h3>{item.title}</h3>
-              <p className="rdx-case-sum">{item.summary}</p>
-            </div>
-            <div className="rdx-case-meta rdx-mono">
-              <time className="rdx-case-date" dateTime={item.publishedAt}>
-                {item.publishedAt}
-              </time>
-              <div className="rdx-case-tags">
-                {item.tags.slice(0, 3).map((tag) => (
-                  <span key={tag}>{tag}</span>
-                ))}
-              </div>
-            </div>
-            <ArrowUpRight className="rdx-case-arrow" aria-hidden="true" />
+            <h3>{item.title}</h3>
+            {!brief && <p className="rdx-case-sum">{item.summary}</p>}
+            <time className="rdx-case-date" dateTime={item.publishedAt}>
+              {item.publishedAt}
+            </time>
           </Link>
         </li>
       ))}
@@ -112,8 +93,19 @@ export function Pipeline({ anchor = false }: { anchor?: boolean }) {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const [probe, setProbe] = useState<HealthProbe>({ state: "idle" });
   const [paused, setPaused] = useState(false);
+  const [offscreen, setOffscreen] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
   const panelId = useId();
   const activeStep = activeIndex !== null ? pipelineSteps[activeIndex] : null;
+
+  // 画面に入っている間だけ信号を流す
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(([entry]) => setOffscreen(!entry.isIntersecting));
+    observer.observe(root);
+    return () => observer.disconnect();
+  }, []);
 
   const runHealthProbe = useCallback(async () => {
     setProbe({ state: "loading" });
@@ -146,16 +138,14 @@ export function Pipeline({ anchor = false }: { anchor?: boolean }) {
   return (
     <div
       id={anchor ? "pipeline" : undefined}
+      ref={rootRef}
       className="rdx-pipe"
-      data-rv
       data-paused={paused ? "" : undefined}
+      data-offscreen={offscreen ? "" : undefined}
     >
-      <div className="rdx-pipe-head rdx-mono">
-        <span>このサイトの配信経路</span>
-        <span className="rdx-pipe-tools">
-          <span className="rdx-pipe-hint">ノードを選択して詳細を確認</span>
-          <MotionToggle paused={paused} onToggle={() => setPaused((p) => !p)} label="配信経路" />
-        </span>
+      <div className="rdx-pipe-head">
+        <h3 className="rdx-sub">このサイトの配信経路</h3>
+        <MotionToggle paused={paused} onToggle={() => setPaused((p) => !p)} label="配信経路" />
       </div>
       <ol className="rdx-pipe-steps">
         {pipelineSteps.map((step, i) => {
@@ -178,8 +168,7 @@ export function Pipeline({ anchor = false }: { anchor?: boolean }) {
                 <span className="rdx-pipe-rail" aria-hidden="true">
                   <span className="rdx-pipe-node" />
                 </span>
-                <span className="rdx-pipe-name rdx-mono">{step.label}</span>
-                <span className="rdx-pipe-detail rdx-mono"> {step.detail}</span>
+                <span className="rdx-pipe-name">{step.label}</span>
               </button>
             </li>
           );
@@ -188,8 +177,8 @@ export function Pipeline({ anchor = false }: { anchor?: boolean }) {
       {activeStep && (
         <div id={panelId} className="rdx-pipe-drawer" role="region" aria-label={`${activeStep.label} の詳細`}>
           <div className="rdx-pipe-drawer-head">
-            <span className="rdx-pipe-drawer-label rdx-mono">
-              {pad2((activeIndex ?? 0) + 1)} · {activeStep.label}
+            <span className="rdx-pipe-drawer-label">
+              {activeStep.label}
             </span>
             <code className="rdx-pipe-drawer-spec rdx-mono">{activeStep.spec}</code>
           </div>
@@ -198,7 +187,7 @@ export function Pipeline({ anchor = false }: { anchor?: boolean }) {
             <div className="rdx-pipe-probe">
               <button
                 type="button"
-                className="rdx-pipe-probe-btn rdx-mono"
+                className="rdx-pipe-probe-btn"
                 onClick={() => void runHealthProbe()}
                 disabled={probe.state === "loading"}
               >
@@ -219,10 +208,10 @@ export function Pipeline({ anchor = false }: { anchor?: boolean }) {
 /** 自宅基盤の層ごとの構成（1px 罫線とテキストのみの静かな定義リスト） */
 export function Layers({ wide = false }: { wide?: boolean }) {
   return (
-    <dl className={wide ? "rdx-layers rdx-layers--wide" : "rdx-layers"} data-rv="stagger">
+    <dl className={wide ? "rdx-layers rdx-layers--wide" : "rdx-layers"}>
       {homelabLayers.map((layer) => (
         <div key={layer.layer} className="rdx-layer">
-          <dt className="rdx-mono">{layer.layer}</dt>
+          <dt>{layer.layer}</dt>
           <dd>
             {layer.items.map((item) => (
               <span key={item}>{item}</span>
@@ -237,10 +226,10 @@ export function Layers({ wide = false }: { wide?: boolean }) {
 /** 技術と、それを使った作品・事例の対応 */
 export function StackRows() {
   return (
-    <ul className="rdx-stack" data-rv="stagger">
+    <ul className="rdx-stack">
       {capabilities.map((capability) => (
         <li key={capability.area} className="rdx-stack-row">
-          <span className="rdx-stack-area rdx-mono">{capability.area}</span>
+          <span className="rdx-stack-area">{capability.area}</span>
           <span className="rdx-stack-tools">
             {capability.tools.map((tool) => (
               <span key={tool}>{tool}</span>
@@ -263,86 +252,35 @@ export function StackRows() {
 }
 
 /**
- * 画面に入ったとき、文字列の中の数値だけを 0 から数え上げる（"96/96" "43.2×" "10+"）。
- * サーバーが出す値は最終値のままなので、JS が無くても正しい数字が読める。
- */
-export function CountUp({ value }: { value: string }) {
-  const ref = useRef<HTMLSpanElement>(null);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || typeof IntersectionObserver === "undefined") return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    let frame = 0;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry?.isIntersecting) return;
-        observer.disconnect();
-        const start = performance.now();
-        const tick = (now: number) => {
-          const t = Math.min(1, (now - start) / 1400);
-          const eased = 1 - Math.pow(1 - t, 4);
-          el.textContent = countFrame(value, eased);
-          if (t < 1) frame = requestAnimationFrame(tick);
-        };
-        frame = requestAnimationFrame(tick);
-      },
-      { threshold: 0.6 },
-    );
-    observer.observe(el);
-    return () => {
-      observer.disconnect();
-      cancelAnimationFrame(frame);
-      el.textContent = value;
-    };
-  }, [value]);
-
-  return (
-    <>
-      <span className="rdx-sr">{value}</span>
-      <span ref={ref} aria-hidden="true">
-        {value}
-      </span>
-    </>
-  );
-}
-
-/**
- * 研究を「課題・手法・結果」で見せるカードの並び。
- * detailed は /research 用で、進行中の印・タグ・ページ内リンク用の id を足す。
+ * 研究を「課題・手法・結果」で見せる並び（/research 用）。
  * 所属や学会名はここには出さない。
  */
 export function ResearchPapers({
   topics,
   heading: Heading = "h3",
-  detailed = false,
 }: {
   topics: ResearchTopic[];
   heading?: "h2" | "h3";
-  detailed?: boolean;
 }) {
   return (
     <ul className="rdx-research">
-      {topics.map((topic, i) => (
+      {topics.map((topic) => (
         <li
           key={topic.slug}
-          id={detailed ? topic.slug : undefined}
+          id={topic.slug}
           className="rdx-paper"
-          data-rv
-          style={{ "--rv-delay": `${(i % 2) * 100}ms` } as React.CSSProperties}
         >
           <div className="rdx-paper-head">
             {topic.metric && (
               <>
                 <p className="rdx-metric">
-                  <CountUp value={topic.metric.value} />
+                  {topic.metric.value}
                 </p>
-                <p className="rdx-metric-label rdx-mono">{topic.metric.label}</p>
+                <p className="rdx-metric-label">{topic.metric.label}</p>
               </>
             )}
-            {detailed && topic.status !== "completed" && (
-              <p className="rdx-paper-status rdx-mono">
+            {topic.status !== "completed" && (
+              <p className="rdx-paper-status">
                 <span className="rdx-pill" data-status={topic.status === "paused" ? "paused" : "demo"}>
                   {topic.status === "paused" ? "保留" : "進行中"}
                 </span>
@@ -354,36 +292,27 @@ export function ResearchPapers({
           <div className="rdx-paper-body">
             <dl className="rdx-pmr">
               <div>
-                <dt className="rdx-mono">課題</dt>
+                <dt>課題</dt>
                 <dd>{topic.problem}</dd>
               </div>
               <div>
-                <dt className="rdx-mono">手法</dt>
+                <dt>手法</dt>
                 <dd>{topic.method}</dd>
               </div>
               <div>
-                <dt className="rdx-mono">結果</dt>
+                <dt>結果</dt>
                 <dd>{topic.result}</dd>
               </div>
-              {detailed && (
-                <div>
-                  <dt className="rdx-mono">技術</dt>
-                  <dd>
-                    <ul className="rdx-chips rdx-mono">
-                      {topic.tags.map((tag) => (
-                        <li key={tag}>{tag}</li>
-                      ))}
-                    </ul>
-                  </dd>
-                </div>
-              )}
+              <div>
+                <dt>技術</dt>
+                <dd>{topic.tags.join("、")}</dd>
+              </div>
             </dl>
             {topic.caseSlug && (
               <div className="rdx-paper-links">
                 <Link to="/cases/$slug" params={{ slug: topic.caseSlug }} className="rdx-more">
                   進め方を読む
                   <span className="sr-only">：{topic.title}</span>
-                  <ArrowUpRight aria-hidden="true" />
                 </Link>
               </div>
             )}
@@ -391,28 +320,5 @@ export function ResearchPapers({
         </li>
       ))}
     </ul>
-  );
-}
-
-/** 1 文字ずつ下からせり上がる。読み上げには親の aria-label を使う */
-export function Chars({ text }: { text: string }) {
-  const groups = text.split(/(?=@)/);
-  let index = 0;
-
-  return (
-    <span className="rdx-chars" aria-hidden="true">
-      {groups.map((group, groupIndex) => (
-        <span key={groupIndex} className="rdx-chars-group">
-          {Array.from(group).map((char) => {
-            const current = index++;
-            return (
-              <span key={current} className="rdx-char" style={{ "--i": current } as React.CSSProperties}>
-                {char}
-              </span>
-            );
-          })}
-        </span>
-      ))}
-    </span>
   );
 }

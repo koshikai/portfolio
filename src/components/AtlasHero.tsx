@@ -1,16 +1,22 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { AtlasScene, type AtlasChapter } from "@/components/AtlasScene";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { profile } from "@/lib/profile";
-import { pad2 } from "@/lib/format";
 import "@/styles/atlas-hero.css";
 
-const chapters = [
-  { id: "works", title: "Build", caption: "Web・AI・ゲームの個人開発" },
-  { id: "operate", title: "Operate", caption: "自宅サーバーの構築と運用" },
-  { id: "research", title: "Research", caption: "強化学習によるネットワーク制御" },
+/** リード文のうちリンクにする語。触れると分解図の対応する層が動く */
+const leadLinks = [
+  { text: "Smoke it.", href: "/works#smoke-it", chapter: "works" },
+  { text: "KariGallery", href: "/works#karigallery", chapter: "works" },
+  { text: "Turbo Circuit", href: "/works#turbo-circuit", chapter: "works" },
+  { text: "自宅のサーバー", href: "#operate", chapter: "operate" },
+  { text: "ネットワーク制御", href: "#research", chapter: "research" },
 ] as const;
+
+const leadPattern = new RegExp(
+  `(${leadLinks.map(({ text }) => text.replaceAll(".", "\\.")).join("|")})`,
+);
 
 const nodes = [
   [131, 318], [203, 289], [227, 344], [292, 315], [355, 342],
@@ -40,9 +46,7 @@ function AtlasDrawing() {
         </pattern>
       </defs>
 
-      <path d="M13 28H527V428H13Z" fill="url(#atlas-grid)" stroke="none" opacity=".2" />
       <g className="atlas-drafting" strokeWidth="1">
-        <path d="M12 28h13m-6.5-6.5v13m497 0v-13M509 28h13M12 428h13m-6.5-6.5v13m497 0v-13M509 428h13" />
         <path d="M89 88v223m372-201v223M300 179v244M250 20v219" strokeDasharray="4 6" />
       </g>
 
@@ -67,9 +71,6 @@ function AtlasDrawing() {
             />
           ))}
         </g>
-        <path d="M387 380h65l14 14h23" strokeWidth="1" />
-        <circle cx="387" cy="380" r="2.8" fill="currentColor" />
-        <text className="atlas-legend" x="495" y="399">03</text>
       </g>
 
       <g className="atlas-stage atlas-stage--operate">
@@ -94,9 +95,6 @@ function AtlasDrawing() {
         <path d="M179 187l68-29m-57 34 68-29m-57 34 68-29m-57 34 68-29m-57 34 68-29" strokeWidth="3" />
         <path d="m263 218 64-28 50 21-64 28Z" fill="currentColor" />
         <path d="m278 218 41 17m-27-23 41 17m-27-23 41 17" stroke="var(--bg)" strokeWidth="1.6" />
-        <path d="M139 245H88l-12-12H52" strokeWidth="1" />
-        <circle cx="139" cy="245" r="2.8" fill="currentColor" />
-        <text className="atlas-legend" x="25" y="238">02</text>
       </g>
 
       <path d="M129 111v46l40 17v13m238-42v37l-51 22" stroke="var(--accent)" strokeWidth="2.8" />
@@ -123,9 +121,6 @@ function AtlasDrawing() {
           <path d="m60 138 21-14 23 5 23-31 25 7 28-20 25 8v60H60Z" fill="url(#atlas-hatch)" stroke="none" />
           <path d="m60 138 21-14 23 5 23-31 25 7 28-20 25 8" stroke="var(--accent)" strokeWidth="4.5" />
         </g>
-        <path d="M408 83h43l14-14h24" strokeWidth="1" />
-        <circle cx="408" cy="83" r="2.8" fill="currentColor" />
-        <text className="atlas-legend" x="495" y="74">01</text>
       </g>
     </svg>
   );
@@ -135,48 +130,41 @@ export function AtlasHero() {
   const [hover, setHover] = useState<AtlasChapter>(null);
   const [focus, setFocus] = useState<AtlasChapter>(null);
   return (
-    <section className="rdx-wrap atlas-hero" aria-labelledby="rdx-hero-heading">
-      <div className="atlas-spread">
+    <section className="atlas-hero" aria-labelledby="rdx-hero-heading">
+      <div className="rdx-wrap atlas-spread">
         <div className="atlas-copy">
-          <p className="atlas-role rdx-mono">{profile.role}</p>
-          <h1 id="rdx-hero-heading" className="atlas-name">
-            {profile.name}<span aria-hidden="true">.</span>
-          </h1>
+          <h1 id="rdx-hero-heading" className="atlas-name">{profile.name}</h1>
           <p className="atlas-lead">
-            {profile.lead.split(/(?<=。)/).map((sentence) => <span key={sentence}>{sentence}</span>)}
+            {profile.lead.split(/(?<=。)/).map((sentence) => (
+              <span key={sentence}>
+                {sentence.split(leadPattern).map((part) => {
+                  const link = leadLinks.find(({ text }) => text === part);
+                  if (!link) return part;
+                  return (
+                    <a
+                      key={part}
+                      href={link.href}
+                      onPointerEnter={(event) => { if (event.pointerType !== "touch") setHover(link.chapter); }}
+                      onPointerLeave={() => setHover(null)}
+                      onFocus={() => setFocus(link.chapter)}
+                      onBlur={() => setFocus(null)}
+                    >
+                      {part}
+                    </a>
+                  );
+                })}
+              </span>
+            ))}
           </p>
           <div className="atlas-actions">
-            <Link to="/works" className="atlas-primary">
-              作品を見る <ArrowUpRight size={18} aria-hidden="true" />
-            </Link>
+            <Link to="/works" className="atlas-primary">作品を見る</Link>
             <a href="https://github.com/koshikai" target="_blank" rel="noopener noreferrer" className="atlas-github">
-              GitHub<span className="sr-only">（新しいタブで開く）</span><ArrowUpRight size={17} aria-hidden="true" />
+              GitHub<span className="sr-only">（新しいタブで開く）</span><ArrowUpRight size={20} aria-hidden="true" />
             </a>
           </div>
         </div>
         <AtlasScene fallback={<AtlasDrawing />} chapter={hover ?? focus} />
       </div>
-      <nav aria-label="3つの軸">
-        <ul className="atlas-index">
-          {chapters.map(({ id, title, caption }, i) => (
-            <li key={id}>
-              <a
-                className="atlas-row"
-                href={`#${id}`}
-                onPointerEnter={(event) => { if (event.pointerType !== "touch") setHover(id); }}
-                onPointerLeave={() => setHover(null)}
-                onFocus={() => setFocus(id)}
-                onBlur={() => setFocus(null)}
-              >
-                <span className="atlas-number rdx-mono">{pad2(i + 1)}</span>
-                <span className="atlas-chapter">{title}</span>
-                <span className="atlas-caption">{caption}</span>
-                <ArrowDown aria-hidden="true" size={20} strokeWidth={1.6} />
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
     </section>
   );
 }

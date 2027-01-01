@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Pause, Play } from "lucide-react";
 import type { mountAtlasScene } from "@/lib/atlas-scene";
 import "@/styles/atlas-scene.css";
 
@@ -12,7 +13,6 @@ export function AtlasScene({ fallback, chapter }: { fallback: ReactNode; chapter
   const drag = useRef<{ id: number; x: number; y: number } | null>(null);
   const [ready, setReady] = useState(false);
   const [playing, setPlaying] = useState(true);
-  const [announcement, setAnnouncement] = useState("");
 
   useEffect(() => {
     const node = canvas.current;
@@ -128,6 +128,7 @@ export function AtlasScene({ fallback, chapter }: { fallback: ReactNode; chapter
           onLostPointerCapture={(event) => {
             if (drag.current?.id === event.pointerId) drag.current = null;
           }}
+          onDoubleClick={() => scene.current?.reset()}
           onKeyDown={(event) => {
             switch (event.key) {
               case "ArrowLeft": turn(-30, 0); break;
@@ -140,44 +141,15 @@ export function AtlasScene({ fallback, chapter }: { fallback: ReactNode; chapter
             event.preventDefault();
           }}
         />
-      </div>
-      <div className="atlas-scene__controls">
         {ready && (
-          <>
-            <span className="atlas-scene__hint">ドラッグ・矢印キーで回転</span>
-            <button
-              type="button"
-              onClick={() => {
-                const next = !playing;
-                setPlaying(next);
-                setAnnouncement(next ? "3D 分解図の動きを再開しました" : "3D 分解図の動きを停止しました");
-              }}
-            >
-              {playing ? "停止" : "再生"}
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                scene.current?.replay();
-                setPlaying(true);
-                setAnnouncement("3D 分解図の組み立てを再演しました");
-              }}
-            >
-              組み立てを再演
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                scene.current?.reset();
-                setAnnouncement("3D 分解図の視点を初期位置に戻しました");
-              }}
-            >
-              視点を戻す
-            </button>
-            <span className="rdx-sr" aria-live="polite">
-              {announcement}
-            </span>
-          </>
+          <button
+            type="button"
+            className="atlas-scene__toggle"
+            aria-label={`3D 分解図の動きを${playing ? "停止" : "再生"}`}
+            onClick={() => setPlaying(!playing)}
+          >
+            {playing ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}
+          </button>
         )}
       </div>
     </div>

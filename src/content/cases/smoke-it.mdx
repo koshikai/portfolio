@@ -42,7 +42,8 @@ AI コーチ機能は OpenRouter API を介し、ユーザーの直近の記録�
 
 圏外や機内モードでも記録が途切れないよう、オフライン時は 3D の引き抜き演出に入る前にまず IndexedDB のキューへ保存し、通信復帰時に自動で同期する構成にしました。各操作にはクライアント側で `operation_id` を振り、サーバー側の `ProcessedLogOperation` テーブルで処理済みを管理することで、再送による二重登録を防いでいます。
 
-<svg viewBox="0 0 360 226" role="img" aria-label="3D の箱で記録するとオフライン時は IndexedDB キューに保存され、operation_id 付きで PostgreSQL に冪等同期し、直近集計を AI コーチへ渡す流れ" className="my-8 block w-full text-foreground">
+<Diagram>
+<svg viewBox="0 0 360 226" role="img" aria-label="3D の箱で記録するとオフライン時は IndexedDB キューに保存され、operation_id 付きで PostgreSQL に冪等同期し、直近集計を AI コーチへ渡す流れ" className="block w-full text-foreground">
   <defs>
     <marker id="smoke-flow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
       <path d="M0 0 L8 4 L0 8 z" fill="currentColor" fillOpacity="0.6" />
@@ -68,6 +69,7 @@ AI コーチ機能は OpenRouter API を介し、ユーザーの直近の記録�
     <text x="180" y="215" fontSize="9.5" fillOpacity="0.72">直近 4 週間・開封中の箱・支出を要約注入 / 候補フォールバック</text>
   </g>
 </svg>
+</Diagram>
 
 圏外でアプリを起動したときは、Service Worker がインストール時に保存しておいたオフライン記録ページ（`/offline.html`）を返します。このページはアプリ本体と同じ IndexedDB のキューに書き込むため、圏外で付けた記録も復帰後に同じ経路で同期されます。
 

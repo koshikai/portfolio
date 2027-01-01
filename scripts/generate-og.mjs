@@ -5,12 +5,13 @@
  *   node scripts/generate-og.mjs
  *
  * ローカルにインストール済みの Geist / Geist Mono / Gen Interface JP フォントと
- * トップと同じ 3 層分解図（AtlasDrawing）を紙・墨・朱の配色で描画し、
+ * トップと同じ 3 層分解図（AtlasDrawing）を緑の面に白い板として描画し、
  * Google Chrome（playwright-core）で 1200×630 の PNG として書き出す。
  */
 import { chromium } from "playwright-core";
-import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
 const root = resolve(import.meta.dirname, "..");
@@ -19,11 +20,8 @@ const outPath = resolve(root, "public/og-image.png");
 const geistCss = pathToFileURL(
   resolve(root, "node_modules/@fontsource-variable/geist/wght.css"),
 ).href;
-const geistMonoCss = pathToFileURL(
-  resolve(root, "node_modules/@fontsource/geist-mono/500.css"),
-).href;
 const jpCss = pathToFileURL(
-  resolve(root, "node_modules/gen-interface-jp/500.css"),
+  resolve(root, "node_modules/gen-interface-jp/700.css"),
 ).href;
 
 // AtlasHero と同じノード配置
@@ -59,25 +57,18 @@ const html = `<!doctype html>
 <head>
 <meta charset="utf-8" />
 <link rel="stylesheet" href="${geistCss}" />
-<link rel="stylesheet" href="${geistMonoCss}" />
 <link rel="stylesheet" href="${jpCss}" />
 <style>
   :root {
-    --bg: #f7f6f1;
-    --panel: #efeee7;
-    --ink: #181a18;
-    --soft: #52554f;
-    --line: #cfcfc4;
-    --accent: #ac331e;
-    --atlas-shade: color-mix(in srgb, var(--ink) 8%, var(--bg));
+    --field: #006b40;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body {
     width: 1200px;
     height: 630px;
     overflow: hidden;
-    background: var(--bg);
-    color: var(--ink);
+    background: var(--field);
+    color: #ffffff;
     font-family: "Geist Variable", "Gen Interface JP", sans-serif;
     font-feature-settings: "halt" 1;
     -webkit-font-smoothing: antialiased;
@@ -88,100 +79,30 @@ const html = `<!doctype html>
     height: 630px;
     padding: 58px 72px;
     display: grid;
-    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
     align-items: center;
     gap: 36px;
   }
-  .frame-border {
-    position: absolute;
-    inset: 22px;
-    border: 1px solid var(--line);
-    pointer-events: none;
-  }
-  .copy {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-    justify-content: space-between;
-  }
-  .domain {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    font-family: "Geist Mono", monospace;
-    font-size: 18px;
-    font-weight: 500;
-    color: var(--soft);
-    letter-spacing: 0.03em;
-  }
-  .domain::before {
-    content: "";
-    width: 28px;
-    height: 2.5px;
-    background: var(--accent);
-  }
-  .brand {
-    margin-top: 28px;
-    font-size: 108px;
-    font-weight: 650;
-    line-height: 0.95;
-    letter-spacing: -0.055em;
-    margin-left: -4px;
-  }
-  .brand span {
-    color: var(--accent);
-  }
-  .lead {
-    margin-top: 28px;
-    font-size: 24px;
-    font-weight: 500;
-    line-height: 1.65;
-    color: var(--ink);
-  }
-  .axes {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
-    padding-top: 22px;
-    border-top: 1px solid var(--ink);
-  }
-  .axis-no {
-    display: block;
-    font-family: "Geist Mono", monospace;
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--accent);
-    margin-bottom: 4px;
-  }
-  .axis-name {
-    display: block;
-    font-size: 22px;
-    font-weight: 600;
-    letter-spacing: -0.03em;
-  }
+  .domain { font-size: 30px; font-weight: 650; letter-spacing: -0.02em; }
+  .lead { font-size: 42px; font-weight: 700; white-space: nowrap; line-height: 1.5; letter-spacing: -0.01em; }
+  .copy { display: grid; gap: 28px; }
   .drawing {
+    --bg: #e9eeeb;
+    --ink: #17211c;
+    --accent: #009b55;
+    --atlas-shade: color-mix(in srgb, var(--ink) 12%, var(--bg));
     width: 100%;
     height: auto;
     color: var(--ink);
   }
-  .drafting { color: var(--soft); opacity: 0.7; }
-  .legend { font: 500 14px/1 "Geist Mono", monospace; fill: var(--accent); stroke: none; }
+  .drafting { color: #ffffff; opacity: 0.45; }
 </style>
 </head>
 <body>
   <div class="canvas">
-    <div class="frame-border"></div>
     <div class="copy">
-      <div>
-        <div class="domain">koshikai.dev</div>
-        <div class="brand">koshikai<span>.</span></div>
-        <p class="lead">Web アプリを企画から作り、<br />自宅のサーバーで動かしています。</p>
-      </div>
-      <div class="axes">
-        <div><span class="axis-no">01</span><span class="axis-name">Build</span></div>
-        <div><span class="axis-no">02</span><span class="axis-name">Operate</span></div>
-        <div><span class="axis-no">03</span><span class="axis-name">Research</span></div>
-      </div>
+      <p class="domain">koshikai.dev</p>
+      <p class="lead">Web アプリを企画から作り、<br />自宅のサーバーで<br />動かしています。</p>
     </div>
     <svg class="drawing" viewBox="0 0 540 456" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">
       <defs>
@@ -192,9 +113,7 @@ const html = `<!doctype html>
           <circle cx="1.4" cy="1.4" r="1.05" fill="currentColor" stroke="none" />
         </pattern>
       </defs>
-      <path d="M13 28H527V428H13Z" fill="url(#atlas-grid)" stroke="none" opacity=".2" />
       <g class="drafting" stroke-width="1">
-        <path d="M12 28h13m-6.5-6.5v13m497 0v-13M509 28h13M12 428h13m-6.5-6.5v13m497 0v-13M509 428h13" />
         <path d="M89 88v223m372-201v223M300 179v244M250 20v219" stroke-dasharray="4 6" />
       </g>
       <g>
@@ -208,9 +127,6 @@ const html = `<!doctype html>
           <path d="M131 318 227 344 306 355 288 390M306 355 292 315" stroke="var(--accent)" stroke-width="4" />
           ${nodesSvg}
         </g>
-        <path d="M387 380h65l14 14h23" stroke-width="1" />
-        <circle cx="387" cy="380" r="2.8" fill="currentColor" />
-        <text class="legend" x="495" y="399">03</text>
       </g>
       <g>
         <path d="M125 189v22l177 76 127-55v-22" fill="var(--bg)" />
@@ -224,9 +140,6 @@ const html = `<!doctype html>
         <path d="M179 187l68-29m-57 34 68-29m-57 34 68-29m-57 34 68-29m-57 34 68-29" stroke-width="3" />
         <path d="m263 218 64-28 50 21-64 28Z" fill="currentColor" />
         <path d="m278 218 41 17m-27-23 41 17m-27-23 41 17" stroke="var(--bg)" stroke-width="1.6" />
-        <path d="M139 245H88l-12-12H52" stroke-width="1" />
-        <circle cx="139" cy="245" r="2.8" fill="currentColor" />
-        <text class="legend" x="25" y="238">02</text>
       </g>
       <path d="M129 111v46l40 17v13m238-42v37l-51 22" stroke="var(--accent)" stroke-width="2.8" />
       <circle cx="169" cy="187" r="4" fill="var(--accent)" stroke="none" />
@@ -251,14 +164,16 @@ const html = `<!doctype html>
           <path d="m60 138 21-14 23 5 23-31 25 7 28-20 25 8v60H60Z" fill="url(#atlas-hatch)" stroke="none" />
           <path d="m60 138 21-14 23 5 23-31 25 7 28-20 25 8" stroke="var(--accent)" stroke-width="4.5" />
         </g>
-        <path d="M408 83h43l14-14h24" stroke-width="1" />
-        <circle cx="408" cy="83" r="2.8" fill="currentColor" />
-        <text class="legend" x="495" y="74">01</text>
       </g>
     </svg>
   </div>
 </body>
 </html>`;
+
+// setContent のページ（about:blank）からは file:// のフォントを読めないので、一時ファイルを開く
+const workDir = mkdtempSync(join(tmpdir(), "og-"));
+const htmlPath = join(workDir, "og.html");
+writeFileSync(htmlPath, html);
 
 const browser = await chromium.launch({ channel: "chrome" });
 try {
@@ -266,11 +181,12 @@ try {
     viewport: { width: 1200, height: 630 },
     deviceScaleFactor: 1,
   });
-  await page.setContent(html, { waitUntil: "load" });
+  await page.goto(pathToFileURL(htmlPath).href, { waitUntil: "load" });
   await page.evaluate(() => document.fonts.ready);
   await page.screenshot({ path: outPath });
   const size = readFileSync(outPath).length;
   console.log(`Generated ${outPath} (${size} bytes)`);
 } finally {
   await browser.close();
+  rmSync(workDir, { recursive: true, force: true });
 }

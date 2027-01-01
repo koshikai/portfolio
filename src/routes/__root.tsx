@@ -21,9 +21,7 @@ import "../styles/site-chrome.css";
 import "../styles/rdx.css";
 
 import { getSiteConfig } from "@/lib/site-config";
-import { pad2 } from "@/lib/format";
 import { primaryNav } from "@/lib/navigation";
-import { useReveal } from "@/lib/use-reveal";
 import { useRouteFocus } from "@/lib/use-route-focus";
 import { Footer } from "@/components/Footer";
 import { SectionHead } from "@/components/rdx";
@@ -39,7 +37,7 @@ try {
     var meta = document.querySelector('meta[name="color-scheme"]');
     if (meta) meta.content = "dark";
     var themeColor = document.querySelector('meta[name="theme-color"]');
-    if (themeColor) themeColor.content = "#181a17";
+    if (themeColor) themeColor.content = "#0f1412";
   }
 
   var modelCtx =
@@ -131,7 +129,7 @@ export const Route = createRootRoute({
         { name: "viewport", content: "width=device-width, initial-scale=1" },
         { name: "text-scale", content: "scale" },
         { name: "color-scheme", content: "light" },
-        { name: "theme-color", content: "#f7f6f1" },
+        { name: "theme-color", content: "#ffffff" },
         { title: site.title },
         { name: "description", content: site.description },
         { name: "keywords", content: site.keywords.join(", ") },
@@ -183,11 +181,10 @@ function Destinations() {
   const rows = [{ label: "トップ", href: "/" }, ...primaryNav, { label: "Cases", href: "/cases" }];
   return (
     <nav aria-label="行き先">
-      <ol className="rdx-index" data-rv="stagger">
-        {rows.map((row, i) => (
+      <ol className="rdx-index">
+        {rows.map((row) => (
           <li key={row.href}>
             <Link to={row.href} className="rdx-index-row">
-              <span className="rdx-index-no rdx-mono">{pad2(i + 1)}</span>
               <span className="rdx-index-name">{row.label}</span>
             </Link>
           </li>
@@ -198,16 +195,10 @@ function Destinations() {
 }
 
 function NotFoundComponent() {
-  const ref = useReveal<HTMLElement>();
   return (
-    <main id="main-content" className="rdx" ref={ref}>
+    <main id="main-content" className="rdx">
       <div className="rdx-wrap rdx-page-hero">
-        <SectionHead
-          as="h1"
-          label="404"
-          title="ページが見つかりません"
-          description="URL を確認するか、下の一覧から目的のページへ進んでください。"
-        />
+        <SectionHead as="h1" title="ページが見つかりません" />
         <Destinations />
       </div>
     </main>
@@ -215,17 +206,11 @@ function NotFoundComponent() {
 }
 
 function RootErrorComponent({ error, reset }: ErrorComponentProps) {
-  const ref = useReveal<HTMLElement>();
   return (
     <RootDocument>
-      <main id="main-content" className="rdx" ref={ref}>
+      <main id="main-content" className="rdx">
         <div className="rdx-wrap rdx-page-hero" role="alert">
-          <SectionHead
-            as="h1"
-            label="Error"
-            title="問題が発生しました"
-            description="予期しないエラーが発生しました。再試行するか、下の一覧からやり直してください。"
-          />
+          <SectionHead as="h1" title="問題が発生しました" />
           {import.meta.env.DEV && error instanceof Error && (
             <pre className="rdx-mono rdx-error-detail">{error.message}</pre>
           )}
@@ -291,11 +276,10 @@ function RootDocument({ children }: { children: ReactNode }) {
         />
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[70] focus:rounded focus:border focus:border-border focus:bg-background focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-foreground focus:outline-2 focus:outline-accent"
+          className="fixed top-4 left-4 z-[70] -translate-y-24 rounded bg-background px-4 py-2 font-medium text-foreground outline-accent focus:translate-y-0 focus:outline-2"
         >
           メインコンテンツへスキップ
         </a>
-        <div className="site-progress" aria-hidden="true" />
         <div className="flex min-h-dvh flex-col">
           <SiteHeader />
           <div className="site-body flex flex-1 flex-col">{children}</div>

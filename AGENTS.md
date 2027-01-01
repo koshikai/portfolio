@@ -87,6 +87,10 @@ SITE_URL=https://koshikai.dev  # canonical / metadata 用 URL
 
 - `.agents/skills/modern-web-guidance/` は **HTML/CSS/クライアント側JSの実装・改善** に適用する。
   過剰なJSライブラリや古いワークアラウンド（自前のモーダル/ポップアップ実装やCSSハックなど）を避け、Baseline（主要ブラウザ標準）準拠のネイティブAPI（`<dialog>`, Popover API, CSS `light-dark()`, View Transitions, `@starting-style` など）やアクセシビリティ（a11y）、Core Web Vitals に準拠した実装を優先する
+- `.agents/skills/impeccable/` は **見た目の変更・レビューすべて** に使う（AI が作りがちな定型を避けるためのスキル）。
+  編集前に `reference/craft-floor.md` を読み、仕上げに開発サーバーの URL へ検出器をかける:
+  `.agents/skills/impeccable/scripts/impeccable.cmd detect http://localhost:3000/`（macOS / Linux は拡張子なし）。
+  見た目の正本は `DESIGN.md`。ほかのスキルの値と食い違うときは `DESIGN.md`、impeccable の順に優先する
 - `.agents/skills/landing-page-design/` は **トップページ（`/`）と、新規に作る LP だけ** に使う。
   `/works` `/engineering` `/research` `/about` `/cases` など下層ページの修正・レビューには適用しない。
   日本語本文の行間（1.8）や、日本語見出しの構成などがスキルのルールと食い違うため
@@ -101,3 +105,4 @@ SITE_URL=https://koshikai.dev  # canonical / metadata 用 URL
 - `README.md`: プロジェクト概要・クイックスタート
 - `docs/deployment.md`: デプロイ構成の詳細
 - `docs/architecture.md`: アーキテクチャ概要
+- `DESIGN.md`: 配色・文字・部品の決まり

@@ -26,7 +26,8 @@ OS 側の cron 6 本は、すべて同じ形のラッパー（元の処理を包
 - 本体の処理が失敗したときだけ通知を送り、正常終了時は通知を出さない
 - ジョブが実行された時刻を heartbeat（処理が動いた痕跡を残す生存記録）として更新する
 
-<svg viewBox="0 0 360 170" role="img" aria-label="OS の cron 6 本を共通ラッパーで包み、失敗時の通知と毎朝 10:30 の dead-man チェックの 2 系統で異常時のみ通知する構成" className="my-8 block w-full text-foreground">
+<Diagram>
+<svg viewBox="0 0 360 170" role="img" aria-label="OS の cron 6 本を共通ラッパーで包み、失敗時の通知と毎朝 10:30 の dead-man チェックの 2 系統で異常時のみ通知する構成" className="block w-full text-foreground">
   <defs>
     <marker id="sfm-flow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
       <path d="M0 0 L8 4 L0 8 z" fill="currentColor" fillOpacity="0.6" />
@@ -56,6 +57,7 @@ OS 側の cron 6 本は、すべて同じ形のラッパー（元の処理を包
     </g>
   </g>
 </svg>
+</Diagram>
 
 「実行して失敗した」異常は、ラッパーが失敗を検出した時点で通知します。一方、「そもそも実行されなかった」異常は、1 日 1 回、毎朝 10:30 に動く dead-man チェックが検出します。一定時間以上 heartbeat が更新されていないジョブを未実行とみなす監視です。
 

@@ -22,7 +22,8 @@ Hermes Agent を複数のプロファイル（用途ごとに状態や設定を�
 
 こうした制約を踏まえ、スキルの本体は 1 か所の共有ディレクトリに集約し、どのスキルを有効にするかだけを各プロファイル側で選ぶ構成にしました。手順の記述と利用の選択を分けることで、複数のプロファイルが同じ手順書を参照しつつ、用途に合わないスキルを読み込まずに済みます。
 
-<svg viewBox="0 0 360 226" role="img" aria-label="project、local、external の優先順位でスキルを探し、重複0件で各プロファイルへ読み込む流れ" className="my-8 block w-full text-foreground">
+<Diagram>
+<svg viewBox="0 0 360 226" role="img" aria-label="project、local、external の優先順位でスキルを探し、重複0件で各プロファイルへ読み込む流れ" className="block w-full text-foreground">
   <defs>
     <marker id="sk" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="currentColor" fillOpacity="0.6" /></marker>
   </defs>
@@ -50,6 +51,7 @@ Hermes Agent を複数のプロファイル（用途ごとに状態や設定を�
     </g>
   </g>
 </svg>
+</Diagram>
 
 導入にあたって最初に行ったのは、本数の削減です。2026-11-16 に 66 本で共有ディレクトリを立ち上げた当日、一度も使われていない上流由来の 27 本（開始時 66 本の約 4 割）を稼働領域から外し、39 本まで絞りました。2026-11-26 時点では 38 本です。外したファイルは即座に削除せず `.archive` へ退避し、参照や復元が必要になっても元の記述を確認できる状態を残しました。
 

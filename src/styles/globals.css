@@ -6,7 +6,7 @@
   /* 欧文は Geist、和文は Gen Interface JP に落とす。Geist は日本語グリフを
      持たないので、並べるだけで文字ごとに書体が振り分けられる。 */
   --font-sans: "Geist Variable", "Gen Interface JP", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font-mono: "Geist Mono", "Gen Interface JP", ui-monospace, "SFMono-Regular", Menlo, monospace;
 
   --color-background: var(--background);
   --color-surface: var(--surface);
@@ -19,27 +19,32 @@
 
 /* デザインはライトを基準に決める。ダークは同じトークンの差し替えだけで
    成立させ、ダーク専用の UI 分岐は作らない。
-   紙・墨・朱（Atlas パレット）をサイト全体の共通配色として使う。 */
+   地は色みのない白、色は緑ひとつ。緑は点で散らさず、--field として面で使う。 */
 :root {
   interpolate-size: allow-keywords;
   color-scheme: light;
 
-  --bg-light: #f7f6f1;
-  --bg-dark: #181a17;
-  --surface-light: #efeee7;
-  --surface-dark: #22251f;
-  --fg-light: #181a18;
-  --fg-dark: #f1f0e8;
-  --muted-light: #52554f;
-  --muted-dark: #bcbfb4;
-  --border-light: #cfcfc4;
-  --border-dark: #454a40;
-  --accent-light: #ac331e;
-  --accent-dark: #f3826a;
-  --accent-ink-light: #fffaf5;
-  --accent-ink-dark: #1b1916;
-  --accent-weak-light: rgba(172, 51, 30, 0.1);
-  --accent-weak-dark: rgba(243, 130, 106, 0.16);
+  --bg-light: #ffffff;
+  --bg-dark: #0f1412;
+  --surface-light: #f0f4f2;
+  --surface-dark: #1a211e;
+  --fg-light: #101814;
+  --fg-dark: #eef3f0;
+  --muted-light: #46534c;
+  --muted-dark: #aebbb4;
+  --border-light: #d3dcd7;
+  --border-dark: #33403a;
+  --accent-light: #006b40;
+  --accent-dark: #5ccf97;
+  --accent-ink-light: #ffffff;
+  --accent-ink-dark: #08130d;
+  --accent-weak-light: #e0efe7;
+  --accent-weak-dark: #17382a;
+  --field-light: #006b40;
+  --field-dark: #064a2f;
+
+  --field-ink: #ffffff;
+  --field-soft: #cfe7db;
 
   --background: var(--bg-light);
   --surface: var(--surface-light);
@@ -49,14 +54,14 @@
   --accent: var(--accent-light);
   --accent-ink: var(--accent-ink-light);
   --accent-weak: var(--accent-weak-light);
+  --field: var(--field-light);
 
   /* レイアウト・角丸・イージングの共通トークン。全ページで同じ尺度を使う */
   --container-max: 1240px;
   --gutter: clamp(20px, 5vw, 48px);
   --radius-sm: 4px;
   --radius-md: 8px;
-  --radius-lg: 16px;
-  --radius-pill: 999px;
+  --radius-lg: 12px;
   --e-out: cubic-bezier(0.22, 1, 0.36, 1);
 
   @supports (color: light-dark(white, black)) {
@@ -68,6 +73,7 @@
     --accent: light-dark(var(--accent-light), var(--accent-dark));
     --accent-ink: light-dark(var(--accent-ink-light), var(--accent-ink-dark));
     --accent-weak: light-dark(var(--accent-weak-light), var(--accent-weak-dark));
+    --field: light-dark(var(--field-light), var(--field-dark));
   }
 
   accent-color: var(--accent);
@@ -89,6 +95,7 @@
     --accent: var(--accent-dark);
     --accent-ink: var(--accent-ink-dark);
     --accent-weak: var(--accent-weak-dark);
+    --field: var(--field-dark);
   }
 }
 
@@ -114,8 +121,31 @@ h3 {
 }
 
 ::selection {
-  background: var(--foreground);
-  color: var(--background);
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* 緑の面。中の部品は同じ変数名のまま、面の上で読める色に切り替わる */
+.site-nav[data-field],
+.atlas-hero,
+.stage-field,
+.rdx-contact,
+.site-footer {
+  --background: var(--field);
+  --surface: color-mix(in srgb, var(--field) 84%, white);
+  --foreground: var(--field-ink);
+  --muted: var(--field-soft);
+  --border: color-mix(in srgb, var(--field) 65%, white);
+  --accent: var(--field-ink);
+  --accent-ink: var(--field);
+  --bg: var(--background);
+  --panel: var(--surface);
+  --ink: var(--foreground);
+  --soft: var(--muted);
+  --line: var(--border);
+
+  background: var(--background);
+  color: var(--foreground);
 }
 
 @layer components {

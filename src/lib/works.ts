@@ -154,5 +154,5 @@ export const featuredWorks = works.filter((work) => work.featured);
 export const STATUS_LABELS: Record<WorkStatus, string> = {
   live: "公開中",
   demo: "デモ公開",
-  private: "Private",
+  private: "非公開",
 };

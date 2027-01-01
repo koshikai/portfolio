@@ -2,7 +2,8 @@
 
 Proxmox の LXC に Immich 3.4.1 を直接インストールして動かしています（Docker は使いません）。PostgreSQL と Redis も同じ LXC に置き、顔検出・画像検索（CLIP）・文字認識の 3 つだけを LAN 上の Windows PC の GPU に送ります。画像は約 1.8 万枚で、1 枚あたりの顔検出と CLIP の埋め込みは約 60 ミリ秒です。更新は本体と推論コンテナを同じバージョンに揃えて上げます。
 
-<svg viewBox="0 0 360 252" role="img" aria-label="スマホアプリとブラウザからリバースプロキシ越しに Immich 本体へ入る。本体は LXC 上の PostgreSQL と Redis を使い、機械学習の推論だけを LAN 越しに Windows PC の GPU コンテナへ送る。LXC 内のローカル ML は待機用" className="my-8 block w-full text-foreground">
+<Diagram>
+<svg viewBox="0 0 360 252" role="img" aria-label="スマホアプリとブラウザからリバースプロキシ越しに Immich 本体へ入る。本体は LXC 上の PostgreSQL と Redis を使い、機械学習の推論だけを LAN 越しに Windows PC の GPU コンテナへ送る。LXC 内のローカル ML は待機用" className="block w-full text-foreground">
   <defs>
     <marker id="im-flow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
       <path d="M0 0 L8 4 L0 8 z" fill="currentColor" fillOpacity="0.6" />
@@ -35,6 +36,7 @@ Proxmox の LXC に Immich 3.4.1 を直接インストールして動かして�
   </g>
   <text x="116" y="167" fill="currentColor" fillOpacity="0.75" fontSize="10" fontFamily="ui-monospace, monospace">推論リクエスト（3003）</text>
 </svg>
+</Diagram>
 
 ## 省電力サーバーの限界と、眠っている GPU
 

@@ -1,11 +1,8 @@
 import { useMemo, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowUpRight } from "lucide-react";
 import { CaseRows, SectionHead } from "@/components/rdx";
 import { AXES, caseItems, getCasesByAxis, type Axis } from "@/lib/cases";
 import { pageHead } from "@/lib/metadata";
-import { useReveal } from "@/lib/use-reveal";
-import { pad2 } from "@/lib/format";
 
 export const Route = createFileRoute("/cases/")({
   head: () =>
@@ -35,7 +32,6 @@ const popularTags = (() => {
 
 /** 事例の一覧。3 つの軸ごとの目次と、軸・タグによる絞り込みを提供する */
 function CasesPage() {
-  const ref = useReveal<HTMLElement>();
   const [selectedAxis, setSelectedAxis] = useState<Axis | "all">("all");
   const [selectedTag, setSelectedTag] = useState<string | null>(null);
 
@@ -54,17 +50,12 @@ function CasesPage() {
   };
 
   return (
-    <main id="main-content" className="rdx" ref={ref}>
+    <main id="main-content" className="rdx">
       <div className="rdx-wrap rdx-page-hero">
-        <SectionHead
-          as="h1"
-          label="Cases"
-          title="事例一覧"
-          description="開発・インフラ運用・研究の各プロジェクトにおける課題と実装・検証の記録です。"
-        />
+        <SectionHead as="h1" title="事例一覧" />
         <nav aria-label="軸ごとの目次">
-          <ol className="rdx-index" data-rv="stagger">
-            {ORDER.map((axis, i) => (
+          <ol className="rdx-index">
+            {ORDER.map((axis) => (
               <li key={axis}>
                 <a
                   href={`#cases-${axis}`}
@@ -73,12 +64,8 @@ function CasesPage() {
                     if (isFiltered) resetFilters();
                   }}
                 >
-                  <span className="rdx-index-no rdx-mono">{pad2(i + 1)}</span>
                   <span className="rdx-index-name">{AXES[axis].casesTitle}</span>
-                  <span className="rdx-index-desc">{AXES[axis].description}</span>
-                  <span className="rdx-index-meta rdx-mono">
-                    <span>{getCasesByAxis(axis).length} 件</span>
-                  </span>
+                  <span className="rdx-index-meta">{getCasesByAxis(axis).length} 件</span>
                 </a>
               </li>
             ))}
@@ -89,7 +76,7 @@ function CasesPage() {
           <div className="rdx-filter-group" role="group" aria-label="軸で絞り込む">
             <button
               type="button"
-              className="rdx-filter-btn rdx-mono"
+              className="rdx-filter-btn"
               aria-pressed={selectedAxis === "all"}
               onClick={() => setSelectedAxis("all")}
             >
@@ -99,7 +86,7 @@ function CasesPage() {
               <button
                 key={axis}
                 type="button"
-                className="rdx-filter-btn rdx-mono"
+                className="rdx-filter-btn"
                 aria-pressed={selectedAxis === axis}
                 onClick={() => setSelectedAxis((prev) => (prev === axis ? "all" : axis))}
               >
@@ -112,7 +99,7 @@ function CasesPage() {
               <button
                 key={tag}
                 type="button"
-                className="rdx-filter-btn rdx-filter-btn--tag rdx-mono"
+                className="rdx-filter-btn rdx-filter-btn--tag"
                 aria-pressed={selectedTag === tag}
                 onClick={() => setSelectedTag((prev) => (prev === tag ? null : tag))}
               >
@@ -121,13 +108,13 @@ function CasesPage() {
             ))}
           </div>
           <div className="rdx-filter-bar">
-            <p className="rdx-filter-status rdx-mono" aria-live="polite">
+            <p className="rdx-filter-status" aria-live="polite">
               {isFiltered
                 ? `${filteredItems.length} 件を表示（全 ${caseItems.length} 件中）`
                 : `全 ${caseItems.length} 件を 3 つの軸ごとに掲載`}
             </p>
             {isFiltered && (
-              <button type="button" className="rdx-filter-reset rdx-mono" onClick={resetFilters}>
+              <button type="button" className="rdx-filter-reset" onClick={resetFilters}>
                 絞り込みを解除
               </button>
             )}
@@ -139,7 +126,6 @@ function CasesPage() {
         <section className="rdx-wrap rdx-section" aria-labelledby="filtered-cases">
           <SectionHead
             id="filtered-cases"
-            label="Filtered"
             title={
               selectedAxis === "all"
                 ? `タグ: ${selectedTag}`
@@ -159,15 +145,11 @@ function CasesPage() {
           const items = getCasesByAxis(axis);
           return (
             <section key={axis} className="rdx-wrap rdx-section" aria-labelledby={`cases-${axis}`}>
-              <SectionHead id={`cases-${axis}`} label={AXES[axis].label} title={AXES[axis].casesTitle} />
+              <SectionHead id={`cases-${axis}`} title={AXES[axis].casesTitle} />
               <CaseRows items={items} />
-              <div className="rdx-foot" data-rv>
-                <span>
-                  全 {caseItems.length} 件のうち {items.length} 件
-                </span>
+              <div className="rdx-foot">
                 <Link to={AXES[axis].href} className="rdx-more">
-                  {AXES[axis].section}
-                  <ArrowUpRight aria-hidden="true" />
+                  {AXES[axis].section} のページへ
                 </Link>
               </div>
             </section>

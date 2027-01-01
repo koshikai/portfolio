@@ -1,8 +1,8 @@
 /* ==========================================================================
-   全ページ共通のヘッダー — 上端から浮かせた小さなバー
+   全ページ共通のヘッダー — 画面幅いっぱいの帯
 
-   トップと下層ページで同じ部品を使う。色とイージングは globals.css の
-   トークンを読む。バーは fixed なので、本文側は .site-body で高さ分を空ける。
+   トップ（data-field）では冒頭の緑の面とつながって見える。
+   帯は fixed なので、本文側は .site-body で高さ分を空ける。
    ========================================================================== */
 .site-body {
   padding-top: 72px;
@@ -10,50 +10,33 @@
 
 .site-nav {
   position: fixed;
-  top: 12px;
-  left: 50%;
+  inset: 0 0 auto;
   z-index: 50;
   display: flex;
   align-items: center;
   gap: 4px;
-  max-width: calc(100vw - 24px);
-  padding: 4px 4px 4px 16px;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--background) 78%, transparent);
-  backdrop-filter: blur(16px) saturate(1.4);
-  -webkit-backdrop-filter: blur(16px) saturate(1.4);
-  transform: translateX(-50%);
-  transition: transform 0.5s var(--e-out);
+  height: 72px;
+  padding-inline: max(var(--gutter), (100% - var(--container-max)) / 2 + var(--gutter));
+  background: var(--background);
+  color: var(--foreground);
+  transition: transform 0.4s var(--e-out);
 }
 .site-nav[data-hidden="true"] {
-  transform: translate(-50%, -200%);
+  transform: translateY(-100%);
 }
 /* キーボードで中に入ったら、引っ込めていても必ず出す */
 .site-nav:focus-within {
-  transform: translateX(-50%);
+  transform: none;
 }
 
 .site-nav-brand {
   display: inline-flex;
   align-items: center;
-  min-height: 40px;
-  margin-right: 12px;
-  color: var(--foreground);
-  font-size: 0.875rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  white-space: nowrap;
-}
-
-/* Match the small accent in the homepage wordmark without changing its accessible name. */
-.site-nav-brand::after {
-  display: block;
-  width: 6px;
-  height: 6px;
-  margin: 0.35em 0 0 4px;
-  background: var(--accent);
-  content: "";
+  min-height: 44px;
+  margin-right: auto;
+  font-size: 1.25rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
 }
 
 .site-nav-links {
@@ -64,67 +47,54 @@
 .site-nav-links a {
   display: inline-flex;
   align-items: center;
-  min-height: 40px;
-  padding-inline: 12px;
-  border: 1px solid transparent;
-  border-radius: 999px;
-  color: var(--muted);
-  font-size: 0.875rem;
+  min-height: 44px;
+  padding-inline: 14px;
   font-weight: 500;
-  transition:
-    color 0.3s var(--e-out),
-    background-color 0.3s var(--e-out);
+  text-underline-offset: 0.4em;
 }
 .site-nav-links a:hover {
-  background: var(--surface);
-  color: var(--foreground);
+  text-decoration: underline;
 }
 /* 現在地 */
 .site-nav-links a[aria-current="page"] {
-  background: var(--surface);
-  color: var(--foreground);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
 }
 
 .site-nav-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
   padding: 0;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--radius-md);
   background: transparent;
-  color: var(--muted);
+  color: inherit;
   cursor: pointer;
-  transition:
-    color 0.3s var(--e-out),
-    background-color 0.3s var(--e-out),
-    transform 0.3s var(--e-out);
 }
 .site-nav-btn:hover {
   background: var(--surface);
-  color: var(--foreground);
 }
-.site-nav-btn:active {
-  transform: scale(0.94);
+.site-nav > .site-nav-btn:last-of-type {
+  margin-right: -12px;
 }
 .site-nav-btn svg {
-  width: 16px;
-  height: 16px;
+  width: 20px;
+  height: 20px;
 }
 
 .site-nav :focus-visible,
 .site-menu :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
 }
 
 /* メニューボタンの2本線が × に変形する */
 .site-nav-burger {
   position: relative;
-  width: 16px;
+  width: 20px;
   height: 10px;
 }
 .site-nav-burger::before,
@@ -133,7 +103,7 @@
   position: absolute;
   left: 0;
   width: 100%;
-  height: 1.5px;
+  height: 2px;
   background: currentColor;
   transition: transform 0.5s var(--e-out);
 }
@@ -145,11 +115,11 @@
 }
 [aria-expanded="true"] > .site-nav-burger::before,
 .site-nav-burger--open::before {
-  transform: translateY(4.25px) rotate(45deg);
+  transform: translateY(4px) rotate(45deg);
 }
 [aria-expanded="true"] > .site-nav-burger::after,
 .site-nav-burger--open::after {
-  transform: translateY(-4.25px) rotate(-45deg);
+  transform: translateY(-4px) rotate(-45deg);
 }
 
 .site-menu {
@@ -163,9 +133,7 @@
   border: 0;
   padding: 96px var(--gutter) 48px;
   color: var(--foreground);
-  background: color-mix(in srgb, var(--background) 92%, transparent);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
+  background: var(--background);
   overflow-y: auto;
   opacity: 0;
   transition-property: opacity, display, overlay;
@@ -195,24 +163,19 @@
 }
 .site-menu-close {
   position: fixed;
-  top: 16px;
-  right: 16px;
+  top: 14px;
+  right: calc(var(--gutter) - 12px);
 }
 .site-menu-nav {
   display: flex;
   flex-direction: column;
 }
 .site-menu a {
-  display: flex;
-  align-items: baseline;
-  gap: 16px;
   padding-block: 12px;
-  border-bottom: 1px solid var(--border);
-  color: var(--foreground);
   font-size: 2.25rem;
-  font-weight: 600;
-  letter-spacing: -0.03em;
-  line-height: 1.2;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
 }
 @media (prefers-reduced-motion: no-preference) {
   .site-menu[open]:where(:not([data-closing])) a {
@@ -225,13 +188,6 @@
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 0.16em;
-}
-.site-menu a span {
-  color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 400;
-  letter-spacing: 0;
 }
 
 @keyframes site-menu-rise {
@@ -260,50 +216,37 @@
   .site-menu {
     transition-duration: 0.1s;
   }
-  .site-nav-btn {
-    transform: none !important;
-  }
   .site-menu a {
     animation: none;
   }
 }
 
-/* 全ページ共通のフッター。本文と同じコンテナ幅・ガターに揃える */
-.site-footer {
+/* 全ページ共通のフッター。緑の面で閉じる */
+.site-footer--spaced {
+  margin-top: clamp(96px, 12vw, 168px);
+}
+.site-footer-inner {
   width: 100%;
   max-width: var(--container-max);
   margin-inline: auto;
-  padding-inline: var(--gutter);
-}
-.site-footer--spaced {
-  margin-top: clamp(72px, 10vw, 128px);
+  padding: 32px var(--gutter) 40px;
 }
 .site-footer-availability {
-  border-top: 1px solid var(--border);
-  padding-block: 24px;
+  padding-bottom: 24px;
 }
-.site-footer-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px 24px;
-  border-top: 1px solid var(--border);
-  padding-block: 24px 40px;
-  color: var(--muted);
-  font-size: 0.75rem;
-  line-height: 1.6;
-}
-.site-footer-groups {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 32px;
-}
+.site-footer-bar,
+.site-footer-groups,
 .site-footer-nav,
 .site-footer-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 20px;
+  gap: 4px 24px;
+}
+.site-footer-bar {
+  align-items: center;
+  justify-content: space-between;
+}
+.site-footer-links {
   margin: 0;
   padding: 0;
   list-style: none;
@@ -312,64 +255,18 @@
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  color: inherit;
-  text-decoration: none;
-  transition: color 0.3s var(--e-out);
 }
-.site-footer-link:hover {
-  color: var(--foreground);
-}
+.site-footer-link:hover,
 .site-footer-inline {
-  color: inherit;
   text-decoration: underline;
-  text-decoration-color: var(--border);
-  text-underline-offset: 4px;
-  transition:
-    color 0.3s var(--e-out),
-    text-decoration-color 0.3s var(--e-out);
+  text-underline-offset: 0.3em;
 }
 .site-footer-inline:hover {
-  color: var(--foreground);
-  text-decoration-color: var(--foreground);
-}
-
-/* 読み進めた量を示す線。スクロール連動に対応したブラウザで、動きを減らす設定でないときだけ出す */
-.site-progress {
-  position: fixed;
-  top: 0;
-  right: 0;
-  left: 0;
-  z-index: 60;
-  display: none;
-  height: 2px;
-  background: var(--accent);
-  transform: scaleX(0);
-  transform-origin: left;
-}
-@keyframes site-progress {
-  to {
-    transform: scaleX(1);
-  }
-}
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: scroll()) {
-    .site-progress {
-      display: block;
-      animation: site-progress linear both;
-      animation-timeline: scroll(root);
-    }
-  }
+  text-decoration-thickness: 2px;
 }
 
 @media (forced-colors: active) {
   .site-nav {
-    border-color: CanvasText;
-  }
-  .site-nav-links a[aria-current="page"] {
-    border-color: Highlight;
-  }
-  .site-menu a[aria-current="page"] {
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
+    border-bottom: 1px solid CanvasText;
   }
 }

@@ -1,12 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { AvailabilityNote } from "@/components/AvailabilityNote";
-import { Chars, SectionHead } from "@/components/rdx";
+import { SectionHead } from "@/components/rdx";
 import { pageHead } from "@/lib/metadata";
 import { profile } from "@/lib/profile";
 import { courses, publications } from "@/lib/research";
-import { useReveal } from "@/lib/use-reveal";
-import { pad2 } from "@/lib/format";
 
 export const Route = createFileRoute("/about")({
   head: () =>
@@ -39,7 +37,6 @@ const principles = [
  * 連絡先は `#contact` で、ほかのページから飛んでくる。
  */
 function AboutPage() {
-  const ref = useReveal<HTMLElement>();
   // 受賞と講座の修了を1本の年表にまとめ、新しい順に並べる（日付は "YYYY.MM"）
   const timeline = [
     ...publications
@@ -57,48 +54,32 @@ function AboutPage() {
     {
       href: "#profile-heading",
       title: "自己紹介と方針",
-      desc: "取り組みの軸と、設計・運用で意識していること",
-      meta: "Profile",
     },
     {
       href: "#background-heading",
       title: "経歴",
-      desc: "所属・受賞・修了した講座の年表",
-      meta: `${rows.length} 件`,
     },
     {
       href: "#contact-heading",
       title: "連絡先",
-      desc: "メール・GitHub・X へのリンク",
-      meta: "Contact",
     },
   ];
 
   return (
-    <main id="main-content" className="rdx" ref={ref}>
+    <main id="main-content" className="rdx">
       <div className="rdx-wrap rdx-page-hero">
-        <SectionHead
-          as="h1"
-          label="About"
-          title="プロフィールと経歴"
-          description={`${profile.name}（${profile.role}）。企画・実装から自宅サーバーでの運用、大学院での数理モデル研究まで取り組んでいます。`}
-        />
+        <SectionHead as="h1" title="プロフィールと経歴" />
         {profile.availability && (
-          <div className="rdx-about-note" data-rv>
+          <div className="rdx-about-note">
             <AvailabilityNote />
           </div>
         )}
         <nav aria-label="プロフィールの目次">
-          <ol className="rdx-index" data-rv="stagger">
-            {sections.map((section, i) => (
+          <ol className="rdx-index">
+            {sections.map((section) => (
               <li key={section.href}>
                 <a href={section.href} className="rdx-index-row">
-                  <span className="rdx-index-no rdx-mono">{pad2(i + 1)}</span>
                   <span className="rdx-index-name">{section.title}</span>
-                  <span className="rdx-index-desc">{section.desc}</span>
-                  <span className="rdx-index-meta rdx-mono">
-                    <span>{section.meta}</span>
-                  </span>
                 </a>
               </li>
             ))}
@@ -107,9 +88,9 @@ function AboutPage() {
       </div>
 
       <section className="rdx-wrap rdx-section" aria-labelledby="profile-heading">
-        <SectionHead id="profile-heading" label="Profile" title="自己紹介と方針" />
+        <SectionHead id="profile-heading" title="自己紹介と方針" />
         <div className="rdx-about">
-          <div className="rdx-bio" data-rv>
+          <div className="rdx-bio">
             <p>
               日常の不便や手作業をソフトウェアで解決することから開発を始めました。小さな自動化スクリプトからスタートし、現在は
               Web アプリケーションの開発、自宅サーバーでのインフラ構築・運用、大学院での数理モデル研究に取り組んでいます。
@@ -125,30 +106,27 @@ function AboutPage() {
           </div>
 
           <section aria-labelledby="principles-heading">
-            <h3 id="principles-heading" className="rdx-layers-title rdx-mono" data-rv>
+            <h3 id="principles-heading" className="rdx-sub">
               開発・運用の方針
             </h3>
-            <ol className="rdx-ops-facts" data-rv="stagger">
-              {principles.map((item, i) => (
+            <ul className="rdx-ops-facts">
+              {principles.map((item) => (
                 <li key={item.title}>
-                  <span className="rdx-mono" aria-hidden="true">
-                    {pad2(i + 1)}
-                  </span>
                   <h4>{item.title}</h4>
                   <p>{item.body}</p>
                 </li>
               ))}
-            </ol>
+            </ul>
           </section>
         </div>
       </section>
 
       <section className="rdx-wrap rdx-section" aria-labelledby="background-heading">
-        <SectionHead id="background-heading" label="Background" title="経歴" />
-        <ul className="rdx-pubs" data-rv="stagger">
+        <SectionHead id="background-heading" title="経歴" />
+        <ul className="rdx-pubs">
           {rows.map((row) => (
             <li key={row.title}>
-              <span className="rdx-pub-date rdx-mono">{row.date}</span>
+              <span className="rdx-pub-date">{row.date}</span>
               <div>
                 <h3>{row.title}</h3>
                 {row.detail && <p>{row.detail}</p>}
@@ -156,26 +134,19 @@ function AboutPage() {
             </li>
           ))}
         </ul>
-        <div className="rdx-foot" data-rv>
-          <span>学会での発表は Research にまとめています</span>
+        <div className="rdx-foot">
           <Link to="/research" hash="publications-heading" className="rdx-more">
-            発表の一覧
-            <ArrowUpRight aria-hidden="true" />
+            学会での発表を見る
           </Link>
         </div>
       </section>
 
-      <section id="contact" className="rdx-wrap rdx-contact" aria-labelledby="contact-heading">
-        <SectionHead
-          id="contact-heading"
-          label="Contact"
-          title="連絡先"
-          description="お仕事・インターンのご相談や、作品・研究についての質問は、以下からご連絡ください。"
-        />
-        <div data-rv>
+      <section id="contact" className="rdx-contact" aria-labelledby="contact-heading">
+        <div className="rdx-wrap">
+          <SectionHead id="contact-heading" title="連絡先" />
           {email && (
-            <a href={`mailto:${email}`} className="rdx-mail" aria-label={email}>
-              <Chars text={email} />
+            <a href={`mailto:${email}`} className="rdx-mail">
+              {email}
             </a>
           )}
           <div className="rdx-contact-links">
