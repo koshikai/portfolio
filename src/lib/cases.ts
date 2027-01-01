@@ -18,7 +18,7 @@ export const caseItems: CaseItem[] = [
   {
     slug: "immich-distributed",
     axis: "operate",
-    title: "Immich の機械学習処理を GPU マシンへ分離",
+    title: "写真の顔検出と検索を自宅 PC の GPU で動かす構成",
     summary:
       "写真管理ツール Immich の顔検出・画像検索・文字認識だけを、LAN 上の Windows PC の GPU へ送る構成。本体は省電力サーバーの LXC に置いたまま、更新は本体と推論側を同じバージョンに揃えて進めている。",
     tags: ["Immich", "Proxmox", "LXC", "CUDA", "GPU Offloading"],
@@ -35,7 +35,7 @@ export const caseItems: CaseItem[] = [
   {
     slug: "smoke-it",
     axis: "build",
-    title: "Smoke it.: 3D の箱から 1 本ずつ付ける喫煙記録 PWA",
+    title: "Smoke it.: 3D の箱から 1 本ずつ取り出す喫煙記録アプリ",
     summary:
       "開けた箱を 3D で表示し、1 本取り出して着火から灰皿まで演出付きで記録する喫煙記録 PWA。箱棚・写真からのドット絵生成・傾向分析・記録を踏まえた AI コーチで、自分の習慣を客観的に振り返れる。",
     tags: ["TanStack Start", "Three.js", "PWA", "PostgreSQL", "MCP"],
@@ -52,7 +52,7 @@ export const caseItems: CaseItem[] = [
   {
     slug: "karigallery",
     axis: "build",
-    title: "KariGallery: 決済フローまで実装したイラストギャラリー",
+    title: "KariGallery: 決済まで作って販売は見送ったイラストギャラリー",
     summary:
       "友人のイラストを管理・公開するギャラリー。Stripe による決済フローまで実装・検証したうえで、法的手続きの負荷を踏まえて本番決済は行わない判断をした。",
     tags: ["Auth.js", "Stripe", "Prisma", "Image Processing"],
@@ -69,7 +69,7 @@ export const caseItems: CaseItem[] = [
   {
     slug: "home-backup",
     axis: "operate",
-    title: "自宅バックアップ基盤の構築",
+    title: "スマホの写真を自宅サーバーに残す自動バックアップ",
     summary:
       "スマートフォンの故障をきっかけに、写真や動画を手元で保護するバックアップ運用を設計・構築した事例。",
     tags: ["Home Server", "Backup", "Proxmox"],
@@ -86,7 +86,7 @@ export const caseItems: CaseItem[] = [
   {
     slug: "deploy-automation",
     axis: "operate",
-    title: "デプロイ作業の自動化",
+    title: "git push だけで自宅サーバーに反映する自動デプロイ",
     summary:
       "手動更新で生じていた手順差分や作業ミスを、CI/CD パイプラインと運用手順の標準化で解消した事例。",
     tags: ["CI/CD", "GitHub Actions", "Self-hosted Runner"],
@@ -103,7 +103,7 @@ export const caseItems: CaseItem[] = [
   {
     slug: "jr-hokkaido-pbl",
     axis: "research",
-    title: "データ分析 × 鉄道の冬期リスク",
+    title: "雪と寒さで線路の分岐器が切り替わらなくなる条件の分析",
     summary:
       "大学院 PBL で、鉄道事業者の協力のもとで冬期ポイント不転換リスクをデータで定量化した。アメダスの紐付け誤りの修復から、多重共線性を抑えたロジスティック回帰までを担当し、除雪班の配置基準への活用を検討するフィードバックを得た。",
     tags: ["Python", "Logistic Regression", "Data Analysis", "PBL"],
@@ -120,7 +120,7 @@ export const caseItems: CaseItem[] = [
   {
     slug: "research-workflow",
     axis: "research",
-    title: "再現性 × 実験環境",
+    title: "遺伝子ネットワークの研究と、やり直せる実験環境",
     summary:
       "実験の設定・実行・図の生成をコードで固定し、同じ手順を繰り返せるようにした事例。",
     tags: ["Research", "Reproducibility", "Experiment Design"],
@@ -137,7 +137,7 @@ export const caseItems: CaseItem[] = [
   {
     slug: "agent-operations",
     axis: "operate",
-    title: "AI エージェント運用基盤の構築",
+    title: "自宅サーバーに常駐する AI エージェントの運用",
     summary:
       "自宅サーバーに Hermes Agent を常駐させ、差分と履歴の確認・検証コマンドの実行・デプロイ監視を SSH 越しに委譲。モデル選定、コンテキスト圧縮、日次バックアップまで含めて運用している事例。",
     tags: ["AI Agent", "Hermes Agent", "MCP", "LLM", "Operations"],
@@ -154,7 +154,7 @@ export const caseItems: CaseItem[] = [
   {
     slug: "transfer-line",
     axis: "research",
-    title: "転移 × 打ち切り",
+    title: "学習した制御方法の転移を試し、研究を閉じるまでの記録",
     summary:
       "粗いモデルで学んだ制御方策を詳しいモデルへ移す試みと、それを保留にして閉じるまでの記録。移せなかった理由と、閉じたあとに何が残ったかを書いている。",
     tags: ["Transfer Learning", "GNN", "PyTorch"],
@@ -171,7 +171,7 @@ export const caseItems: CaseItem[] = [
   {
     slug: "ai-research-agent",
     axis: "research",
-    title: "AI エージェント × 研究検証",
+    title: "実験結果の検証を AI エージェントに任せる仕組み",
     summary:
       "定型の検証作業を研究用の AI エージェントに任せ、記録と実装のずれを拾う仕組みを作った事例。",
     tags: ["AI Agent", "Research", "Automation", "Reproducibility"],
@@ -188,7 +188,7 @@ export const caseItems: CaseItem[] = [
   {
     slug: "mathkb",
     axis: "operate",
-    title: "MathKB × MCP サーバー",
+    title: "手書きノートと研究文書を AI から検索できる MathKB",
     summary:
       "手書きのノートと研究リポジトリの文書を、1 つの MCP サーバーから引けるようにした検索基盤。25 問の評価セットで検索品質を測りながら、埋め込みモデルとリランカーを入れ替えた。",
     tags: ["TypeScript", "PostgreSQL", "pgvector", "MCP", "RAG"],
@@ -205,7 +205,7 @@ export const caseItems: CaseItem[] = [
   {
     slug: "agent-profiles",
     axis: "operate",
-    title: "常駐エージェントの 5 プロファイル分離運用",
+    title: "AI エージェントの記憶を用途別に 5 つに分ける運用",
     summary:
       "1 つの常駐エージェントを 5 つの用途別プロファイルに分け、2026-05-03 から 207 日間運用した記録。履歴 DB・記憶 DB・有効スキル選択・cron・MCP は個別に分離し、スキル実体・パスワード保管庫のセッション・ネットワークは共有した。文脈分離の単位と権限境界の限界をまとめている。",
     tags: ["Hermes Agent", "MCP", "cron"],
@@ -222,24 +222,24 @@ export const caseItems: CaseItem[] = [
   {
     slug: "agent-state-backup",
     axis: "operate",
-    title: "エージェント状態の日次暗号化バックアップと検証手順",
+    title: "AI エージェントの記憶と設定を毎晩残すバックアップ",
     summary:
-      "常駐エージェントの 5 プロファイルや会話 DB、チェックポイント等を毎日 01:45 に暗号化リモート経由でクラウドへ退避する構成。送る前に全 11 本を gzip -t と tar -tzf で検証し、1 本でも失敗すれば旧世代を消さない手順と、単一オフサイト・復元未試験という弱点を整理した。",
+      "AI エージェントの会話履歴や設定を、毎晩 01:45 に暗号化してクラウドへ残すバックアップ。11 本のファイルをすべて検査し、1 本でも読めなければ送信も古い分の削除もしない。",
     tags: ["Backup", "SQLite", "git bundle"],
     publishedAt: "2026-11-26",
     challenge:
-      "日次退避と自動削除を組み合わせると、壊れたアーカイブで正常な旧世代を上書きする恐れがある。また 02:30 実行では 03:00 の本体更新と重なる懸念があり、個人書類の除外と容量抑制も課題だった。",
+      "サーバーが壊れると、会話履歴や設定は作り直せない。毎晩取っていても、壊れたファイルを送ってから古い分を消すと、戻せるものがなくなる。",
     action:
-      "実行を 01:45 へ前倒しし、SQLite の backup API と git bundle で 11 本を作成。送る前に全本を gzip -t と tar -tzf で検証し、失敗時は旧世代を消さない手順にした。",
+      "毎晩 11 本に圧縮し、送る前にすべて最後まで読めるかを調べるようにした。1 本でも失敗した晩は送信も削除もせず、通知を出す。",
     result:
-      "1 晩あたり 11 本・約 1.9 GiB を約 18 分で退避し、チェックポイントは総容量の約 13% に収まった。リモート 14 日・ローカル 3 世代で保持し、リモート残量は 154 オブジェクト・24.2 GiB。",
+      "約 1.9 GiB を約 18 分で送り、クラウドに 14 日分、手元に 3 日分を残している。12 月 26 日の失敗でも古い分は消えず、同じ日に取り直せた。",
     learning:
-      "gzip -t と tar -tzf はアーカイブ破損までしか見ず、復元後に動く保証にはならない。オフサイトがクラウド 1 か所だけで鍵紛失やアカウント停止で全損する点と、リストア未試験が課題として残った。",
+      "ファイルが読めることと、環境を元に戻せることは別だった。戻す試験がまだなので、次に行う。",
   },
   {
     slug: "shared-skills",
     axis: "operate",
-    title: "共有スキルの絞り込みと重複排除",
+    title: "AI エージェントの手順書を 66 本から 19 本に減らした整理",
     summary:
       "エージェントの手順書（スキル）を 1 か所の git 管理ディレクトリへ集約し、プロファイルごとに選ぶ運用。開始時の 66 本から未使用の上流由来 27 本を当日中に外したうえで 12 月の見直しで 19 本まで絞り、同名ローカルコピーによる重複 0 件と毎晩 02:15 の自動コミットを維持している。",
     tags: ["Hermes Agent", "Git", "Operations"],
@@ -256,7 +256,7 @@ export const caseItems: CaseItem[] = [
   {
     slug: "silent-failure-monitoring",
     axis: "operate",
-    title: "定期ジョブの未実行を検出する監視と残る 4 つの穴",
+    title: "動かなかった定期ジョブにも気づくための監視",
     summary:
       "OS の cron 6 本とエージェント内 cron 5 本について、実行失敗の通知と毎朝 10:30 の dead-man チェックを分けた監視構成の記録。heartbeat の限界や 36 時間閾値、外部監視の不在、root 週次処理の漏れという 4 つの穴まで整理している。",
     tags: ["cron", "Heartbeat", "Monitoring"],
@@ -273,7 +273,7 @@ export const caseItems: CaseItem[] = [
   {
     slug: "secrets-boundary",
     axis: "operate",
-    title: "AI エージェントに秘密の値を見せないログイン設計",
+    title: "AI エージェントにパスワードを見せないログインの仕組み",
     summary:
       "AI エージェントに生のパスワードを見せずログイン操作を任せるための境界設計。パスワード保管庫からページの入力欄へ直接流し込んで参照だけを渡し、出力は完全一致で伏せ字にする。1 か所・1 回 30 分の解錠管理、2FA 分岐、バックアップ除外、常駐方式の見送りまでをまとめた。",
     tags: ["AI Agent", "Secrets Management", "TOTP"],
@@ -290,7 +290,7 @@ export const caseItems: CaseItem[] = [
   {
     slug: "agent-cli-nightly",
     axis: "operate",
-    title: "外部コーディング CLI の夜間自動更新と健全性確認",
+    title: "AI コーディングツールを毎晩自動で更新する仕組み",
     summary:
       "毎晩 03:00 に本体、04:00 に Claude Code・Codex・もう 1 つの CLI の 3 本を自動更新し、更新後のスモークテストで健全性を確かめる運用事例。65 晩で延べ 80 件の更新を処理し、Claude Code の認証切れによるスモーク失敗 2 件を自動ロールバックした。",
     tags: ["CLI", "Smoke Test", "Automation"],
@@ -307,7 +307,7 @@ export const caseItems: CaseItem[] = [
   {
     slug: "lcm-misread",
     axis: "operate",
-    title: "未圧縮に見えた 12 会話と計測対象の取り違え",
+    title: "会話の圧縮漏れに見えた 12 件の原因調査",
     summary:
       "会話圧縮の監視で閾値超過かつ未圧縮と見えた 12 会話を、ログと計測記録から突き合わせた記録。すべて圧縮を切ったレビュー用 fork が telemetry の集計に混ざったもので、本会話の未圧縮は 0 件だった。11-16〜23 の要約失敗と 11-24 の Claude Haiku 切り替えも時期で切り分け、設定もコードも変えずに終えている。",
     tags: ["LCM", "Telemetry", "Monitoring"],

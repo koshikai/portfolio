@@ -54,16 +54,16 @@ export const caseFlows: Record<string, FlowFigure> = {
     ],
   },
   "agent-state-backup": {
-    label: "取得した 11 本をすべて検証し、合格したときだけクラウドへ送る流れ",
+    label: "11 本をすべて検査し、問題がないときだけクラウドへ送る流れ",
     stages: [
       { title: "11 本に圧縮", note: "毎日 01:45。約 1.9 GiB" },
-      { title: "送る前に全本を検証", note: "gzip -t と tar -tzf" },
+      { title: "送る前にすべて検査", note: "最後まで読めるかを調べる" },
       [
         {
-          title: "全本合格なら暗号化して転送",
-          note: "約 18 分。リモート 14 日、ローカル 3 世代を保持",
+          title: "すべて読めたら暗号化して送信",
+          note: "約 18 分。クラウド 14 日分、手元 3 日分",
         },
-        { title: "1 本でも失敗なら中断", note: "旧世代を残す", aside: true },
+        { title: "1 本でも失敗したら中止", note: "送信も削除もしない", aside: true },
       ],
     ],
   },

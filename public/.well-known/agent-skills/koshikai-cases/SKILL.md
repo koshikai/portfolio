@@ -11,20 +11,20 @@ Use this skill to list and read the 11 in-depth technical case studies published
 
 ### Build (`/works`)
 - `/cases/smoke-it` — Smoke it.: 3D の箱から 1 本ずつ記録する、AI コーチ付き喫煙記録 PWA
-- `/cases/karigallery` — KariGallery: 決済フローまで実装したイラストギャラリー
+- `/cases/karigallery` — KariGallery: 決済まで作って販売は見送ったイラストギャラリー
 
 ### Operate (`/engineering`)
 - `/cases/immich-distributed` — 分散インフラ基盤の構築と運用 (Proxmox + GPU Offloading)
-- `/cases/home-backup` — 自宅バックアップ基盤の構築
-- `/cases/deploy-automation` — デプロイ作業の自動化 (GitHub Actions + self-hosted runner)
-- `/cases/agent-operations` — AI エージェント運用基盤の構築 (Hermes Agent on LXC)
-- `/cases/mathkb` — MathKB × MCP サーバー (pgvector + RRF Hybrid Search)
+- `/cases/home-backup` — スマホの写真を自宅サーバーに残す自動バックアップ
+- `/cases/deploy-automation` — git push だけで自宅サーバーに反映する自動デプロイ (GitHub Actions + self-hosted runner)
+- `/cases/agent-operations` — 自宅サーバーに常駐する AI エージェントの運用 (Hermes Agent on LXC)
+- `/cases/mathkb` — 手書きノートと研究文書を AI から検索できる MathKB (pgvector + RRF Hybrid Search)
 
 ### Research (`/research`)
-- `/cases/research-workflow` — 再現性 × 実験環境
-- `/cases/jr-hokkaido-pbl` — データ分析 × 鉄道の冬期リスク
-- `/cases/ai-research-agent` — AI エージェント × 研究検証
-- `/cases/transfer-line` — 転移 × 打ち切り
+- `/cases/research-workflow` — 遺伝子ネットワークの研究と、やり直せる実験環境
+- `/cases/jr-hokkaido-pbl` — 雪と寒さで線路の分岐器が切り替わらなくなる条件の分析
+- `/cases/ai-research-agent` — 実験結果の検証を AI エージェントに任せる仕組み
+- `/cases/transfer-line` — 学習した制御方法の転移を試し、研究を閉じるまでの記録
 
 ## Fetching a Case Study as Markdown
 
