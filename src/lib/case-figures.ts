@@ -61,7 +61,7 @@ export const caseFlows: Record<string, FlowFigure> = {
       [
         {
           title: "全本合格なら暗号化して転送",
-          note: "約 13 分。リモート 14 日、ローカル 3 世代を保持",
+          note: "約 18 分。リモート 14 日、ローカル 3 世代を保持",
         },
         { title: "1 本でも失敗なら中断", note: "旧世代を残す", aside: true },
       ],
