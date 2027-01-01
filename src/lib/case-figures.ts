@@ -54,9 +54,9 @@ export const caseFlows: Record<string, FlowFigure> = {
     ],
   },
   "agent-state-backup": {
-    label: "取得した 10 本をすべて検証し、合格したときだけクラウドへ送る流れ",
+    label: "取得した 11 本をすべて検証し、合格したときだけクラウドへ送る流れ",
     stages: [
-      { title: "10 本に圧縮", note: "毎日 01:45。約 1.8 GiB" },
+      { title: "11 本に圧縮", note: "毎日 01:45。約 1.9 GiB" },
       { title: "送る前に全本を検証", note: "gzip -t と tar -tzf" },
       [
         {
@@ -163,7 +163,7 @@ export const caseFlows: Record<string, FlowFigure> = {
     stages: [
       { title: "project", note: "最優先。作業対象のリポジトリ側" },
       { title: "local", note: "プロファイル固有。同名なら共有側は無視される" },
-      { title: "external", note: "共有 git の 38 本。毎晩 02:15 に自動コミット" },
+      { title: "external", note: "共有 git の 19 本。毎晩 02:15 に自動コミット" },
       { title: "各プロファイルで選択", note: "重複、更新待ち、孤立 lock はどれも 0 件" },
     ],
   },
