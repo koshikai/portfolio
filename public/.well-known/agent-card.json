@@ -33,7 +33,7 @@
     {
       "id": "koshikai-cases",
       "name": "Technical Case Studies Lookup",
-      "description": "Build・Operate・Research の 3 軸で整理された 11 件の技術ケーススタディを参照します。",
+      "description": "Build・Operate・Research の 3 軸で整理された 18 件の技術ケーススタディを参照します。",
       "tags": ["cases", "architecture", "homelab", "reinforcement-learning"]
     }
   ]

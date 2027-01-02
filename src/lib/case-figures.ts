@@ -20,16 +20,16 @@ export const caseFlows: Record<string, FlowFigure> = {
   "agent-cli-nightly": {
     label: "毎晩の自動更新の流れ",
     stages: [
-      { title: "本体を更新", note: "毎晩 03:00" },
+      { title: "Hermes Agent を更新", note: "毎晩 03:00" },
       { title: "自前パッチの逆適用チェック", note: "上流に未反映の 1 本を毎回検証" },
       { title: "CLI 3 本を更新", note: "04:00。Claude Code、Codex、もう 1 つの CLI" },
       { title: "スモークテスト", note: "更新後の動作を確かめ、成否を記録" },
     ],
   },
   "agent-operations": {
-    label: "入口からエージェントに入り、状態を保存して毎日退避する流れ",
+    label: "操作を受け付けて状態を保存して毎日退避する流れ",
     stages: [
-      { title: "3 つの入口", note: "CLI、デスクトップ、メッセージング" },
+      { title: "操作方法", note: "CLI、デスクトップ、メッセージング" },
       { title: "Hermes Agent", note: "LXC 1 台で常駐" },
       { title: "プロファイル別に保存", note: "状態、会話ログ、記憶、スキル" },
       { title: "暗号化して退避", note: "毎日 01:45。Google Drive へ" },
@@ -56,12 +56,12 @@ export const caseFlows: Record<string, FlowFigure> = {
   "agent-state-backup": {
     label: "11 本をすべて検査し、問題がないときだけクラウドへ送る流れ",
     stages: [
-      { title: "11 本に圧縮", note: "毎日 01:45。約 1.9 GiB" },
+      { title: "11 本に圧縮", note: "会話履歴や設定など" },
       { title: "送る前にすべて検査", note: "最後まで読めるかを調べる" },
       [
         {
           title: "すべて読めたら暗号化して送信",
-          note: "約 18 分。クラウド 14 日分、手元 3 日分",
+          note: "転送後に古い世代を削除",
         },
         { title: "1 本でも失敗したら中止", note: "送信も削除もしない", aside: true },
       ],
@@ -168,11 +168,11 @@ export const caseFlows: Record<string, FlowFigure> = {
     ],
   },
   "silent-failure-monitoring": {
-    label: "OS の cron 6 本を、失敗時の通知と dead-man チェックの 2 系統で見張る構成",
+    label: "2026-11-26 時点の OS の cron 6 本を、失敗時の通知と dead-man チェックの 2 系統で見張る構成",
     stages: [
-      { title: "OS の cron 6 本", note: "共通ラッパーでロックし、heartbeat を更新" },
+      { title: "OS の cron 6 本", note: "2026-11-26 時点。実行時刻を記録" },
       [
-        { title: "失敗時の通知", note: "実行して失敗した異常" },
+        { title: "失敗時の通知", note: "起動後にエラーで終了" },
         { title: "dead-man チェック", note: "毎朝 10:30。36 時間と 168 時間で判定" },
       ],
       { title: "異常時だけ通知" },
@@ -184,7 +184,7 @@ export const caseFlows: Record<string, FlowFigure> = {
       { title: "粗いモデルで方策を学ぶ", note: "節点への介入" },
       { title: "詳しいモデルへ移す", note: "対応付け、蒸留" },
       { title: "到達と維持で評価" },
-      { title: "理由を残して閉じる", note: "移せないとき", aside: true },
+      { title: "転移実験を保留", note: "到達後の維持に課題", aside: true },
     ],
   },
 };

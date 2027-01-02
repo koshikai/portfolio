@@ -6,14 +6,14 @@
       "type": "skill-md",
       "description": "Retrieve portfolio works, engineering capabilities, and research topics from koshikai.dev via Markdown negotiation or MCP.",
       "url": "/.well-known/agent-skills/koshikai-portfolio/SKILL.md",
-      "digest": "sha256:b2aea4286ab4475be62a179bfd35e1eeef194684e8a29e600ac9f20d15d79056"
+      "digest": "sha256:e0b9978caa929a4daf8ec0e1a1fde68c95f02fc1377fa0a8575dbe70469e10d3"
     },
     {
       "name": "koshikai-cases",
       "type": "skill-md",
       "description": "Browse and read technical case studies across Build, Operate, and Research on koshikai.dev.",
       "url": "/.well-known/agent-skills/koshikai-cases/SKILL.md",
-      "digest": "sha256:69967e96a32e4a93c3d28326b23d403519d6bfb2b7d9592199397b7cb3b7b7c1"
+      "digest": "sha256:af28709433b4c717408efde37c674f87580079d10c5b13aea8303c3357ff88f4"
     },
     {
       "name": "koshikai-auth",

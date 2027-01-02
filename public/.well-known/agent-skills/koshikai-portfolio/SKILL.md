@@ -22,7 +22,7 @@ Supported routes:
 - `/engineering` — Technical stack, Proxmox homelab architecture, CI/CD deployment pipeline
 - `/research` — Reinforcement learning for Boolean network control, winter rail switch risk analysis, and publications
 - `/about` — Profile, education, and contact links
-- `/cases` — List of 11 technical case studies
+- `/cases` — List of 18 technical case studies
 
 ## 2. LLM Documentation Files
 

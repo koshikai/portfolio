@@ -832,49 +832,50 @@ a.rdx-work-media:hover img {
   height: 18px;
 }
 
-/* 課題・対応・結果・学び。下の目次と本文に列を揃える */
-.case-brief {
-  margin-top: clamp(40px, 5vw, 72px);
-  border-bottom: 1px solid var(--line);
+.rdx-crumb + .rdx-head {
+  margin-bottom: 16px;
 }
-.case-brief > div {
-  display: grid;
-  gap: 4px;
-  padding-block: clamp(20px, 2.4vw, 28px);
-  border-top: 1px solid var(--line);
-}
-.case-brief dt {
-  font-size: clamp(1.25rem, 1.05rem + 0.9vw, 1.75rem);
-  font-weight: 700;
-  line-height: 1.5;
-}
-.case-brief dd {
+.case-lead {
   max-width: 44rem;
-  font-size: 1.0625rem;
+  margin-bottom: clamp(24px, 3vw, 40px);
+  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  line-height: 1.8;
   text-wrap: pretty;
 }
-
 .case-layout {
   display: grid;
-  gap: 48px;
   width: 100%;
   max-width: var(--container-max);
   margin-inline: auto;
-  margin-top: clamp(56px, 7vw, 104px);
+  margin-top: clamp(36px, 5vw, 72px);
   padding-inline: var(--gutter);
 }
 .case-layout > .case-article-content {
   min-width: 0;
   max-width: 44rem;
 }
+.case-toc-compact {
+  margin-bottom: 24px;
+}
+.case-toc-compact summary {
+  cursor: pointer;
+  padding-block: 8px;
+  font-weight: 700;
+  color: var(--accent);
+}
+@media (width < 960px) {
+  .case-toc-wide,
+  .case-toc:not(:has(.case-toc-compact)) {
+    display: none;
+  }
+}
 @media (min-width: 960px) {
-  .case-layout,
-  .case-brief > div {
+  .case-toc-compact {
+    display: none;
+  }
+  .case-layout {
     grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
     column-gap: clamp(32px, 5vw, 72px);
-  }
-  .case-brief > div {
-    align-items: baseline;
   }
   /* 目次が組み上がる前でも、本文は右の列に置く */
   .case-layout > .case-article-content {

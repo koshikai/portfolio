@@ -50,12 +50,6 @@ function CaseDetailPage() {
   const Content = mdxModules[`../../content/cases/${slug}.mdx`]?.default;
 
   const axis = AXES[item.axis];
-  const brief = [
-    { label: "課題", body: item.challenge },
-    { label: "対応", body: item.action },
-    { label: "結果", body: item.result },
-    { label: "学び", body: item.learning },
-  ].filter((d) => d.body);
 
   // 同じ軸の関連事例（現在の記事を除き、新しい順に最大 3 件）
   const related = getCasesByAxis(item.axis)
@@ -72,6 +66,7 @@ function CaseDetailPage() {
       if (!heading.id) {
         heading.id = `section-${index + 1}`;
       }
+      heading.tabIndex = -1;
       return {
         id: heading.id,
         text: heading.textContent?.trim() ?? "",
@@ -101,6 +96,18 @@ function CaseDetailPage() {
     return () => observer.disconnect();
   }, [slug]);
 
+  const sections = (
+    <ol>
+      {toc.map((entry) => (
+        <li key={entry.id} data-level={entry.level}>
+          <a href={`#${entry.id}`} aria-current={activeId === entry.id ? "location" : undefined}>
+            {entry.text}
+          </a>
+        </li>
+      ))}
+    </ol>
+  );
+
   return (
     <main id="main-content" className="rdx">
       <div className="rdx-wrap rdx-page-hero">
@@ -112,37 +119,23 @@ function CaseDetailPage() {
           <time dateTime={item.publishedAt}>{item.publishedAt}</time>
         </div>
         <SectionHead as="h1" small title={item.title} />
+        <p className="case-lead">{item.summary}</p>
         <CaseFigure slug={item.slug} />
-        {brief.length > 0 && (
-          <dl className="case-brief">
-            {brief.map((d) => (
-              <div key={d.label}>
-                <dt>{d.label}</dt>
-                <dd>{d.body}</dd>
-              </div>
-            ))}
-          </dl>
-        )}
       </div>
 
       <div className="case-layout">
         {toc.length >= 2 && (
-          <nav className="case-toc" aria-labelledby="case-toc-title">
-            <p id="case-toc-title" className="case-toc-title">
-              目次
-            </p>
-            <ol>
-              {toc.map((entry) => (
-                <li key={entry.id} data-level={entry.level}>
-                  <a
-                    href={`#${entry.id}`}
-                    aria-current={activeId === entry.id ? "location" : undefined}
-                  >
-                    {entry.text}
-                  </a>
-                </li>
-              ))}
-            </ol>
+          <nav className="case-toc" aria-label="記事内の目次">
+            <div className="case-toc-wide">
+              <p className="case-toc-title">目次</p>
+              {sections}
+            </div>
+            {toc.length >= 6 && (
+              <details className="case-toc-compact" key={slug}>
+                <summary>目次</summary>
+                {sections}
+              </details>
+            )}
           </nav>
         )}
         <article ref={articleRef} className="case-article-content rdx-prose">
